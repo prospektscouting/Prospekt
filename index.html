@@ -1,0 +1,1216 @@
+<title>Prospekt</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#08140F;--sf:#0F1D16;--sf2:#142519;--ink:#E6F2EA;--mu:#93B4A3;--ln:#1F3329;
+  --ac:#5FD39A;--ai:#04110B;--acs:#123222;
+  --gold:#E7B062;--golds:#2E230F;--blue:#8DB2DB;--blues:#14243A;--warn:#E89B60;
+  --turf:#0F2218;--chalk:#2C4A3A;color-scheme:dark;
+  --serif:"Lora","Palatino Linotype",Georgia,serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.num{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+
+/* Top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--bg);border-bottom:1px solid var(--ln)}
+.bar-in{display:flex;align-items:center;gap:14px 22px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.brand{text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand .pk-m{width:30px;height:30px;flex:none;display:block}
+.brand .pk-w{height:14px;width:auto;display:block}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;text-decoration:none;color:var(--mu);font-weight:500}
+.nav a:hover{color:var(--ink);background:var(--sf2)}
+.nav a[aria-current="page"]{color:var(--ink);background:var(--sf);box-shadow:inset 0 0 0 1px var(--ln)}
+.cnt{min-width:20px;padding:0 6px;border-radius:999px;background:var(--ac);color:var(--ai);font:600 .72rem/20px var(--sans);text-align:center}
+.cnt:empty{display:none}
+.bar-r{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lang{display:inline-flex;border:1px solid var(--ln);border-radius:999px;padding:2px;background:var(--sf)}
+.lang button{border:0;background:none;padding:4px 10px;border-radius:999px;font-size:.8rem;font-weight:600;color:var(--mu)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.live{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:5px 6px 5px 12px;border:1px solid var(--ln);border-radius:999px;background:var(--sf);font-size:.8rem;color:var(--mu)}
+.live .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--ac)}
+.live[data-stato="attesa"] .dot{background:var(--mu)}
+.live[data-stato="errore"]{border-color:var(--warn)}
+.live[data-stato="errore"] .dot{background:var(--warn)}
+.live button{border:1px solid var(--ln);background:var(--bg);border-radius:999px;padding:2px 10px;font-size:.78rem}
+@media (prefers-reduced-motion:no-preference){.live[data-stato="attesa"] .dot{animation:lvp 1.2s ease-in-out infinite}}
+@keyframes lvp{50%{opacity:.3}}
+
+/* Intro */
+.intro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 48px;align-items:end;padding-block:44px 30px}
+.intro h1{font:600 clamp(2.3rem,5.4vw,4rem)/1.02 var(--serif);letter-spacing:-.025em;margin:0 0 14px;text-wrap:balance}
+.intro p{margin:0;color:var(--mu);max-width:58ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:0;margin:0;border-top:1px solid var(--ln)}
+.facts div{padding:12px 14px 4px 0}
+.facts dt{font-size:.78rem;color:var(--mu)}
+.facts dd{margin:0;font:600 1.55rem/1.2 var(--serif)}
+.updated{margin-top:12px!important;font-size:.82rem}
+
+/* Rails */
+.rails{display:grid;gap:30px;padding-block:8px 34px}
+.rail{min-width:0}
+#app:focus{outline:none}
+.rail-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.rail-h h2{font:600 1.35rem/1.2 var(--serif);margin:0;display:flex;align-items:center;gap:10px}
+.rail-h p{margin:0;color:var(--mu);font-size:.88rem}
+.mark{width:10px;height:10px;border-radius:3px;background:var(--ac);flex:none}
+.mark.gold{background:var(--gold)}.mark.blue{background:var(--blue)}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:14px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+.track>li{scroll-snap-align:start}
+.rail-empty{color:var(--mu);font-size:.9rem;margin:0}
+
+/* Board */
+.board{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start;padding-block:10px 60px;border-top:1px solid var(--ln)}
+.filters{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);display:grid;gap:18px;padding-top:22px;max-height:calc(100vh - 96px);overflow:auto}
+.f-h{display:flex;justify-content:space-between;align-items:center}
+.f-h h2{font:600 1.1rem var(--serif);margin:0}
+.linkbtn{border:0;background:none;padding:0;color:var(--ac);font-size:.85rem;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.fg{display:grid;gap:8px}
+.fg>span,.fg>label>span{font-size:.8rem;color:var(--mu);font-weight:500}
+.search{width:100%;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--sf)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--ln);background:var(--sf);border-radius:999px;padding:5px 11px;font-size:.84rem;display:inline-flex;gap:6px;align-items:center}
+.chip small{color:var(--mu);font-size:.74rem}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip[aria-pressed="true"] small{color:inherit;opacity:.75}
+.toggle{display:flex;align-items:center;gap:10px;font-size:.9rem}
+.toggle input{accent-color:var(--ac);width:18px;height:18px}
+.results{min-width:0;padding-top:20px}
+.res-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.res-h h2{font:600 1.35rem var(--serif);margin:0}
+.res-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.res-tools select{padding:8px 10px;border:1px solid var(--ln);border-radius:10px;background:var(--sf)}
+.ftoggle{display:none;border:1px solid var(--ln);background:var(--sf);border-radius:10px;padding:8px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:16px}
+ul{list-style:none;margin:0;padding:0}
+.empty{padding:30px 0;color:var(--mu)}
+
+/* Player card */
+.card{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px 16px 14px;background:var(--sf);border:1px solid var(--ln);border-radius:14px;transition:border-color .15s}
+.card:hover{border-color:var(--ac)}
+.card-top{display:flex;gap:12px;align-items:center}
+.card h3{font:600 1.12rem/1.2 var(--serif);margin:0}
+.card-link{text-decoration:none}
+.card-link::after{content:"";position:absolute;inset:0;border-radius:14px}
+.card-link:focus-visible{outline:none}
+.card:focus-within{outline:2px solid var(--ac);outline-offset:2px}
+.sub{margin:2px 0 0;color:var(--mu);font-size:.84rem}
+.club{margin:0;font-size:.9rem;display:flex;flex-wrap:wrap;gap:2px 10px}
+.club .lg{color:var(--mu)}
+.hook{margin:0;font-size:.88rem;color:var(--mu);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.flags{display:flex;flex-wrap:wrap;gap:6px}
+.flags:empty{display:none}
+.flag{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:.74rem;font-weight:600;background:var(--sf2);color:var(--mu)}
+.flag.gold{background:var(--golds);color:var(--gold)}
+.flag.new{background:var(--acs);color:var(--ac)}
+.flag.blue{background:var(--blues);color:var(--blue)}
+.acts{position:relative;z-index:1;display:flex;gap:8px;margin-top:auto;padding-top:4px}
+.btn{border:1px solid var(--ln);background:var(--sf);border-radius:10px;padding:6px 11px;font-size:.84rem;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--ink)}
+.btn[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:var(--ai)}
+.btn.dark[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.big{padding:9px 16px;font-size:.92rem}
+.mini{padding:14px}
+.mini .hook{-webkit-line-clamp:2}
+
+/* Meters */
+.cp{display:grid;gap:5px}
+.cp-bar{position:relative;height:8px;border-radius:999px;background:var(--sf2)}
+.cp-now{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--ac)}
+.cp-pot{position:absolute;top:0;bottom:0;border-radius:0 999px 999px 0;background:repeating-linear-gradient(90deg,var(--acs) 0 4px,transparent 4px 7px)}
+.cp-pin{position:absolute;top:-3px;width:3px;height:14px;border-radius:2px;background:var(--ink)}
+.cp-lab{display:flex;justify-content:space-between;font-size:.78rem;color:var(--mu)}
+.cp-lab b{color:var(--ink);font-weight:700}
+.conf{font-size:.78rem;color:var(--mu);display:flex;align-items:center;gap:8px}
+.conf i{flex:1;height:4px;border-radius:999px;background:var(--sf2);position:relative;overflow:hidden}
+.conf i span{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:999px}
+.conf b{color:var(--ink)}
+
+/* Pitch */
+.pitch{flex:none;display:block}
+.pitch.sm{width:58px;height:38px}
+.pitch.lg{width:100%;max-width:300px;height:auto}
+.pitch .turf{fill:var(--turf)}
+.pitch .lines *{fill:none;stroke:var(--chalk);stroke-width:.9}
+.pitch .zone{fill:var(--ac);fill-opacity:.85}
+.pitch .dir{fill:var(--chalk)}
+
+/* Profile */
+.prof{padding-block:26px 70px}
+.crumbs{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.crumbs a{text-decoration:none;font-weight:600;color:var(--ac)}
+.pn{display:flex;gap:8px}
+.ph{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:34px 56px;align-items:start;padding-bottom:34px;border-bottom:1px solid var(--ln)}
+.ph-k{margin:0 0 8px;color:var(--mu);font-weight:500}
+.ph h1{font:600 clamp(2.4rem,6vw,4.4rem)/1 var(--serif);letter-spacing:-.025em;margin:0 0 14px;text-wrap:balance}
+.ph-club{margin:0 0 14px;font-size:1.08rem}
+.ph-club span{color:var(--mu)}
+.ph-hook{margin:0 0 18px;font:italic 500 1.15rem/1.5 var(--serif);max-width:52ch}
+.ph-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border:1px solid var(--ln);border-radius:999px;font-size:.84rem;background:var(--sf)}
+.tag b{font-weight:700}
+.stars{color:var(--ac);letter-spacing:1px}
+.stars .off{color:var(--ln)}
+.ph-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.copied{font-size:.84rem;color:var(--ac)}
+.linkbox{width:100%;max-width:440px;padding:8px 10px;border:1px solid var(--ln);border-radius:10px;background:var(--sf);font-size:.82rem}
+.side{display:grid;gap:20px;padding:20px;background:var(--sf);border:1px solid var(--ln);border-radius:16px}
+.side h3{font:600 1rem var(--serif);margin:0 0 6px}
+.side .cap{margin:6px 0 0;font-size:.82rem;color:var(--mu)}
+.win-h{display:flex;justify-content:space-between;gap:8px;font-size:.84rem;color:var(--mu)}
+.win-h b{color:var(--ink)}
+.win-bar{position:relative;height:10px;margin:8px 0 4px;border-radius:999px;background:var(--sf2);overflow:hidden}
+.win-bar span{position:absolute;inset:0 auto 0 0;background:var(--ac);border-radius:999px}
+.win.closing .win-bar span{background:var(--gold)}
+.win-ax{display:flex;justify-content:space-between;font-size:.72rem;color:var(--mu)}
+.ring{display:flex;align-items:center;gap:14px}
+.ring svg{width:64px;height:64px;flex:none}
+.ring .rt{fill:none;stroke:var(--sf2);stroke-width:7}
+.ring .rv{fill:none;stroke:var(--blue);stroke-width:7;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.ring text{fill:var(--ink);font:700 18px var(--sans)}
+.ring p{margin:0;font-size:.84rem;color:var(--mu)}
+.sec{padding-block:34px;border-bottom:1px solid var(--ln)}
+.sec h2{font:600 1.5rem/1.2 var(--serif);margin:0 0 16px}
+.sec h3{font:600 1.02rem var(--serif);margin:0 0 8px}
+.cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:34px 56px}
+.lead{margin:0 0 16px;font-size:1.02rem;max-width:68ch}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.nums li{padding:16px;background:var(--sf);border:1px solid var(--ln);border-radius:12px}
+.nums b{display:block;font:600 1.75rem/1.15 var(--serif);margin-bottom:6px;overflow-wrap:anywhere}
+.nums span{font-size:.86rem;color:var(--mu)}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.sw ul{display:grid;gap:8px}
+.sw li{padding-left:16px;position:relative;font-size:.95rem}
+.sw li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--ac)}
+.sw .minus li::before{background:var(--gold)}
+.rating{display:grid;gap:14px;padding:20px;background:var(--sf);border:1px solid var(--ln);border-radius:16px}
+.big-cp .cp-bar{height:12px}
+.big-cp .cp-lab{font-size:.9rem}
+.growth{font:600 1.05rem var(--serif)}
+.note{margin:0;font-size:.84rem;color:var(--mu)}
+.pm{margin:0;font-style:italic}
+.src{display:grid;gap:10px;align-content:start}
+.src li{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;background:var(--sf);border:1px solid var(--ln);border-radius:12px}
+.src a{font-weight:600;text-decoration-color:var(--ln);text-underline-offset:3px;overflow-wrap:anywhere}
+.src a:hover{text-decoration-color:var(--ac)}
+.st-k{flex:none;padding:2px 9px;border-radius:999px;font-size:.74rem;font-weight:600;background:var(--sf2);color:var(--mu)}
+.st-k.off{background:var(--blues);color:var(--blue)}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:30px 56px}
+.dates{display:grid;gap:6px;margin:14px 0 0;font-size:.88rem;color:var(--mu)}
+.dates b{color:var(--ink);font-weight:600}
+
+/* Shortlist & compare & method */
+.page{padding-block:34px 70px}
+.page>h1{font:600 clamp(2rem,4.5vw,3rem)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 10px}
+.page>.lead{color:var(--mu)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 22px}
+.sl{display:grid;gap:12px}
+.sl li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:12px 20px;align-items:start;padding:16px;background:var(--sf);border:1px solid var(--ln);border-radius:14px}
+.sl h3{font:600 1.1rem var(--serif);margin:0}
+.sl h3 a{text-decoration:none}
+.sl textarea{width:100%;min-height:64px;padding:8px 10px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);resize:vertical}
+.sl label span{display:block;font-size:.78rem;color:var(--mu);margin-bottom:4px}
+.cmp-wrap{overflow-x:auto;padding-bottom:6px}
+.cmp{display:grid;grid-template-columns:170px repeat(var(--n),minmax(220px,1fr));min-width:calc(170px + var(--n) * 220px);border:1px solid var(--ln);border-radius:14px;background:var(--sf)}
+.cmp>div{padding:12px 14px;border-top:1px solid var(--ln);font-size:.9rem}
+.cmp>.rl{color:var(--mu);font-size:.82rem;font-weight:500;background:var(--bg)}
+.cmp>.hdr{border-top:0}
+.cmp>.hdr.rl{background:var(--sf)}
+.cmp h3{font:600 1.15rem/1.2 var(--serif);margin:6px 0 2px}
+.cmp h3 a{text-decoration:none}
+.best{color:var(--ac);font-weight:700}
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:20px}
+.method section{padding:20px;background:var(--sf);border:1px solid var(--ln);border-radius:14px}
+.method h2{font:600 1.15rem var(--serif);margin:0 0 8px}
+.method p{margin:0 0 8px;color:var(--mu);font-size:.94rem}
+.foot{padding-block:26px 40px;border-top:1px solid var(--ln);color:var(--mu);font-size:.82rem}
+.foot p{margin:0;max-width:80ch}
+
+@media (max-width:980px){
+  .intro,.ph,.cols,.ev{grid-template-columns:1fr}
+  .board{grid-template-columns:1fr}
+  .filters{position:static;max-height:none;overflow:visible;padding:16px;background:var(--sf);border:1px solid var(--ln);border-radius:14px;margin-top:16px}
+  .filters:not(.open){display:none}
+  .ftoggle{display:inline-flex}
+  .sl li{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .bar{position:static}
+  .bar-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;min-height:56px}
+  .bar-r{display:contents}
+  .brand{grid-row:1;grid-column:1}
+  .lang{grid-row:1;grid-column:2;justify-self:end}
+  .nav{grid-row:2;grid-column:1 / -1}
+  .live{grid-row:3;grid-column:1 / -1;justify-self:start;font-size:.76rem}
+  .nav a{padding:6px 9px;font-size:.9rem}
+  .sw{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .track{grid-auto-columns:minmax(78%,1fr)}
+}
+
+/* ---- AI layer ---- */
+.av{display:block;flex:none;border-radius:16px;object-fit:cover;background:#0A1712}
+.av-lg{width:112px;height:131px}.av-md{width:64px;height:75px;border-radius:12px}.av-sm{width:42px;height:49px;border-radius:9px}.av-xs{width:34px;height:40px;border-radius:8px}
+.hero2{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:start;padding-block:8px 18px}
+.hero2 h1{margin:2px 0 6px}
+.arch-chip{display:inline-flex;gap:8px;align-items:center;margin:0 0 10px;padding:5px 12px 5px 5px;border-radius:999px;background:#0A1712;color:#E6F2EA;font-weight:600;font-size:.9rem}
+.arch-chip span{padding:3px 9px;border-radius:999px;background:linear-gradient(90deg,#5CC8FF,#6EE7A8);color:#04110B;font-size:.72rem;font-weight:700;letter-spacing:.02em}
+.idx{min-width:220px;padding:16px 18px;border-radius:18px;background:#0A1712;color:#E6F2EA;box-shadow:inset 0 0 0 1px rgba(110,231,168,.22)}
+.idx-k{margin:0 0 8px;font-size:.78rem;color:#93B4A3;font-weight:600}
+.idx-v{display:flex;align-items:flex-end;gap:12px}.idx-v div{display:grid}.idx-v span{font-size:.75rem;color:#93B4A3}
+.idx-v b{font-size:2.1rem;line-height:1;font-weight:700}.idx-v b.pro{color:#6EE7A8}.idx-v i{font-style:normal;color:#93B4A3;padding-bottom:6px}
+.idx-cov{margin-top:12px;display:grid;gap:5px;font-size:.76rem;color:#93B4A3}
+.idx-cov i{display:block;height:5px;border-radius:9px;background:rgba(230,242,234,.12);overflow:hidden}.idx-cov b{display:block;height:100%;background:linear-gradient(90deg,#5CC8FF,#6EE7A8)}
+.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--ln);margin:6px 0 18px;scrollbar-width:none}
+.tb2{flex:none;font:inherit;font-weight:600;color:var(--mu);background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;cursor:pointer}
+.tb2[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ac)}
+.tb2:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:6px}
+.tabp{min-width:0}
+.lab{--lb:#07130E;--lb2:#0D1F17;--lln:rgba(150,205,178,.16);--link:#E6F2EA;--lmu:#93B4A3;background:radial-gradient(120% 80% at 0% 0%,#0F2A1F 0%,var(--lb) 55%);color:var(--link);border-radius:22px;padding:22px;display:grid;gap:22px;box-shadow:inset 0 0 0 1px var(--lln);min-width:0}
+.lab h2,.lab h3{color:var(--link);margin:0 0 6px}.lab h3{font-family:var(--sans);font-size:.95rem;letter-spacing:.01em}
+.lab a{color:var(--link)}
+.lab-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px}
+.lab-top>div,.lab-ab,.lab-tw{min-width:0;background:rgba(230,242,234,.03);border:1px solid var(--lln);border-radius:16px;padding:16px}
+.lab-cap{margin:6px 0 0;font-size:.8rem;color:var(--lmu);max-width:62ch}
+.lab-foot{margin:0;font-size:.78rem;color:var(--lmu)}.lab-foot b{color:#FFB45C}
+.lab-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;padding:0;list-style:none;font-size:.82rem;color:var(--lmu)}
+.lab-leg li{display:flex;align-items:center;gap:6px}.lab-leg i{width:12px;height:12px;border-radius:3px;background:var(--gc)}
+.lab-leg i.d1{background:none;border:2px dashed var(--gc)}.lab-leg i.d2{background:none;border:2px dotted var(--gc)}
+.lab-leg b{color:var(--link)}
+.dna{display:block;width:100%;max-width:380px;margin:0 auto;height:auto;overflow:visible}
+.dna .dg{fill:none;stroke:rgba(230,242,234,.1)}.dna .dl{fill:#B8D0C3;font:500 10px var(--sans)}
+.dna .dc{fill:#07130E;stroke:rgba(110,231,168,.35)}.dna .dn{fill:#E6F2EA;font:700 20px var(--sans)}.dna .dp{fill:#6EE7A8;font:600 11px var(--sans)}
+.radar .rg{fill:none;stroke:rgba(230,242,234,.1)}.radar .rs{stroke:rgba(230,242,234,.07)}
+.traj{display:block;width:100%;height:auto}
+.traj .tg{stroke:rgba(230,242,234,.08)}.traj .tx{fill:#93B4A3;font:500 11px var(--sans)}.traj .tm{stroke:#FFB45C;stroke-dasharray:4 4}
+.traj .tl{fill:#E6F2EA;font:600 11px var(--sans)}.traj .tb{fill:#6EE7A8;fill-opacity:.16}.traj .tc{fill:none;stroke:#6EE7A8;stroke-width:2.6}
+.traj .td{fill:#5CC8FF;stroke:#07130E;stroke-width:2}.traj .te{fill:#6EE7A8}
+.lab-fit{margin-top:16px}
+.fit{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.fit li{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr) 3rem;gap:10px;align-items:center;font-size:.86rem}
+.fit li i{display:block;height:8px;border-radius:9px;background:rgba(230,242,234,.1);overflow:hidden}.fit li b{display:block;height:100%;background:linear-gradient(90deg,#B9A7FF,#5CC8FF)}
+.fit li em{font-style:normal;text-align:right;color:var(--link)}.fit li.me span{font-weight:700}.fit li.me span::after{content:" ●";color:#6EE7A8}
+.abl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin-top:12px}
+.ag{min-width:0}.ag h4{display:flex;align-items:center;gap:8px;margin:0 0 6px;font:700 .82rem var(--sans);color:var(--link)}
+.ag h4 i{width:10px;height:10px;border-radius:3px;background:var(--gc)}.ag h4 span{margin-left:auto;color:var(--lmu);font-weight:600}
+.ar{border-top:1px solid var(--lln)}.ar summary{list-style:none;display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr) 3.6rem;grid-template-areas:"n b v" "c c c";gap:2px 10px;align-items:center;padding:8px 2px;cursor:pointer}
+.ar summary::-webkit-details-marker{display:none}.ar summary:focus-visible{outline:2px solid #6EE7A8;outline-offset:2px;border-radius:8px}
+.an{grid-area:n;font-size:.86rem}.ar .bar{grid-area:b;position:relative;height:9px;border-radius:9px;background:rgba(230,242,234,.08)}
+.ar .bar i{position:absolute;top:0;bottom:0;border-radius:9px}.ar .bar .now{left:0;background:var(--gc)}
+.ar .bar .pro{background:repeating-linear-gradient(90deg,var(--gc) 0 3px,transparent 3px 6px);opacity:.55}
+.ar.est .bar .now{opacity:.45}.av2{grid-area:v;text-align:right;font-weight:700}.av2 small{font-weight:500;color:var(--lmu);margin-left:3px}
+.cf{grid-area:c;justify-self:start;font-size:.7rem;color:var(--lmu)}.cf.c1{color:#B8D0C3}.cf.c2{color:#6EE7A8}
+.why{padding:4px 2px 12px;font-size:.84rem;color:#CFE0D6}.why .ad{margin:0 0 6px;color:var(--lmu)}
+.why ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.why li{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:2px 8px}
+.why li b{font-size:.8rem;text-align:center;border-radius:6px;padding:1px 0}.why b.pos{background:rgba(110,231,168,.16);color:#6EE7A8}.why b.neg{background:rgba(255,122,182,.16);color:#FF9CC8}
+.why li em{grid-column:2;font-style:normal;font-size:.72rem;color:var(--lmu)}
+.lab-tw ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.lab-tw a{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;border:1px solid var(--lln);text-decoration:none}
+.lab-tw a:hover{border-color:#6EE7A8}.lab-tw a span{display:grid;min-width:0}.lab-tw small{color:var(--lmu)}.lab-tw em{margin-left:auto;font-style:normal;font-size:.76rem;color:#6EE7A8;white-space:nowrap}
+.tblw{overflow-x:auto;border:1px solid var(--ln);border-radius:14px;background:var(--sf)}
+.ss{border-collapse:collapse;width:100%;min-width:640px;font-size:.88rem}.ss th,.ss td{padding:9px 10px;border-bottom:1px solid var(--ln);text-align:left}
+.ss th{font-size:.74rem;color:var(--mu);font-weight:600}.ss td.num{text-align:right}.ss tr:last-child td{border-bottom:0}
+.side2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:26px}
+.ailine{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:8px 0 0;padding:7px 10px;border-radius:10px;background:#0A1712;color:#E6F2EA;font-size:.8rem}
+.ailine .arch{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.idx2{font-weight:700;white-space:nowrap}.idx2 small{color:#6EE7A8;margin-left:4px;font-weight:600}
+.duel .modes{display:flex;gap:8px;margin:4px 0 16px}
+.arena{gap:20px}.fighters{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ft{flex:1 1 230px;min-width:0;display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;border:1px solid var(--lln);box-shadow:inset 0 3px 0 var(--pc)}
+.ft>div{min-width:0}.ft h3{margin:0}.ft .sub{margin:2px 0;color:var(--lmu);font-size:.82rem}
+.ft-i{margin:8px 0 0;font-size:1.7rem;font-weight:700;color:var(--pc);line-height:1}.ft-i small{display:block;font-size:.7rem;color:var(--lmu);font-weight:500}
+.ft-w{margin:4px 0 8px;font-size:.8rem;color:var(--link)}.ft .btn{font-size:.78rem}
+.vs{font:700 1.1rem var(--serif);color:#FFB45C;flex:none}
+.arena-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.verdict,.rad,.pil,.h2h{min-width:0;border:1px solid var(--lln);border-radius:16px;padding:16px;background:rgba(230,242,234,.03)}
+.verdict>p{margin:0 0 8px;font-size:1rem;line-height:1.5}
+.verdict ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.verdict li{display:grid;gap:2px;padding:10px;border-radius:12px;background:rgba(230,242,234,.05);box-shadow:inset 3px 0 0 var(--pc)}
+.verdict li span{font-size:.72rem;color:var(--lmu)}.verdict li b{font-size:.92rem}.verdict li em{font-style:normal;color:var(--pc);font-weight:700}
+.pil-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:8px}
+.pil-g>div{padding:10px;border-radius:12px;background:rgba(230,242,234,.05)}.pil-g h3{display:flex;gap:6px;align-items:center}.pil-g h3 i{width:10px;height:10px;border-radius:3px;background:var(--gc)}
+.pil-g p{margin:4px 0;font-size:.85rem;color:var(--lmu)}.pil-g p b{color:var(--link);margin-left:4px}.pil-g p.win b{color:#6EE7A8}.pil-g p.win b::after{content:" ▲";font-size:.7em}
+.hr{padding:8px 0;border-top:1px solid var(--lln)}.hn{display:block;text-align:center;font-size:.8rem;color:var(--lmu);margin-bottom:5px}
+.hb{display:grid;grid-template-columns:2.2rem minmax(0,1fr) minmax(0,1fr) 2.2rem;gap:6px;align-items:center}
+.hb i{display:block;height:10px;background:rgba(230,242,234,.07);border-radius:9px;overflow:hidden;position:relative}
+.hb i.l b{position:absolute;right:0;top:0;bottom:0}.hb i.r b{position:absolute;left:0;top:0;bottom:0}.hb i b{border-radius:9px}
+.hv{text-align:center;font-weight:600;color:var(--lmu)}.hv.win{color:var(--link);font-weight:800}.hv.win::after{content:"▲";font-size:.6em;margin-left:2px;color:#6EE7A8}
+.hb3{display:grid;gap:4px}.hb3>div{display:grid;grid-template-columns:minmax(0,1fr) 2.6rem;gap:6px;align-items:center}
+.hb3 i{display:block;height:8px;background:rgba(230,242,234,.07);border-radius:9px;overflow:hidden}.hb3 i b{display:block;height:100%;border-radius:9px}
+.tt{margin-top:30px}
+.lab .btn{background:transparent;color:var(--link);border-color:rgba(150,205,178,.35)}.lab .btn:hover{border-color:#6EE7A8;color:#fff}
+.why-here{margin:2px 0 12px;padding:12px 14px;border-radius:14px;background:var(--acs);max-width:62ch}.why-here h3{display:flex;gap:8px;align-items:center;margin:0 0 4px;font:700 .8rem var(--sans);color:var(--ac)}
+.why-here p{margin:0;line-height:1.45}.why-here .note{margin-top:6px}.why-here.obs{background:var(--golds)}.why-here.obs h3{color:var(--gold)}
+.crit{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:8px 0 0;padding:0}.crit li{font-size:.74rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--sf);border:1px solid var(--ln);cursor:help}
+.obs-b{display:inline-block;font:700 .68rem var(--sans);padding:2px 8px;border-radius:999px;background:var(--golds);color:var(--gold)}
+.crit-m ul{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}.crit-m li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 12px;border-radius:12px;background:var(--sf);border:1px solid var(--ln)}
+.crit-m li span{grid-column:1;color:var(--mu);font-size:.9rem}.crit-m li em{grid-row:1/span 2;grid-column:2;font-style:normal;align-self:center;color:var(--ac);font-weight:700}
+@media (max-width:900px){.lab-top,.arena-g{grid-template-columns:minmax(0,1fr)}.hero2{grid-template-columns:auto minmax(0,1fr)}.idx{grid-column:1/-1}}
+@media (max-width:560px){.lab{padding:14px;border-radius:18px}.av-lg{width:84px;height:98px}.hero2{gap:14px}.fit li{grid-template-columns:minmax(0,1fr) 3rem}.fit li i{grid-column:1/-1;grid-row:2}.ar summary{grid-template-columns:minmax(0,7.5rem) minmax(0,1fr) 3.4rem}.vs{width:100%;text-align:center}}
+
+/* ---- Cover ---- */
+body.cover-mode .bar,body.cover-mode footer{display:none}
+body.cover-mode #app{max-width:none;padding:0}
+body.cover-mode{background:#07130E}
+.cover{min-height:100svh;background:radial-gradient(110% 80% at 0% 0%,#123526 0%,#07130E 55%),#07130E;color:#E6F2EA;display:grid;gap:34px;align-content:start;
+ padding-block:max(22px,env(safe-area-inset-top,0px)) 48px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));transition:opacity .42s ease,transform .42s ease}
+.cover>*{width:100%;max-width:1120px;margin-inline:auto}
+.cover.leaving{opacity:0;transform:scale(.985)}
+.cv-top{display:flex;justify-content:space-between;align-items:center}
+.cv-logo{display:flex;align-items:center;gap:12px}.cv-logo .cv-m{width:44px;height:44px;display:block;flex:none}.cv-logo .cv-w{height:19px;width:auto;max-width:56vw;display:block}
+.cover .lang{background:transparent;border-color:rgba(150,205,178,.35)}.cover .lang button{background:transparent;color:#E6F2EA;border-color:rgba(150,205,178,.35)}.cover .lang button[aria-pressed="true"]{background:#E6F2EA;color:#07130E}
+.cv-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center}
+.cv-kick{display:inline-block;margin:0 0 16px;padding:5px 12px;border-radius:999px;background:linear-gradient(90deg,#5CC8FF,#6EE7A8);color:#04110B;font:700 .8rem var(--sans)}
+.cover h1{font:700 clamp(2.2rem,5.4vw,4rem)/1.04 var(--serif);margin:0 0 18px;text-wrap:balance;color:#F3F8F4}
+.cv-sub{font-size:1.1rem;line-height:1.55;color:#B8D0C3;max-width:54ch;margin:0 0 26px}
+.cv-acts{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.cv-go{font:700 1rem var(--sans);padding:14px 24px;border-radius:999px;border:0;background:#6EE7A8;color:#04110B;cursor:pointer;box-shadow:0 0 0 0 rgba(110,231,168,.5)}
+.cv-go:hover{background:#8BF0BD}.cv-ghost{font:600 1rem var(--sans);padding:14px 22px;border-radius:999px;border:1px solid rgba(150,205,178,.4);background:transparent;color:#E6F2EA;cursor:pointer}
+.cv-go:focus-visible,.cv-ghost:focus-visible,.cv-link:focus-visible,.cv-top3 button:focus-visible{outline:3px solid #5CC8FF;outline-offset:3px}
+.cv-facts{display:flex;gap:28px;margin:0;flex-wrap:wrap}.cv-facts div{display:grid}.cv-facts dt{order:2;font-size:.8rem;color:#93B4A3}.cv-facts dd{order:1;margin:0;font:700 1.9rem var(--sans)}
+.cv-dna{margin:0;display:grid;justify-items:center;gap:8px}.cv-dna .dna{max-width:420px}
+.cv-link{background:none;border:0;color:#93B4A3;font:600 .85rem var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cv-pts{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.cv-pts li{display:grid;gap:4px;padding:16px;border-radius:16px;border:1px solid rgba(150,205,178,.18);background:rgba(230,242,234,.03)}
+.cv-pts b{color:#F3F8F4}.cv-pts span{color:#93B4A3;font-size:.92rem}
+.cv-top3 h2{font:700 1.15rem var(--sans);margin:0 0 12px;color:#F3F8F4}
+.cv-top3 ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.cv-top3 button{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;border:1px solid rgba(150,205,178,.22);background:rgba(230,242,234,.04);color:#E6F2EA;font:inherit;text-align:left;cursor:pointer}
+.cv-top3 button:hover{border-color:#6EE7A8}.cv-top3 span{display:grid;min-width:0}.cv-top3 small{color:#93B4A3}
+.cv-top3 em{margin-left:auto;font-style:normal;font-weight:700;font-size:1.2rem;white-space:nowrap}.cv-top3 em small{color:#6EE7A8;margin-left:4px;font-size:.8rem}
+@media (prefers-reduced-motion:no-preference){
+ .cv-dna .dna path{transform-box:view-box;transform-origin:190px 190px;animation:cvGrow .9s cubic-bezier(.2,.8,.2,1) both}
+ .cv-dna .dna path:nth-of-type(4n+1){animation-delay:.05s}.cv-dna .dna path:nth-of-type(4n+2){animation-delay:.18s}.cv-dna .dna path:nth-of-type(4n+3){animation-delay:.31s}.cv-dna .dna path:nth-of-type(4n){animation-delay:.44s}
+ @keyframes cvGrow{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+ .cv-txt>*{animation:cvUp .7s ease both}.cv-txt>*:nth-child(2){animation-delay:.08s}.cv-txt>*:nth-child(3){animation-delay:.16s}.cv-txt>*:nth-child(4){animation-delay:.24s}.cv-txt>*:nth-child(5){animation-delay:.32s}
+ @keyframes cvUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+ #app.fadein{animation:appIn .5s ease both}@keyframes appIn{from{opacity:0}to{opacity:1}}
+}
+@media (max-width:860px){.cv-grid{grid-template-columns:minmax(0,1fr)}.cv-dna{order:-1}.cv-dna .dna{max-width:300px}}
+
+/* ---- Tema notte unico ---- */
+body:not(.cover-mode){background:radial-gradient(1100px 650px at 0% 0%,#112B1F 0%,rgba(8,20,15,0) 70%) no-repeat,var(--bg)}
+.arch-chip,.ailine,.idx{box-shadow:inset 0 0 0 1px rgba(110,231,168,.22)}
+.arch-chip,.ailine{background:#0B1A13}
+
+.acc{display:grid;gap:10px;padding:22px;border-radius:18px;border:1px solid rgba(110,231,168,.38);background:rgba(110,231,168,.06);scroll-margin-top:24px}
+.acc h2{font:700 1.3rem/1.25 var(--sans);margin:0;color:#F3F8F4;text-wrap:balance}
+.acc p{margin:0;color:#B9D3C5;max-width:62ch}
+.acc-addr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:4px}
+.acc-mail{font:600 1.05rem var(--sans);color:#F3F8F4;-webkit-user-select:all;user-select:all;overflow-wrap:anywhere;min-width:0}
+.acc-addr button{font:700 .95rem var(--sans);padding:11px 20px;border-radius:999px;border:0;background:#6EE7A8;color:#04110B;cursor:pointer}
+.acc-addr button:hover{background:#8BF0BD}
+.acc-addr button:focus-visible{outline:3px solid #5CC8FF;outline-offset:3px}
+.acc-ok{min-height:1.3em;font-size:.9rem}
+.acc-ok textarea{width:100%}
+.intro p.acc-note{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;color:var(--ink);font-size:.95rem}
+.acc-note button{border:1px solid var(--ac);background:var(--acs);color:var(--ink);padding:7px 15px;border-radius:999px;font-weight:600;font-size:.9rem}
+.acc-note button:hover{background:var(--sf2)}
+</style>
+
+<header class="bar"><div class="wrap bar-in">
+  <a class="brand" href="#home" aria-label="Prospekt"><img class="pk-m" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQcm9zcGVrdCI+PGRlZnM+PGNsaXBQYXRoIGlkPSJwa2MiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2Ii8+PC9jbGlwUGF0aD48L2RlZnM+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIyNTYiIGZpbGw9IiMwQjFBMTMiLz48ZyBjbGlwLXBhdGg9InVybCgjcGtjKSI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjUxMiIgZmlsbD0iIzBCMUExMyIvPjxyZWN0IHg9IjY0IiB5PSIwIiB3aWR0aD0iNjQiIGhlaWdodD0iNTEyIiBmaWxsPSIjMEUyMjE4Ii8+PHJlY3QgeD0iMTI4IiB5PSIwIiB3aWR0aD0iNjQiIGhlaWdodD0iNTEyIiBmaWxsPSIjMEIxQTEzIi8+PHJlY3QgeD0iMTkyIiB5PSIwIiB3aWR0aD0iNjQiIGhlaWdodD0iNTEyIiBmaWxsPSIjMEUyMjE4Ii8+PHJlY3QgeD0iMjU2IiB5PSIwIiB3aWR0aD0iNjQiIGhlaWdodD0iNTEyIiBmaWxsPSIjMEIxQTEzIi8+PHJlY3QgeD0iMzIwIiB5PSIwIiB3aWR0aD0iNjQiIGhlaWdodD0iNTEyIiBmaWxsPSIjMEUyMjE4Ii8+PHJlY3QgeD0iMzg0IiB5PSIwIiB3aWR0aD0iNjQiIGhlaWdodD0iNTEyIiBmaWxsPSIjMEIxQTEzIi8+PHJlY3QgeD0iNDQ4IiB5PSIwIiB3aWR0aD0iNjQiIGhlaWdodD0iNTEyIiBmaWxsPSIjMEUyMjE4Ii8+PC9nPjxnIHN0cm9rZT0iIzVGRDM5QSIgc3Ryb2tlLW9wYWNpdHk9Ii4yIiBzdHJva2Utd2lkdGg9IjEyIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0yMDcgMTE0IEE5OCA5OCAwIDAgMCAyMDcgMzEwIi8+PHBhdGggZD0iTTIwNyAyMiBWMTE0Ii8+PHBhdGggZD0iTTIwNyAzOTggVjQ5MCIvPjwvZz48ZyBzdHJva2U9IiM1RkQzOUEiIHN0cm9rZS13aWR0aD0iMzQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIwNyAzOTggVjExNCBBOTggOTggMCAwIDEgMjA3IDMxMCIvPjwvZz48Y2lyY2xlIGN4PSIyMDciIGN5PSIyMTIiIHI9IjIyIiBmaWxsPSIjRTZGMkVBIi8+PC9zdmc+" alt=""><img class="pk-w" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTM3IDExMiI+PHBhdGggZD0iTTAgMTEyVjEySDY2LjlRODEuNiAxMiA5MC41IDEzLjRROTkuNSAxNC45IDEwNC4xIDE4LjJRMTA4LjcgMjEuNiAxMTAuNCAyNy4zUTExMiAzMyAxMTIgNDEuNFY0NFExMTIgNTIuMSAxMTAuMyA1Ny43UTEwOC43IDYzLjQgMTAzLjkgNjYuOFE5OS4yIDcwLjMgOTAuMiA3MS45UTgxLjIgNzMuNSA2Ni41IDczLjVIMTIuNVYxMTJaTTk5LjUgNDEuNFE5OS41IDM1LjIgOTguMyAzMS41UTk3LjEgMjcuOCA5My42IDI1LjlROTAuMSAyNCA4My4xIDIzLjRRNzYuMiAyMi44IDY0LjUgMjIuOEgxMi41VjYyLjdINjQuNVE3Ni4yIDYyLjcgODMuMSA2MS45UTkwLjEgNjEuMiA5My42IDU5LjJROTcuMSA1Ny4yIDk4LjMgNTMuNVE5OS41IDQ5LjggOTkuNSA0NFoiIGZpbGw9IiNFNkYyRUEiLz48cGF0aCBkPSJNMTQzIDEySDIwOS45UTIyNC41IDEyIDIzMy41IDEzLjNRMjQyLjQgMTQuNiAyNDcuMSAxNy44UTI1MS43IDIxIDI1My4zIDI2LjVRMjU0LjkgMzIuMSAyNTQuOSA0MC41VjQzLjFRMjU0LjkgNTAuOSAyNTMuMSA1Ni42UTI1MS4yIDYyLjIgMjQ2IDY1LjdRMjQwLjcgNjkuMiAyMzAuMyA3MC42TDI1Mi4xIDExMkgyMzkuNkwyMTguMyA3MS41UTIxNyA3MS42IDIxNS42IDcxLjZRMjE0LjIgNzEuNiAyMTIuNyA3MS42SDE1NS41VjExMkgxNDNaTTE1NS41IDYwLjhIMjEwLjdRMjIxLjkgNjAuOCAyMjguMyA2MFEyMzQuNyA1OS4zIDIzNy43IDU3LjRRMjQwLjcgNTUuNSAyNDEuNiA1MlEyNDIuNCA0OC42IDI0Mi40IDQzLjFWNDAuNVEyNDIuNCAzNC4zIDI0MS4zIDMwLjhRMjQwLjEgMjcuMiAyMzYuNiAyNS41UTIzMy4xIDIzLjggMjI2LjEgMjMuM1EyMTkuMSAyMi44IDIwNy41IDIyLjhIMTU1LjVaIiBmaWxsPSIjRTZGMkVBIi8+PHBhdGggZD0iTTMzNi4xIDExNC4xUTMyMS41IDExNC4xIDMxMiAxMTIuMVEzMDIuNiAxMTAuMSAyOTcuMyAxMDQuOFEyOTIgOTkuNCAyODkuOSA4OS40UTI4Ny43IDc5LjQgMjg3LjcgNjMuM1Y2MC43UTI4Ny43IDQ3LjQgMjg5IDM4LjRRMjkwLjMgMjkuNCAyOTMuNSAyMy43UTI5Ni43IDE4LjEgMzAyLjIgMTUuMVEzMDcuNyAxMi4xIDMxNi4xIDExUTMyNC40IDkuOSAzMzYuMSA5LjlIMzYyLjNRMzc0LjEgOS45IDM4Mi40IDExUTM5MC43IDEyLjEgMzk2LjIgMTUuMVE0MDEuNyAxOC4xIDQwNC45IDIzLjdRNDA4LjEgMjkuNCA0MDkuNCAzOC40UTQxMC43IDQ3LjQgNDEwLjcgNjAuN1Y2My4zUTQxMC43IDc5LjQgNDA4LjYgODkuNFE0MDYuNSA5OS40IDQwMS4yIDEwNC44UTM5NS45IDExMC4xIDM4Ni40IDExMi4xUTM3NyAxMTQuMSAzNjIuMyAxMTQuMVpNMzM2LjEgMTAzLjNIMzYyLjNRMzcxLjcgMTAzLjMgMzc4IDEwMi42UTM4NC40IDEwMiAzODguNCA5OS44UTM5Mi40IDk3LjcgMzk0LjUgOTMuM1EzOTYuNyA4OSAzOTcuNCA4MS43UTM5OC4yIDc0LjQgMzk4LjIgNjMuM1Y2MC43UTM5OC4yIDQ5LjIgMzk3LjQgNDEuOFEzOTYuNyAzNC40IDM5NC41IDMwLjFRMzkyLjQgMjUuOCAzODguNCAyMy44UTM4NC40IDIxLjggMzc4IDIxLjNRMzcxLjcgMjAuNyAzNjIuMyAyMC43SDMzNi4xUTMyNi44IDIwLjcgMzIwLjQgMjEuM1EzMTQgMjEuOCAzMTAgMjMuOFEzMDYgMjUuOCAzMDMuOSAzMC4xUTMwMS44IDM0LjQgMzAxIDQxLjhRMzAwLjIgNDkuMiAzMDAuMiA2MC43VjYzLjNRMzAwLjIgNzQuNCAzMDEgODEuN1EzMDEuOCA4OSAzMDMuOSA5My4zUTMwNiA5Ny43IDMxMCA5OS44UTMxNCAxMDIgMzIwLjQgMTAyLjZRMzI2LjggMTAzLjMgMzM2LjEgMTAzLjNaIiBmaWxsPSIjRTZGMkVBIi8+PHBhdGggZD0iTTU1MS4zIDgzLjFRNTUxLjMgNzcuMyA1NTAuNCA3NFE1NDkuNSA3MC43IDU0Ni4zIDY5LjFRNTQzLjEgNjcuNSA1MzYuNCA2N1E1MjkuNyA2Ni41IDUxOC4xIDY2LjNMNDgxLjkgNjUuOFE0NjguNSA2NS42IDQ2MC4zIDY0LjFRNDUyLjIgNjIuNyA0NDggNTkuNlE0NDMuOCA1Ni41IDQ0Mi40IDUxLjNRNDQxIDQ2LjEgNDQxIDM4LjNRNDQxIDI5LjggNDQzIDI0LjJRNDQ0LjkgMTguNyA0NDkuOSAxNS42UTQ1NSAxMi41IDQ2NC4yIDExLjJRNDczLjUgOS45IDQ4OC4xIDkuOUg1MTZRNTI5LjMgOS45IDUzOC4xIDEwLjhRNTQ3IDExLjYgNTUyLjIgMTQuN1E1NTcuNCAxNy43IDU1OS42IDI0LjJRNTYxLjkgMzAuNiA1NjEuOSA0MS45SDU0OS40UTU0OS40IDMzLjIgNTQ3LjcgMjguN1E1NDYuMSAyNC4yIDU0Mi4yIDIyLjZRNTM4LjQgMjEgNTMyIDIwLjlRNTI1LjUgMjAuNyA1MTYgMjAuN0g0ODguOFE0NzcuMSAyMC43IDQ3MC4xIDIxLjJRNDYzLjEgMjEuNiA0NTkuNSAyMy4zUTQ1NiAyNC45IDQ1NC43IDI4LjVRNDUzLjUgMzIuMSA0NTMuNSAzOC4zUTQ1My41IDQzLjYgNDU0LjQgNDYuOFE0NTUuMiA1MCA0NTguMiA1MS42UTQ2MS4yIDUzLjMgNDY3LjMgNTMuOVE0NzMuNSA1NC41IDQ4NC4yIDU0LjZMNTIzIDU1LjJRNTM2LjcgNTUuNCA1NDQuOSA1Ni44UTU1MyA1OC4yIDU1Ny4xIDYxLjNRNTYxLjIgNjQuNCA1NjIuNSA2OS43UTU2My44IDc1IDU2My44IDgzLjFRNTYzLjggOTEuOSA1NjIuMiA5Ny44UTU2MC41IDEwMy44IDU1NS44IDEwNy40UTU1MSAxMTEgNTQyIDExMi41UTUzMyAxMTQuMSA1MTguNCAxMTQuMUg0ODcuOVE0NzQuNiAxMTQuMSA0NjUuNSAxMTIuOVE0NTYuNSAxMTEuNyA0NTEuMSAxMDguMlE0NDUuNyAxMDQuNiA0NDMuNCA5Ny42UTQ0MSA5MC42IDQ0MSA3OC45SDQ1My41UTQ1My41IDg4IDQ1NSA5My4xUTQ1Ni41IDk4LjEgNDYwLjMgMTAwLjJRNDY0IDEwMi40IDQ3MC44IDEwMi45UTQ3Ny41IDEwMy4zIDQ4Ny45IDEwMy4zSDUxNy43UTUyOS40IDEwMy4zIDUzNi4yIDEwMi41UTU0Mi45IDEwMS44IDU0Ni4yIDk5LjdRNTQ5LjQgOTcuNSA1NTAuNCA5My42UTU1MS4zIDg5LjYgNTUxLjMgODMuMVoiIGZpbGw9IiNFNkYyRUEiLz48cGF0aCBkPSJNNTk3LjkgMTEyVjEySDY2NC45UTY3OS41IDEyIDY4OC41IDEzLjRRNjk3LjQgMTQuOSA3MDIgMTguMlE3MDYuNyAyMS42IDcwOC4zIDI3LjNRNzA5LjkgMzMgNzA5LjkgNDEuNFY0NFE3MDkuOSA1Mi4xIDcwOC4yIDU3LjdRNzA2LjYgNjMuNCA3MDEuOCA2Ni44UTY5Ny4xIDcwLjMgNjg4LjEgNzEuOVE2NzkuMSA3My41IDY2NC41IDczLjVINjEwLjRWMTEyWk02OTcuNCA0MS40UTY5Ny40IDM1LjIgNjk2LjIgMzEuNVE2OTUuMSAyNy44IDY5MS41IDI1LjlRNjg4IDI0IDY4MS4xIDIzLjRRNjc0LjEgMjIuOCA2NjIuNCAyMi44SDYxMC40VjYyLjdINjYyLjRRNjc0LjEgNjIuNyA2ODEuMSA2MS45UTY4OCA2MS4yIDY5MS41IDU5LjJRNjk1LjEgNTcuMiA2OTYuMiA1My41UTY5Ny40IDQ5LjggNjk3LjQgNDRaIiBmaWxsPSIjRTZGMkVBIi8+PHBhdGggZD0iTTc0MC42IDExMlYxMkg4MzguOFYyMi40SDc1My4xVjU1LjhIODM1LjJWNjYuMkg3NTMuMVYxMDEuNkg4NDAuNlYxMTJaIiBmaWxsPSIjRTZGMkVBIi8+PHBhdGggZD0iTTg3Mi4xIDExMlYtMS40ZS0xNEg4ODYuMVY0OUg5MDQuN0w5NzcuMSAtMS40ZS0xNEg5OTguMUw5MTguOCA1NC44TDEwMDAuNSAxMTJIOTc5LjVMOTA0LjggNjAuN0g4ODYuMVYxMTJaIiBmaWxsPSIjNUZEMzlBIi8+PHBhdGggZD0iTTEwNzQuNiAxMTJWMjIuNEgxMDI0LjZWMTJIMTEzNy4xVjIyLjRIMTA4Ny4xVjExMloiIGZpbGw9IiNFNkYyRUEiLz48L3N2Zz4=" alt=""></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#scout" data-nav="scout"></a>
+    <a href="#shortlist" data-nav="shortlist"></a>
+    <a href="#compare" data-nav="compare"></a>
+    <a href="#method" data-nav="method"></a>
+  </nav>
+  <div class="bar-r">
+    <div class="live" id="live" role="status" aria-live="polite" hidden><span class="dot" aria-hidden="true"></span><span id="liveTxt"></span><button type="button" id="liveBtn" hidden></button></div>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-act="lang" data-v="en">EN</button><button type="button" data-act="lang" data-v="it">IT</button></div>
+  </div>
+</div></header>
+<main id="app" class="wrap" tabindex="-1"></main>
+<footer class="wrap foot"><p id="footTxt"></p></footer>
+<script id="dati" type="application/json">{"giocatori":[{"c":"Francia","f":[["Ligue 2 (LFP)","https://ligue1.com/fr/articles/l1_article_5634-mhsc-un-record-de-precocite-pour-lacine-megnan-pave","lega"],["FFF","https://www.fff.fr/equipe-nationale/joueur/11384-megnan-pave-lacine/fiche.html","federazione"]],"m":["Primo nato nel 2010 a segnare in un top-5 campionato europeo o nelle sue serie B: gol all'esordio in Ligue 2 a 16 anni.","First player born in 2010 to score in a top-5 European league or its second division: scored on his Ligue 2 debut at 16."],"n":"Laciné Megnan-Pavé","p":"Attaccante","q":92,"t":["Attaccante del Montpellier, in prima squadra dal 2026. Ha esordito in Ligue 2 a 16 anni, segnando il primo gol pochi minuti dopo essere entrato: primo nato nel 2010 a segnare in un top-5 campionato europeo o nelle sue serie cadette. Con la Francia Under 16 ha segnato 5 gol in 10 presenze.","Montpellier forward, in the first team since 2026. He made his Ligue 2 debut at 16, scoring minutes after coming on: the first player born in 2010 to score in a top-5 European league or its second division. With France Under-16 he scored 5 goals in 10 games."],"v":"2026-12-05","y":2010,"z":"EU","ab":[["ctr",10,14,0],["pas",10,14,0],["drb",10,14,0],["fin",13,17,2],["vis",10,15,0],["mov",11,16,1],["let",10,16,0],["due",10,15,0],["vel",10,13,0],["res",10,15,0],["frz",10,16,0],["aer",10,14,0],["per",11,16,1],["dec",10,16,0],["cnt",10,15,0],["det",10,14,0]],"ad":"2026-12-07","ar":"ATT_ARE","cl":["Montpellier","Montpellier"],"cr":["PRO","REC"],"cs":55,"di":[[],[]],"ev":[["D","Gol pochi minuti dopo l'esordio in Ligue 2 a 16 anni","Scored minutes into his Ligue 2 debut at 16",{"fin":2,"per":1}],["N","5 gol in 10 presenze con la Francia U16","5 goals in 10 games for France U16",{"fin":1,"mov":1}]],"lg":["Ligue 2","Ligue 2"],"nb":"2010-03-07","pm":["Stima Prospekt: primo gol da professionista a 16 anni, primo nato nel 2010 a segnare nei top-5 campionati europei o nelle serie B. Precoce.","Prospekt estimate: first goal at 16, first player born in 2010 to score in Europe's top-5 leagues or their second divisions. Precocious."],"pq":["Primo nato nel 2010 a segnare in un top-5 campionato europeo o nelle sue serie B.","The first player born in 2010 to score in a top-five European league or its second tier."],"pr":[[],[]],"ps":82,"st":[["Gol in Ligue 2 2026-27 (esordio, ad agosto 2026)","Ligue 2 goals 2026-27 (debut, in August 2026)","1"],["Età al debutto in Ligue 2 (ago 2026)","Age on Ligue 2 debut (Aug 2026)","16 anni e 154 giorni"],["Gol con la Francia Under 16 (2025-26), in 10 presenze","Goals for France Under-16 (2025-26), in 10 appearances","5"]],"uf":2,"agg":"2026-12-05","cod":"SCOUT","liv":2,"pot":1,"rev":"2026-12-05","slug":"lacine-megnan-pave"},{"c":"Germania","f":[["Bundesliga","https://www.bundesliga.com/en/bundesliga/news/who-is-wael-mohya-borussia-monchengladbach-record-breaker-germany-36360","lega"],["Bundesliga (DE)","https://www.bundesliga.com/de/bundesliga/news/wer-ist-wael-mohya-borussia-monchengladbach-rekord-dfb-nominierung-39892","lega"],["ZDFheute","https://www.zdfheute.de/sport/fussball-nationalmannschaft-nations-league-kader-wael-mohya-100.html","altro"],["Wikipedia","https://en.wikipedia.org/wiki/Wael_Mohya","enciclopedia"]],"m":["Terzo marcatore più giovane della Bundesliga, convocato da Klopp","Third-youngest Bundesliga scorer, called up by Klopp"],"n":"Wael Mohya","p":"Centrocampista","q":100,"t":["Centrocampista offensivo del Gladbach, esordio in Bundesliga a dicembre 2025. Ha segnato al Bayern Monaco, terzo più giovane marcatore del campionato. Nel 2026-27 è andato a segno con Hoffenheim e Stoccarda. A novembre 2026 Klopp lo ha convocato per la prima volta nella Nazionale tedesca maggiore.","Attacking midfielder at Gladbach, Bundesliga debut in December 2025. Scored against Bayern Munich, third-youngest scorer in the league. In 2026-27 he has scored against Hoffenheim and Stuttgart. In November 2026 Klopp called him up to the senior German team for the first time."],"v":"2026-11-26","y":2008,"z":"EU","ab":[["ctr",12,15,0],["pas",12,16,0],["drb",12,15,0],["fin",14,18,2],["vis",12,17,0],["mov",13,18,1],["let",12,17,0],["due",12,16,0],["vel",12,15,0],["res",12,17,0],["frz",12,17,0],["aer",12,16,0],["per",14,19,1],["dec",12,17,0],["cnt",13,18,1],["det",12,16,0]],"ad":"2026-12-07","ar":"TQ_INS","cl":["Borussia Mönchengladbach","Borussia Mönchengladbach"],"cr":["NAZ","PRO"],"cs":82,"di":[[],[]],"ev":[["D","Gol al Bayern Monaco: terzo marcatore più giovane della Bundesliga","Scored against Bayern Munich, the Bundesliga's third-youngest scorer",{"fin":1,"per":2}],["N","4 gol in 23 presenze in Bundesliga, a segno in 2 gare di fila","4 goals in 23 Bundesliga games, scored in 2 in a row",{"cnt":1,"fin":1,"mov":1}]],"lg":["Bundesliga","Bundesliga"],"nb":"2008-12-31","pq":["4 gol in Bundesliga col Gladbach, uno al Bayern, e prima convocazione nella Germania maggiore.","4 Bundesliga goals for Gladbach, one against Bayern, and a first senior Germany call-up."],"pr":[[],[]],"ps":93,"st":[["Partite consecutive a segno in Bundesliga 2026-27 (Hoffenheim e Stoccarda)","Consecutive Bundesliga games scored in 2026-27 (Hoffenheim and Stuttgart)","2"],["Gol in Bundesliga in carriera (a novembre 2026)","Career Bundesliga goals (November 2026)","4"],["Presenze in Bundesliga in carriera (a novembre 2026)","Career Bundesliga appearances (November 2026)","23"]],"uf":2,"agg":"2026-11-26","cod":"SCOUT","liv":1,"pot":1,"rev":"2026-11-26","slug":"wael-mohya"},{"c":"Italia","f":[["Tuttomercatoweb","https://www.tuttomercatoweb.com/serie-b/mezzotero-2008-sampdoria-segnato-derby-entella-2289446","stampa"],["Tuttomercatoweb","https://www.tuttomercatoweb.com/serie-b/mezzotero-tresoldi-presto-dover-decidere-azerbaigian-italia-2290232","stampa"],["Wikipedia","https://en.wikipedia.org/wiki/Lorenzo_Mezzotero","enciclopedia"],["Club Doria 46","https://clubdoria46.it/?p=187201","altro"]],"m":["Classe 2008 con doppia cittadinanza: primo gol in Serie B con la Samp nel 2026-27","Class of 2008 with dual nationality: first Serie B goal for Sampdoria in 2026-27"],"n":"Lorenzo Mezzotero","p":"Attaccante","q":90,"t":["Attaccante nato a Monza, alto 1,90 m e molto veloce. Cresciuto in Azerbaigian (Qarabag e Neftci) e tornato in Italia nel 2020, oggi è in prima squadra alla Sampdoria. In Serie B 2026-27 è entrato per un infortunato e ha segnato il suo primo gol da professionista nel derby con l'Entella.","Striker born in Monza, 1.90 m tall and very fast. He grew up in Azerbaijan (Qarabag and Neftchi), returned to Italy in 2020 and is now in the Sampdoria first-team squad. In 2026-27 Serie B he came on for an injured player and scored his first professional goal in the derby against Entella."],"v":"2026-11-19","y":2008,"z":"IT","ab":[["ctr",10,13,0],["pas",10,13,0],["drb",10,13,0],["fin",13,16,2],["vis",10,14,0],["mov",12,16,1],["let",10,14,0],["due",10,13,0],["vel",12,14,1],["res",10,14,0],["frz",11,16,1],["aer",11,14,1],["per",10,14,0],["dec",10,14,0],["cnt",10,14,0],["det",10,13,0]],"ad":"2026-12-07","ar":"ATT_PRO","cl":["Sampdoria","Sampdoria"],"cr":["NUM","PRO"],"cs":50,"di":[[],[]],"ev":[["S","Molto veloce, attacca la profondità","Very quick, attacks space in behind",{"mov":2,"vel":2}],["S","Finalizza con tocchi rapidi in area","Finishes with quick touches in the box",{"fin":2}],["S","Punta alta 1,90 m","1.90 m tall striker",{"aer":1,"frz":1}],["N","8 gol e 2 assist in 5 partite di Primavera","8 goals and 2 assists in 5 Primavera games",{"fin":1}]],"lg":["Serie B","Serie B"],"nb":"2008-08-16","pq":["Primo gol da professionista in Serie B con la Sampdoria e 8 gol in 5 partite di Primavera.","First professional goal in Serie B for Sampdoria and 8 goals in 5 Primavera games."],"pr":[[],[]],"ps":70,"sg":["Punta alta 1,90 m, molto veloce: attacca la profondità e finalizza con tocchi rapidi in area.","Tall target man at 1.90 m and very fast: attacks the space behind and finishes quickly in the box."],"st":[["Gol in Primavera con la Sampdoria nel 2026-27 (in 5 partite, a inizio novembre 2026)","Goals for Sampdoria's Primavera side in 2026-27 (in 5 games, early November 2026)","8"],["Assist in Primavera con la Sampdoria nel 2026-27 (in 5 partite, a inizio novembre 2026)","Assists for Sampdoria's Primavera side in 2026-27 (in 5 games, early November 2026)","2"],["Primo gol da professionista in Serie B 2026-27 (derby con l'Entella)","First professional goal in Serie B 2026-27 (derby vs Entella)","1"]],"uf":0,"agg":"2026-11-19","cod":"SCOUT","liv":2,"pot":2,"rev":"2026-11-26","slug":"lorenzo-mezzotero"},{"c":"Italia","f":[["ESPN","https://www.espn.com/soccer/player/bio/_/id/388605/honest-ahanor","stampa"],["Wikipedia","https://en.wikipedia.org/wiki/Honest_Ahanor","enciclopedia"],["Goal NXGN 2026","https://www.goal.com/en-us/lists/nxgn-2026-best-teenage-wonderkids-football/blt2f8486395140dacd","stampa"],["FourFourTwo","https://www.fourfourtwo.com/person/honest-ahanor-scout-report","altro"]],"m":["Difensore italiano di origini nigeriane, dall'Atalanta in prestito al Crystal Palace; 2 presenze con l'Italia nel 2026.","Italian defender of Nigerian descent, on loan at Crystal Palace from Atalanta; 2 senior Italy caps in 2026."],"n":"Honest Ahanor","p":"Difensore","q":90,"t":["Difensore italiano nato ad Aversa da genitori nigeriani, cresciuto nel Genoa. Ottenuta la cittadinanza a 18 anni, ha esordito in Under 21 a marzo 2026 e con la Nazionale maggiore nel 2026 (2 presenze). Dall'Atalanta e' passato in prestito al Crystal Palace a settembre 2026, debuttando in Coppa di Lega a settembre.","Italian defender born in Aversa to Nigerian parents, raised at Genoa. Having gained Italian citizenship at 18, he debuted for the Under-21s in March 2026 and the senior team in 2026 (2 caps). From Atalanta he joined Crystal Palace on loan in September 2026, debuting in the League Cup in September."],"v":"2026-11-12","y":2008,"z":"IT","ab":[["ctr",14,16,0],["pas",15,17,2],["drb",16,18,1],["fin",14,16,0],["vis",16,19,1],["mov",14,17,0],["let",14,17,0],["due",14,17,0],["vel",15,16,1],["res",14,17,0],["frz",14,18,0],["aer",12,14,1],["per",15,18,1],["dec",14,17,0],["cnt",16,19,1],["det",14,16,0]],"ad":"2026-12-07","ar":"DC_COS","ca":96,"cl":["Crystal Palace (prestito dall'Atalanta)","Crystal Palace (on loan from Atalanta)"],"cr":["LIS","NAZ","PRO"],"di":[["Piede destro","Gioco aereo"],["Right foot","Aerial play"]],"ev":[["F","Progressione palla al piede con falcata lunga","Long-striding ball-carrier",{"drb":2,"vel":1}],["F","Passaggi che rompono le linee","Line-breaking passes",{"pas":2,"vis":2}],["N","22 presenze in Serie A con l'Atalanta nel 2025-26","22 Serie A games for Atalanta in 2025-26",{"cnt":2,"per":1}],["W","Piede destro da migliorare","Right foot needs work",{"pas":-1}],["W","Gioco aereo da migliorare","Aerial game needs work",{"aer":-2}]],"lg":["Premier League","Premier League"],"li":["Classifica NXGN 2026 di Goal","Goal NXGN 2026 ranking"],"nb":"2008-02-23","pa":97,"pq":["22 presenze in Serie A con l'Atalanta e 2 con l'Italia maggiore a 18 anni.","22 Serie A games for Atalanta and 2 senior Italy caps at 18."],"pr":[["Progressione palla al piede","Passaggi che rompono le linee","Duttilità (centrale/terzino sinistro)"],["Ball-carrying","Line-breaking passes","Versatility (centre-back/left-back)"]],"sg":["Difensore moderno, a suo agio da centrale o terzino sinistro, paragonato a Calafiori: falcata lunga e passaggi che rompono le linee. Piede destro e gioco aereo ancora da migliorare.","Modern defender comfortable at centre-back or left-back, compared to Calafiori: long stride and line-breaking passes. Weaker right foot and aerial play still a work in progress."],"st":[["Presenze con l'Italia maggiore nel 2026","Senior Italy caps in 2026","2"],["Esordio col Crystal Palace, in Coppa di Lega (3-0 al Middlesbrough)","Crystal Palace debut, in the League Cup (3-0 win over Middlesbrough)","settembre 2026"],["Presenze con l'Atalanta in Serie A (2025-26)","Serie A appearances for Atalanta (2025-26)","22"]],"uf":0,"agg":"2026-11-07","cat":"A","cod":"NXGN","liv":1,"pos":12,"pot":1,"rev":"2026-11-16","slug":"honest-ahanor"},{"c":"Messico","f":[["Wikipedia","https://en.wikipedia.org/wiki/Gilberto_Mora_(footballer,_born_2008)","enciclopedia"],["IANS","https://ianslive.in/fifa-world-cup-wonderkid-meet-youngest-debutant-for-mexico-gilberto-mora--20260612060738","altro"],["Goal NXGN 2026","https://www.goal.com/en/lists/nxgn-2026-best-teenage-wonderkids-football/blt2f8486395140dacd","stampa"],["Excélsior","https://www.excelsior.com.mx/deportes/experto-penales-gilberto-mora-gol-apertura-2026","altro"],["ClaroSports","https://www.clarosports.com/futbol/liga-mx/gilberto-mora-reaparece-ante-america-tras-cinco-partidos-de-ausencia-con-xolos/","altro"],["UnoTV","https://www.unotv.com/deportes/mexico-colombia-gilberto-mora/","altro"]],"m":["Il più giovane messicano di sempre in una partita di Mondiale (17 anni e 240 giorni)","The youngest Mexican ever to play in a World Cup match (17 years, 240 days)"],"n":"Gilberto Mora","p":"Trequartista","q":90,"t":["Più giovane marcatore della storia della Liga MX (15 anni e 320 giorni) e più giovane messicano in una gara di Mondiale (17 anni e 240 giorni). Nell'Apertura 2026: 5 gol e 1 assist in 8 presenze. A settembre 2026 è diventato il più giovane marcatore della Nazionale messicana (17 anni e 11 mesi), record dal 1930.","Youngest scorer in Liga MX history (15 years, 320 days) and the youngest Mexican to play a World Cup match (17 years, 240 days). In the 2026 Apertura: 5 goals and 1 assist in 8 appearances. In September 2026 he became Mexico's youngest senior scorer (17 years, 11 months), a record since 1930."],"v":"2026-11-12","y":2008,"z":"NA","ab":[["ctr",14,18,1],["pas",13,17,1],["drb",15,19,1],["fin",14,18,1],["vis",14,19,1],["mov",13,18,1],["let",12,17,0],["due",11,15,1],["vel",13,16,1],["res",12,17,0],["frz",10,16,1],["aer",12,16,0],["per",14,19,1],["dec",12,17,0],["cnt",12,17,0],["det",12,16,0]],"ad":"2026-12-07","ar":"TQ_RIF","ca":78,"cl":["Club Tijuana","Club Tijuana"],"cr":["LIS","NAZ","PRO","REC"],"di":[["Duelli fisici"],["Physical duels"]],"ev":[["F","Equilibrio e agilità fuori dal comune","Exceptional balance and agility",{"drb":3,"vel":1}],["F","Tocco pulito e grande controllo in spazi stretti","Clean touch and great control in tight spaces",{"ctr":2}],["F","Orchestra il gioco nella trequarti","Orchestrates play in the final third",{"pas":1,"vis":2}],["N","5 gol e 1 assist in 8 presenze nell'Apertura 2026","5 goals and 1 assist in 8 Apertura 2026 games",{"fin":2,"mov":1}],["D","Più giovane marcatore della Liga MX e del Messico","Youngest scorer in Liga MX and for Mexico",{"per":2}],["W","Soffre nei duelli fisici","Struggles in physical duels",{"due":-1,"frz":-2}]],"lg":["Liga MX","Liga MX"],"li":["Classifica NXGN 2026 di Goal","Goal NXGN 2026 ranking"],"nb":"2008-10-14","pa":95,"pq":["Il più giovane marcatore della storia della Liga MX e della nazionale messicana.","The youngest scorer in Liga MX history and for Mexico's national team."],"pr":[["Equilibrio e agilità","Tocco pulito in spazi stretti","Visione di gioco in trequarti"],["Balance and agility","Clean touch in tight spaces","Vision in the final third"]],"sg":["Trequartista minuto ma con equilibrio e agilità fuori dal comune: tocco pulito, grande controllo in spazi stretti e capacità di orchestrare il gioco nella trequarti, spesso dalla mezza ala sinistra. Soffre nei duelli.","A slight attacking midfielder with exceptional balance and agility: clean touch, close control in tight spaces, and a knack for orchestrating play in the final third, often from the left half-space. Weak in duels."],"st":[["Gol in Liga MX nell'Apertura 2026 (a fine ottobre 2026)","Liga MX goals in the 2026 Apertura (to late October 2026)","5"],["Presenze in Liga MX nell'Apertura 2026 (a fine ottobre 2026)","Liga MX appearances in the 2026 Apertura (to late October 2026)","8"],["Assist in Liga MX nell'Apertura 2026 (a fine ottobre 2026)","Liga MX assists in the 2026 Apertura (to late October 2026)","1"]],"uf":0,"agg":"2026-11-05","cat":"A","cod":"NXGN","liv":1,"pos":16,"pot":1,"rev":"2026-11-16","slug":"gilberto-mora"},{"c":"Cile","f":[["Diario El Día","https://www.diarioeldia.cl/noticias/2026/11/03/155739-villegas-y-hernandez-le-pondran-candado-al-arco-de-la-roja-en-el-mundial","altro"],["RedGol","https://redgol.cl/campeonato-nacional/coquimbo-unido-anuncia-contrato-mas-joven-de-su-historia-vicente-villegas","altro"],["RedGol","https://redgol.cl/amp/chile/diego-sanchez-pego-fuerte-patada-lo-expulsaron-vs-deportes-concepcion-y-propicio-el-debut-de-un-arquero-de-16-anos-en-coquimbo-unido","altro"]],"m":["Portiere del Cile Under 17 convocato al Mondiale in Qatar, dopo l'esordio in Liga de Primera a 16 anni","Chile Under-17 goalkeeper called up for the World Cup in Qatar, after his Liga de Primera debut at 16"],"n":"Vicente Villegas","p":"Portiere","q":90,"t":["Portiere cileno cresciuto nel Coquimbo Unido. A dicembre 2024, a 15 anni, ha firmato il primo contratto da professionista, il più giovane nella storia del club; nel 2026 ha esordito in Liga de Primera a 16 anni. È nella rosa del Cile Under 17 per il Mondiale in Qatar (novembre-dicembre 2026), come nel 2025.","Chilean goalkeeper raised at Coquimbo Unido. In December 2024, aged 15, he signed his first professional contract, the youngest in the club's history; in 2026 he made his Liga de Primera debut aged 16. He is in Chile's Under-17 squad for the World Cup in Qatar (November-December 2026), as in 2025."],"v":"2026-11-05","y":2009,"z":"SA","ab":[["rif",10,13,1],["pre",8,11,0],["pie",10,13,1],["uno",8,11,0],["pos",8,12,0],["usc",8,12,0],["com",10,14,1],["ant",8,12,0],["esp",8,11,0],["agi",8,11,0],["frz",8,12,0],["per",10,14,1],["dec",8,12,0],["cnt",9,13,1],["det",9,12,1]],"ad":"2026-12-07","ar":"POR_ARE","ca":37,"cl":["Coquimbo Unido","Coquimbo Unido"],"cr":["CON","PRO","REC"],"di":[["Esperienza e minutaggio ancora da accumulare, secondo il suo stesso tecnico di settore giovanile"],["Experience and minutes still to build up, according to his own youth-team coach"]],"ev":[["F","'Un grande leader' secondo il responsabile del vivaio","'A great leader', says his academy director",{"com":2,"per":2}],["F","'Grandi riflessi'","'Great reflexes'",{"rif":2}],["F","Gioco con i piedi","Good with his feet",{"pie":2}],["F","Reagisce bene dopo un errore","Bounces back after a mistake",{"cnt":1,"det":1}]],"lg":["Primera División cilena (settore giovanile)","Chilean Primera División (youth system)"],"nb":"2009-08-23","pa":53,"pm":["Stima Prospekt: esordio in Liga de Primera a 16 anni, dopo il primo contratto da professionista a 15, il più giovane del club. Vicino.","Prospekt estimate: debuted in Liga de Primera at 16, after signing his first pro contract at 15, the youngest in the club's history. Close."],"pq":["Esordio in Primera División a 16 anni e il contratto pro più precoce della storia del Coquimbo.","Primera División debut at 16 and the earliest pro contract in Coquimbo's history."],"pr":[["Comando e leadership","Riflessi","Gioco con i piedi","Resilienza dopo l'errore"],["Command and leadership","Reflexes","Distribution with his feet","Resilience after a mistake"]],"sg":["Portiere che il responsabile giovanile del Coquimbo, Francisco Castro, descrive come 'un grande leader, un grande portiere, con grandi riflessi'. Castro: 'sembra un 17-18enne' pur essendo più giovane.","Goalkeeper whom Coquimbo's youth head, Francisco Castro, calls 'a great leader, a great goalkeeper, with great reflexes': good with his feet. Castro: 'he looks like a 17- or 18-year-old' despite being younger."],"st":[["Convocazioni al Mondiale Under 17 in Qatar (2025 e 2026)","Call-ups to the Under-17 World Cup in Qatar (2025 and 2026)","2"],["Età al debutto in Liga de Primera col Coquimbo Unido (2026)","Age at Liga de Primera debut with Coquimbo Unido (2026)","16"],["Primo contratto da professionista (il più giovane del club)","First professional contract (youngest in the club's history)","dic 2024"]],"uf":0,"agg":"2026-11-05","cat":"C","cod":"SCOUT","liv":4,"pot":3,"rev":"2026-11-07","slug":"vicente-villegas"}],"aggiornato":"2026-12-07"}</script>
+<script>(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const href=u=>/^https:\/\//.test(String(u||""))?esc(u):"#";
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ------------------------------------------------------------------ */
+/* Text                                                                 */
+/* ------------------------------------------------------------------ */
+const T={
+en:{
+nScout:"Scouting",nShort:"Shortlist",nCmp:"Compare",nMethod:"Method",
+h1:"Under-19 talent, verified before you see it.",
+lede:"{n} players aged 16 to 18 from {c} countries. Every profile is built from public sources, checked against at least two of them and reviewed before it goes live. New talents every week.",
+updated:"Catalogue updated on {d}.",
+fPlayers:"Players",fCountries:"Countries",fLeagues:"Leagues",fSources:"Sources checked",fConf:"Avg. data confidence",
+highlights:"Highlights",
+rNew:"New this week",rNewD:"Added in the latest weekly update.",
+rGrow:"Most room to grow",rGrowD:"Biggest gap between current level and Prospekt's potential estimate.",
+rWin:"U19 window closing",rWinD:"Turning 19 in the next four months.",
+rEmpty:"Nothing here right now.",
+filters:"Filters",reset:"Reset",search:"Search",searchPh:"Name, club, league or country",
+area:"Area",role:"Role",age:"Age",category:"Category",origin:"Origin",all:"All",
+gk:"Goalkeepers",def:"Defenders",mid:"Midfielders",att:"Forwards",
+italian:"Italian",foreign:"Foreign",reviewedOnly:"Reviewed profiles only",
+sortBy:"Sort by",sRecent:"Most recent",sPot:"Potential",sCur:"Current level",sGrow:"Room to grow",sConf:"Data confidence",sYoung:"Youngest first",sName:"Name",sPri:"Priority",
+nPlayers:"{n} players",nPlayer:"1 player",noMatch:"No player matches these filters.",resetAll:"Reset filters",
+ageN:"{n} years old",born:"born {y}",
+now:"Now",potential:"Potential",data:"Data confidence",
+turns19:"Turns 19 in {d} days",turns19one:"Turns 19 tomorrow",turns19today:"Turns 19 today",aged:"No longer under 19",
+pending:"Pending review",isNew:"New",
+addSL:"Shortlist",inSL:"Shortlisted",addCmp:"Compare",inCmp:"Comparing",
+backAll:"All players",prev:"Previous",next:"Next",
+catTag:"Category",priTag:"Priority",originScout:"Prospekt find",originStaff:"Staff pick",reviewedOn:"Reviewed on {d}",
+copyLink:"Copy link",copied:"Link copied",copyFail:"Copy this link:",
+zone:"Pitch zone",u19:"U19 window",monthsLeft:"{m} months left",monthLeft:"1 month left",
+u19Cap:"From the 16th to the 19th birthday. The bar shows how much of it has gone.",
+confTitle:"Data confidence",confCap:"Scored automatically from the number and type of sources, how recently the data was checked and other quality controls.",
+keyNums:"Key numbers",report:"Scouting report",style:"Playing style",strengths:"Strengths",improve:"To improve",profile:"Profile",
+rating:"Prospekt rating",current:"Current level",growth:"Room to grow: +{n} points",
+ratingNote:"Prospekt's editorial estimate on a 0 to 100 scale, based on the data in this profile. It is not a prediction and not third-party data.",
+evidence:"Evidence",sourcesN:"{n} sources, {o} official",verifiedOn:"Data verified on {d}",reviewedOnL:"Independent review on {d}",notReviewed:"Not yet reviewed by a second person",addedOn:"In the catalogue since {d}",
+tclub:"Club",tfederazione:"Federation",tlega:"League",tstampa:"Press",tdatabase:"Stats database",tenciclopedia:"Encyclopedia",taltro:"Other",
+notFound:"Player not found",notFoundTxt:"This profile is not in the catalogue any more, or the link is incomplete.",
+slTitle:"Your shortlist",slLead:"Players you are following, with your own notes. Saved in this browser only.",slEmpty:"Your shortlist is empty. Use the Shortlist button on any player.",
+notes:"Your notes",copySL:"Copy shortlist",copiedSL:"Shortlist copied",clearSL:"Clear shortlist",clearSure:"Click again to clear",remove:"Remove",goScout:"Browse players",
+cmpTitle:"Comparison",cmpLead:"Up to three players side by side. The best value in each row is highlighted.",cmpEmpty:"Nothing to compare yet. Use the Compare button on up to three players.",
+rClub:"Club",rLeague:"League",rNat:"Nationality",rAge:"Age",rCat:"Category",rPri:"Priority",rCur:"Current level",rPot:"Potential",rGrowL:"Room to grow",rConf:"Data confidence",rSrc:"Sources",rWinL:"U19 window",rRev:"Second review",rNums:"Key numbers",rStyle:"Playing style",rStr:"Strengths",rImp:"To improve",yes:"Done",no:"Not yet",
+mTitle:"How Prospekt works",mLead:"An independent scouting service for under-19 talent, built on public data and checked before publication.",
+m1t:"Found in public sources",m1:"Every week Prospekt's research covers leagues, youth competitions and national teams around the world, looking for 16 to 18 year olds who are performing but are not yet on every club's radar.",
+m2t:"Two sources for every essential fact",m2:"Club, league, age and key numbers enter a profile only when at least two independent public sources agree. What cannot be confirmed is left out.",
+m3t:"A second check before publication",m3:"A separate reviewer re-reads every profile against its sources and corrects or removes anything that is not supported. Profiles still waiting for this step are marked as pending review.",
+m4t:"Data confidence on every profile",m4:"A score from 0 to 100, computed automatically from the number and type of sources (federation, league and club sources weigh most), how recently the data was checked and other quality controls.",
+m5t:"History, not a snapshot",m5:"Every week the database keeps a picture of each player. Over time it shows how a player has moved, and lets Prospekt check its own ratings against what really happened.",
+m6t:"What the ratings mean",m6:"Current level and Potential are Prospekt's editorial estimates on a 0 to 100 scale. They are not predictions and not third-party rankings: always read them together with the sources.",
+foot:"Prospekt is a prototype. Profiles are built from public sources and checked by Prospekt, but always verify the details with the source links before any decision.",
+liveReading:"Reading the Prospekt database…",liveOk:"Live data, {n} players, read at {t}",refresh:"Refresh",
+eApprove:"Live data needs your permission to use Supabase.",eOff:"Supabase is turned off for this page.",eReauth:"Reconnect Supabase in claude.ai Settings, Connectors, to see live data.",eAdd:"Add the Supabase connector in claude.ai Settings, Connectors, to see live data.",ePolicy:"Your organisation blocks Supabase on this page.",eTool:"The database answered with an error.",eBig:"The database answer is too large for this page.",eRead:"The database answer could not be read.",eNet:"The database can't be reached right now.",
+savedCopy:"Showing the saved copy.",lastData:"Showing the last data read.",allow:"Allow live data",retry:"Try again"
+},
+it:{
+nScout:"Scouting",nShort:"La mia lista",nCmp:"Confronto",nMethod:"Metodo",
+h1:"Talenti Under 19, verificati prima che tu li veda.",
+lede:"{n} giocatori dai 16 ai 18 anni da {c} paesi. Ogni scheda nasce da fonti pubbliche, viene controllata su almeno due di esse e revisionata prima di essere pubblicata. Nuovi talenti ogni settimana.",
+updated:"Catalogo aggiornato il {d}.",
+fPlayers:"Giocatori",fCountries:"Paesi",fLeagues:"Campionati",fSources:"Fonti controllate",fConf:"Affidabilità media dati",
+highlights:"In evidenza",
+rNew:"Novità della settimana",rNewD:"Aggiunti nell'ultimo aggiornamento settimanale.",
+rGrow:"Più margine di crescita",rGrowD:"Il distacco più ampio tra livello attuale e potenziale stimato da Prospekt.",
+rWin:"Finestra U19 in chiusura",rWinD:"Compiono 19 anni nei prossimi quattro mesi.",
+rEmpty:"Per ora niente qui.",
+filters:"Filtri",reset:"Azzera",search:"Cerca",searchPh:"Nome, club, campionato o paese",
+area:"Area",role:"Ruolo",age:"Età",category:"Categoria",origin:"Provenienza",all:"Tutti",
+gk:"Portieri",def:"Difensori",mid:"Centrocampisti",att:"Attaccanti",
+italian:"Italiani",foreign:"Stranieri",reviewedOnly:"Solo schede revisionate",
+sortBy:"Ordina per",sRecent:"Più recenti",sPot:"Potenziale",sCur:"Livello attuale",sGrow:"Margine di crescita",sConf:"Affidabilità dati",sYoung:"Più giovani",sName:"Nome",sPri:"Priorità",
+nPlayers:"{n} giocatori",nPlayer:"1 giocatore",noMatch:"Nessun giocatore corrisponde a questi filtri.",resetAll:"Azzera i filtri",
+ageN:"{n} anni",born:"nato nel {y}",
+now:"Oggi",potential:"Potenziale",data:"Affidabilità dati",
+turns19:"Compie 19 anni tra {d} giorni",turns19one:"Compie 19 anni domani",turns19today:"Compie 19 anni oggi",aged:"Non più Under 19",
+pending:"In revisione",isNew:"Nuovo",
+addSL:"Lista",inSL:"In lista",addCmp:"Confronta",inCmp:"In confronto",
+backAll:"Tutti i giocatori",prev:"Precedente",next:"Successivo",
+catTag:"Categoria",priTag:"Priorità",originScout:"Scoperta Prospekt",originStaff:"Segnalazione dello staff",reviewedOn:"Revisionato il {d}",
+copyLink:"Copia link",copied:"Link copiato",copyFail:"Copia questo link:",
+zone:"Zona di campo",u19:"Finestra U19",monthsLeft:"{m} mesi rimasti",monthLeft:"1 mese rimasto",
+u19Cap:"Dal 16° al 19° compleanno. La barra mostra quanto ne è già passato.",
+confTitle:"Affidabilità dei dati",confCap:"Calcolata in automatico da numero e tipo di fonti, da quanto tempo i dati sono stati controllati e da altri controlli di qualità.",
+keyNums:"Numeri chiave",report:"Report di scouting",style:"Stile di gioco",strengths:"Punti di forza",improve:"Da migliorare",profile:"Profilo",
+rating:"Valutazione Prospekt",current:"Livello attuale",growth:"Margine di crescita: +{n} punti",
+ratingNote:"Stima editoriale di Prospekt su una scala da 0 a 100, basata sui dati di questa scheda. Non è una previsione e non sono dati di terzi.",
+evidence:"Fonti e verifica",sourcesN:"{n} fonti, {o} ufficiali",verifiedOn:"Dati verificati il {d}",reviewedOnL:"Revisione indipendente il {d}",notReviewed:"Non ancora revisionata da una seconda persona",addedOn:"Nel catalogo dal {d}",
+tclub:"Club",tfederazione:"Federazione",tlega:"Lega",tstampa:"Stampa",tdatabase:"Database statistico",tenciclopedia:"Enciclopedia",taltro:"Altro",
+notFound:"Giocatore non trovato",notFoundTxt:"Questa scheda non è più nel catalogo, oppure il link è incompleto.",
+slTitle:"La tua lista",slLead:"I giocatori che stai seguendo, con le tue note. Salvata solo in questo browser.",slEmpty:"La tua lista è vuota. Usa il pulsante Lista su qualsiasi giocatore.",
+notes:"Le tue note",copySL:"Copia la lista",copiedSL:"Lista copiata",clearSL:"Svuota la lista",clearSure:"Clicca di nuovo per svuotare",remove:"Rimuovi",goScout:"Sfoglia i giocatori",
+cmpTitle:"Confronto",cmpLead:"Fino a tre giocatori affiancati. In ogni riga è evidenziato il valore migliore.",cmpEmpty:"Ancora niente da confrontare. Usa il pulsante Confronta su un massimo di tre giocatori.",
+rClub:"Club",rLeague:"Campionato",rNat:"Nazionalità",rAge:"Età",rCat:"Categoria",rPri:"Priorità",rCur:"Livello attuale",rPot:"Potenziale",rGrowL:"Margine di crescita",rConf:"Affidabilità dati",rSrc:"Fonti",rWinL:"Finestra U19",rRev:"Seconda revisione",rNums:"Numeri chiave",rStyle:"Stile di gioco",rStr:"Punti di forza",rImp:"Da migliorare",yes:"Fatta",no:"Non ancora",
+mTitle:"Come funziona Prospekt",mLead:"Un servizio di scouting indipendente sui talenti Under 19, costruito su dati pubblici e controllato prima della pubblicazione.",
+m1t:"Trovati nelle fonti pubbliche",m1:"Ogni settimana la ricerca di Prospekt copre campionati, competizioni giovanili e nazionali di tutto il mondo, alla ricerca di ragazzi tra i 16 e i 18 anni che rendono ma non sono ancora sul radar di tutti i club.",
+m2t:"Due fonti per ogni dato essenziale",m2:"Club, campionato, età e numeri chiave entrano in una scheda solo se almeno due fonti pubbliche indipendenti concordano. Quello che non si può confermare resta fuori.",
+m3t:"Un secondo controllo prima della pubblicazione",m3:"Un revisore separato rilegge ogni scheda confrontandola con le fonti e corregge o toglie tutto ciò che non è supportato. Le schede che aspettano questo passaggio sono segnate come in revisione.",
+m4t:"Affidabilità dei dati su ogni scheda",m4:"Un punteggio da 0 a 100 calcolato in automatico da numero e tipo di fonti (federazioni, leghe e club pesano di più), da quanto tempo i dati sono stati controllati e da altri controlli di qualità.",
+m5t:"La storia, non una foto",m5:"Ogni settimana il database conserva una fotografia di ogni giocatore. Col tempo mostra come si è mosso un giocatore e permette a Prospekt di confrontare le proprie valutazioni con quello che è successo davvero.",
+m6t:"Cosa significano le valutazioni",m6:"Livello attuale e Potenziale sono stime editoriali di Prospekt su una scala da 0 a 100. Non sono previsioni né classifiche di terzi: vanno sempre lette insieme alle fonti.",
+foot:"Prospekt è un prototipo. Le schede nascono da fonti pubbliche e sono controllate da Prospekt, ma verifica sempre i dettagli con i link alle fonti prima di qualsiasi decisione.",
+liveReading:"Lettura del database Prospekt…",liveOk:"Dati in diretta, {n} giocatori, letti alle {t}",refresh:"Aggiorna",
+eApprove:"Per i dati in diretta serve il tuo permesso a usare Supabase.",eOff:"Supabase è disattivato per questa pagina.",eReauth:"Ricollega Supabase in Impostazioni di claude.ai, Connettori, per vedere i dati in diretta.",eAdd:"Aggiungi il connettore Supabase in Impostazioni di claude.ai, Connettori, per vedere i dati in diretta.",ePolicy:"La tua organizzazione blocca Supabase in questa pagina.",eTool:"Il database ha risposto con un errore.",eBig:"La risposta del database è troppo grande per questa pagina.",eRead:"Non è stato possibile leggere la risposta del database.",eNet:"Il database non è raggiungibile in questo momento.",
+savedCopy:"Mostro la copia salvata.",lastData:"Mostro gli ultimi dati letti.",allow:"Consenti i dati in diretta",retry:"Riprova"
+}};
+let LANG=store.get("pk-lang","it");if(!T[LANG])LANG="en";
+const t=(k,v)=>{let s=T[LANG][k]??T.en[k]??k;if(v)for(const[a,b]of Object.entries(v))s=s.split("{"+a+"}").join(String(b));return s};
+const Lx=x=>Array.isArray(x)?(LANG==="it"?(x[0]??x[1]):(x[1]??x[0])):x;
+const loc=()=>LANG==="it"?"it-IT":"en-GB";
+const parseD=s=>{const[y,m,d]=String(s||"").split("-").map(Number);return new Date(y||2000,(m||1)-1,d||1)};
+const fmtD=s=>s?parseD(s).toLocaleDateString(loc(),{day:"numeric",month:"short",year:"numeric"}):"";
+/* ------------------------------------------------------------------ */
+/* Prospekt AI layer: abilities, Game DNA, trajectory, affinity, duel   */
+/* ------------------------------------------------------------------ */
+const T2={
+en:{avatarOf:"Illustrated portrait of {n}",tAI:"AI abilities",tStats:"Statistics",tReport:"Report",tSrc:"Sources",archL:"AI profile",
+idxT:"Prospekt index",idxNow:"Now",idxPro:"Projected",covL:"Evidence on {c} of {n} abilities",aiBy:"Assessed by Prospekt AI on {d} · model v1",aiStale:"Texts changed: new assessment queued",
+dnaT:"Game DNA",dnaCap:"Each slice is one ability, from 1 to 20. Solid: now. Outline: projected. Faded slices are estimates with no direct evidence yet.",
+trT:"Trajectory",trCap:"Prospekt index by age. The band widens where evidence is thin.",trNow:"Today",trU19:"End of U19",trAge:"Age",
+abT:"Abilities, one by one",abHint:"Tap an ability to see the evidence behind its score.",c0:"Estimate",c1:"1 piece of evidence",c2:"{n} pieces of evidence",
+estOnly:"No direct evidence yet: estimated from his overall level.",oS:"style",oD:"profile",oM:"current form",oF:"strength",oW:"to improve",oN:"key number",
+fitT:"Role affinity",fitCap:"How closely the shape of his abilities matches each role profile.",fitLow:"Not enough evidence yet to measure role affinity.",
+twT:"Game twins",twCap:"Players in the catalogue with the most similar abilities today.",simL:"{n}% similar",noAI:"The AI assessment for this player is not ready yet.",
+ssT:"Season by season",ssEmpty:"Being collected: the Prospekt analyst adds them automatically, with a source for every row.",
+hS:"Season",hC:"Competition",hT:"Team",hA:"Apps",hSt:"Starts",hM:"Min",hG:"Goals",hAs:"Assists",hP90:"G+A /90",hF:"Source",srcLink:"open",
+pilT:"Four areas",estAI:"AI estimate",sAI:"AI projection",sAINow:"AI index now",
+duelT:"Head to head",modeNow:"Now",modePro:"Projected",vTitle:"Verdict",vNow:"Stronger today",vPro:"Highest ceiling",vGrow:"Most room to grow",vWins:"Abilities won",vData:"Most solid data",vTime:"Most time left as U19",
+vLead:"{a} is ahead today: {d} index points clear and {w} of {n} abilities won.",vProOther:"In projection {b} takes over, with {g} points of growth ahead.",vProSame:"{a} stays ahead in projection too.",vLevel:"Dead level today on the index.",
+vMixed:"Goalkeepers and outfield players share only strength and mentality, so the duel uses those five abilities.",h2hT:"Ability by ability",radarT:"DNA overlap",tieN:"{n} level",tableT:"All the facts",winsOf:"{w} won",noAIcmp:"{n} has no AI assessment yet, so he is left out of the ability duel.",
+m7t:"AI abilities",m7:"Our AI reads the verified texts of every profile and turns them into evidence: a short note that moves one or more of 16 abilities up or down. Every score shows the evidence behind it; abilities without evidence stay marked as estimates.",
+m8t:"Projection and trajectory",m8:"Today's score starts from the overall level and adds the evidence. The projection adds the growth expected from the gap between current level and potential, weighted by how much each ability usually still develops after 17. The trajectory band widens where evidence is thin.",
+m9t:"Role affinity and game twins",m9:"Affinity compares the shape of a player's abilities with 22 role profiles. Game twins are the catalogue players whose abilities today are closest. Both update by themselves whenever the assessment changes."},
+it:{avatarOf:"Ritratto illustrato di {n}",tAI:"Abilità AI",tStats:"Statistiche",tReport:"Report",tSrc:"Fonti",archL:"Profilo AI",
+idxT:"Indice Prospekt",idxNow:"Oggi",idxPro:"Prospettiva",covL:"Prove su {c} abilità su {n}",aiBy:"Valutato dall'AI di Prospekt il {d} · modello v1",aiStale:"Testi cambiati: nuova valutazione in coda",
+dnaT:"DNA di gioco",dnaCap:"Ogni spicchio è un'abilità, da 1 a 20. Pieno: oggi. Contorno: prospettiva. Gli spicchi tenui sono stime senza ancora prove dirette.",
+trT:"Traiettoria",trCap:"Indice Prospekt per età. La fascia si allarga dove le prove sono poche.",trNow:"Oggi",trU19:"Fine U19",trAge:"Età",
+abT:"Abilità, una per una",abHint:"Tocca un'abilità per vedere le prove da cui nasce il voto.",c0:"Stima",c1:"1 prova",c2:"{n} prove",
+estOnly:"Nessuna prova diretta per ora: stimata dal livello generale.",oS:"stile",oD:"profilo",oM:"momento",oF:"punto di forza",oW:"da migliorare",oN:"numero chiave",
+fitT:"Affinità di ruolo",fitCap:"Quanto la forma delle sue abilità somiglia a ogni profilo di ruolo.",fitLow:"Prove ancora insufficienti per misurare l'affinità di ruolo.",
+twT:"Gemelli di gioco",twCap:"I giocatori del catalogo con le abilità più simili oggi.",simL:"simile al {n}%",noAI:"La valutazione AI di questo giocatore non è ancora pronta.",
+ssT:"Stagione per stagione",ssEmpty:"In raccolta: l'analista di Prospekt le aggiunge in automatico, con la fonte per ogni riga.",
+hS:"Stagione",hC:"Competizione",hT:"Squadra",hA:"Pres.",hSt:"Tit.",hM:"Min.",hG:"Gol",hAs:"Assist",hP90:"G+A /90",hF:"Fonte",srcLink:"apri",
+pilT:"Le quattro aree",estAI:"stima AI",sAI:"Prospettiva AI",sAINow:"Indice AI oggi",
+duelT:"Testa a testa",modeNow:"Oggi",modePro:"Prospettiva",vTitle:"Verdetto",vNow:"Più forte oggi",vPro:"Prospettiva più alta",vGrow:"Più margine",vWins:"Abilità vinte",vData:"Dati più solidi",vTime:"Più tempo da U19",
+vLead:"Oggi è avanti {a}: {d} punti di indice in più e {w} abilità vinte su {n}.",vProOther:"In prospettiva passa avanti {b}, con {g} punti di crescita davanti.",vProSame:"{a} resta avanti anche in prospettiva.",vLevel:"Oggi sono alla pari sull'indice.",
+vMixed:"Portieri e giocatori di movimento hanno in comune solo forza e mentalità: il duello usa queste cinque abilità.",h2hT:"Abilità per abilità",radarT:"DNA a confronto",tieN:"{n} pari",tableT:"Tutti i dati",winsOf:"{w} vinte",noAIcmp:"{n} non ha ancora una valutazione AI: resta fuori dal duello sulle abilità.",
+m7t:"Abilità AI",m7:"La nostra AI legge i testi verificati di ogni scheda e li trasforma in prove: una nota breve che alza o abbassa una o più delle 16 abilità. Ogni voto mostra le prove da cui nasce; le abilità senza prove restano segnate come stime.",
+m8t:"Prospettiva e traiettoria",m8:"Il voto di oggi parte dal livello generale e aggiunge le prove. La prospettiva aggiunge la crescita attesa tra livello attuale e potenziale, pesata su quanto ogni abilità di solito cresce ancora dopo i 17 anni. La fascia della traiettoria si allarga dove le prove sono poche.",
+m9t:"Affinità e gemelli di gioco",m9:"L'affinità confronta la forma delle abilità di un giocatore con 22 profili di ruolo. I gemelli di gioco sono i giocatori del catalogo con le abilità di oggi più vicine. Entrambi si aggiornano da soli quando cambia la valutazione."}};
+Object.assign(T.en,T2.en);Object.assign(T.it,T2.it);
+
+const GRP={TEC:["Tecnica","Technique","#5CC8FF"],TAT:["Tattica","Tactics","#B9A7FF"],FIS:["Fisico","Physical","#FFB45C"],MEN:["Mentalità","Mentality","#6EE7A8"]};
+const ATTR={
+ctr:["TEC","Controllo e primo tocco","First touch","Controllo","Control","Come riceve e protegge il pallone, anche sotto pressione.","How he receives and protects the ball, including under pressure."],
+pas:["TEC","Passaggio e cross","Passing and crossing","Passaggio","Passing","Precisione, varietà e coraggio delle giocate, cross compresi.","Accuracy, range and ambition of his passing, crosses included."],
+drb:["TEC","Dribbling e conduzione","Dribbling and carrying","Dribbling","Dribbling","Saltare l'uomo e portare palla in avanti.","Beating opponents and carrying the ball forward."],
+fin:["TEC","Tiro e finalizzazione","Shooting and finishing","Tiro","Finishing","Freddezza sotto porta, tiro da fuori, calci piazzati.","Composure in front of goal, long shots, set pieces."],
+vis:["TAT","Visione di gioco","Vision","Visione","Vision","Vedere e scegliere la giocata che crea pericolo.","Seeing and choosing the pass that creates danger."],
+mov:["TAT","Movimento senza palla","Off-ball movement","Movimento","Movement","Smarcamenti, inserimenti, attacco della profondità.","Runs, timing into the box, attacking space in behind."],
+let:["TAT","Lettura difensiva","Defensive reading","Lettura","Reading","Posizionamento, anticipo, intercetti.","Positioning, anticipation, interceptions."],
+due:["TAT","Duelli e contrasti","Duels and tackling","Duelli","Duels","Vincere contrasti e duelli uno contro uno in difesa.","Winning tackles and one-on-one defensive duels."],
+vel:["FIS","Velocità e rapidità","Pace and quickness","Velocità","Pace","Accelerazione, velocità di punta, rapidità nei primi passi.","Acceleration, top speed, quickness off the mark."],
+res:["FIS","Resistenza e intensità","Stamina and intensity","Resistenza","Stamina","Tenere ritmo e intensità per tutta la partita.","Keeping up pace and intensity for the whole match."],
+frz:["FIS","Forza e fisicità","Strength and physicality","Forza","Strength","Reggere i contrasti e proteggere il pallone con il corpo.","Holding off challenges and shielding the ball."],
+aer:["FIS","Gioco aereo","Aerial ability","Gioco aereo","Aerial","Stacco, tempismo e colpo di testa.","Leap, timing and heading."],
+per:["MEN","Personalità e leadership","Personality and leadership","Personalità","Personality","Prendersi responsabilità e guidare i compagni.","Taking responsibility and leading teammates."],
+dec:["MEN","Lucidità e decisioni","Decision-making","Decisioni","Decisions","Scegliere bene e in fretta.","Choosing well, and quickly."],
+cnt:["MEN","Continuità e concentrazione","Consistency and focus","Continuità","Consistency","Rendimento costante e attenzione per tutta la gara.","Steady performances and focus for the full match."],
+det:["MEN","Determinazione e sacrificio","Drive and work rate","Determinazione","Drive","Voglia, pressing e lavoro per la squadra.","Desire, pressing and work for the team."],
+rif:["TEC","Riflessi","Reflexes","Riflessi","Reflexes","Reazione sui tiri ravvicinati e sulle deviazioni.","Reactions to close-range shots and deflections."],
+pre:["TEC","Presa e parata","Handling","Presa","Handling","Bloccare o respingere il pallone in sicurezza.","Catching or parrying the ball safely."],
+pie:["TEC","Gioco con i piedi","Distribution","Piedi","Feet","Impostazione, lanci e calma con il pallone tra i piedi.","Build-up play, kicking and composure on the ball."],
+uno:["TEC","Uno contro uno","One-on-ones","Uno contro uno","1v1","Uscite basse e duelli faccia a faccia con l'attaccante.","Coming off the line and facing the striker one-on-one."],
+pos:["TAT","Posizionamento","Positioning","Posizione","Position","Stare nel posto giusto tra i pali.","Being in the right place between the posts."],
+usc:["TAT","Uscite alte e area","Claiming crosses","Uscite","Claiming","Uscite sui cross e dominio dell'area piccola.","Coming for crosses and commanding the six-yard box."],
+com:["TAT","Comando della difesa","Organisation","Comando","Command","Guidare e sistemare i compagni di reparto.","Organising and directing the back line."],
+ant:["TAT","Anticipo e lettura","Sweeping","Anticipo","Sweeping","Leggere i palloni in profondità e uscire fuori area.","Reading balls in behind and sweeping outside the box."],
+esp:["FIS","Esplosività","Explosiveness","Esplosività","Explosive","Spinta di gambe e potenza del tuffo.","Leg drive and power when diving."],
+agi:["FIS","Agilità","Agility","Agilità","Agility","Coordinazione e rapidità nei cambi di direzione.","Coordination and speed when changing direction."]};
+const ORD_O=["ctr","pas","drb","fin","vis","mov","let","due","vel","res","frz","aer","per","dec","cnt","det"],ORD_G=["rif","pre","pie","uno","pos","usc","com","ant","esp","agi","frz","per","dec","cnt","det"],SHARED=["frz","per","dec","cnt","det"];
+const ARCH={POR_MOD:["Portiere moderno","Sweeper-keeper",1],POR_REA:["Portiere di reattività","Shot-stopper",1],POR_ARE:["Portiere d'area","Box commander",1],
+DC_COS:["Difensore costruttore","Ball-playing centre-back"],DC_MAR:["Difensore di marcatura","Stopper"],DC_COP:["Difensore di copertura","Covering defender"],
+TER_SPI:["Terzino di spinta","Attacking full-back"],TER_DIF:["Terzino di contenimento","Defensive full-back"],TER_INV:["Terzino che entra nel campo","Inverted full-back"],
+CC_REG:["Regista","Deep-lying playmaker"],CC_B2B:["Mezzala box-to-box","Box-to-box midfielder"],CC_INC:["Mediano incontrista","Ball-winning midfielder"],CC_MEZ:["Mezzala di qualità","Creative midfielder"],
+TQ_RIF:["Trequartista rifinitore","Playmaking number 10"],TQ_INS:["Trequartista d'inserimento","Shadow striker"],
+EST_DRI:["Ala dribblatrice","Dribbling winger"],EST_INV:["Ala a piede invertito","Inside forward"],EST_PRO:["Esterno di profondità","Wide runner"],
+ATT_ARE:["Centravanti d'area","Penalty-box striker"],ATT_MAN:["Punta di manovra","Target forward"],ATT_PRO:["Attaccante di profondità","Runner in behind"],ATT_COM:["Attaccante completo","Complete forward"]};
+const FIT={POR_MOD:{pie:3,ant:3,dec:2,pos:1},POR_REA:{rif:3,agi:2,esp:2,uno:1,pre:1},POR_ARE:{usc:3,com:3,per:2,frz:2},
+DC_COS:{pas:3,vis:2,ctr:2,let:2,dec:2,due:1},DC_MAR:{due:3,aer:3,frz:3,let:2,cnt:1},DC_COP:{vel:3,let:3,due:2,dec:1,res:1},
+TER_SPI:{res:3,vel:2,pas:3,drb:1,mov:1},TER_DIF:{due:3,let:2,cnt:2,vel:1,res:1},TER_INV:{pas:2,ctr:2,vis:2,dec:2,let:1},
+CC_REG:{pas:3,vis:3,dec:3,ctr:2,let:1},CC_B2B:{res:3,det:2,mov:2,due:2,pas:1,fin:1},CC_INC:{due:3,let:3,det:2,frz:2,res:1},CC_MEZ:{drb:3,ctr:2,pas:2,vis:2,mov:1},
+TQ_RIF:{vis:3,pas:3,ctr:2,dec:2,drb:1},TQ_INS:{mov:3,fin:3,drb:1,dec:1,ctr:1},EST_DRI:{drb:3,vel:2,ctr:2,pas:1},EST_INV:{fin:2,drb:2,mov:2,dec:1,vis:1},EST_PRO:{vel:3,mov:3,res:1,fin:1},
+ATT_ARE:{fin:3,mov:3,aer:1,dec:1},ATT_MAN:{frz:3,aer:2,ctr:2,pas:1,fin:1},ATT_PRO:{vel:3,mov:3,fin:2},ATT_COM:{fin:2,mov:2,ctr:2,pas:1,drb:1,frz:1}};
+const OGN={S:"oS",D:"oD",M:"oM",F:"oF",W:"oW",N:"oN"};
+const aName=k=>LANG==="it"?ATTR[k][1]:ATTR[k][2],aShort=k=>LANG==="it"?ATTR[k][3]:ATTR[k][4],aDesc=k=>LANG==="it"?ATTR[k][5]:ATTR[k][6];
+const gName=g=>LANG==="it"?GRP[g][0]:GRP[g][1],archName=c=>ARCH[c]?(LANG==="it"?ARCH[c][0]:ARCH[c][1]):"";
+const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0,f1=x=>(Math.round(x*10)/10).toLocaleString(loc(),{minimumFractionDigits:1,maximumFractionDigits:1});
+const P_COL=["#5CC8FF","#FF7AB6","#FFD35C"],P_DASH=["","7 4","2 4"];
+
+const CRIT={PRO:["Minuti tra i professionisti","Senior minutes","Ha giocato in una prima squadra professionistica, in campionato o in coppa, prima dei 19 anni.","Has played for a professional first team, in a league or cup, before turning 19."],
+NAZ:["Nazionale maggiore","Senior international","Convocato o già in campo con la nazionale maggiore prima dei 19 anni.","Called up by, or already playing for, his senior national team before turning 19."],
+TOR:["Protagonista in un torneo ufficiale","Tournament standout","Capocannoniere, miglior giocatore o squadra ideale in un torneo giovanile ufficiale continentale o mondiale.","Top scorer, best player or team of the tournament at an official continental or world youth tournament."],
+REC:["Record di precocità","Age record","Il più giovane di sempre a fare qualcosa di ufficiale (esordio, gol) per il suo club, il suo campionato o la sua nazionale.","The youngest ever to achieve an official milestone (debut, goal) for his club, league or national team."],
+LIS:["Classifica riconosciuta","Recognised ranking","Inserito in una classifica pubblica di talenti riconosciuta (The Guardian Next Generation, Goal NXGN, CIES).","Named in a recognised public talent ranking (The Guardian Next Generation, Goal NXGN, CIES)."],
+CAP:["Capitano di una nazionale giovanile","Youth international captain","Capitano di una nazionale giovanile, dall'Under 15 all'Under 20.","Captain of a national youth team, from U15 to U20."],
+NUM:["Numeri fuori scala","Outstanding output","Produzione eccezionale e documentata (gol, assist) in un campionato o torneo giovanile di livello.","Exceptional, documented output (goals, assists) in a strong youth league or tournament."],
+CON:["Contratto da professionista","Professional contract","Un club professionistico gli ha già fatto firmare il primo contratto da professionista.","A professional club has already signed him to his first professional contract."]};
+const cName=c=>CRIT[c]?(LANG==="it"?CRIT[c][0]:CRIT[c][1]):c,cDesc=c=>CRIT[c]?(LANG==="it"?CRIT[c][2]:CRIT[c][3]):"";
+Object.assign(T.en,{whyT:"Why he's here",obsL:"Under observation",obsTxt:"He does not meet an entry criterion yet: he stays in the catalogue under observation until a stronger signal arrives.",m0t:"Entry criteria",m0:"A player enters the catalogue if he was born between 2007 and 2010 and shows at least one of these public signals, verified by the sources on his profile. Being in the catalogue is not a career prediction: how strong he is comes from the Prospekt index, the category and the evidence.",m0b:"Today {n} players meet no criterion yet: they stay visible, marked “Under observation”.",critN:"{n} players"});
+Object.assign(T.it,{whyT:"Perché è qui",obsL:"In osservazione",obsTxt:"Non soddisfa ancora un criterio d'ingresso: resta in catalogo in osservazione finché non arriva un segnale più forte.",m0t:"Criterio d'ingresso",m0:"Entra nel catalogo chi è nato tra il 2007 e il 2010 e mostra almeno uno di questi segnali pubblici, verificato dalle fonti della sua scheda. Essere nel catalogo non è una previsione di carriera: quanto è forte lo dicono l'indice Prospekt, la categoria e le prove.",m0b:"Oggi {n} giocatori non soddisfano ancora nessun criterio: restano visibili, segnati «In osservazione».",critN:"{n} giocatori"});
+function critBlock(){const cnt=c=>PL.filter(p=>Array.isArray(p.cr)&&p.cr.includes(c)).length,obs=PL.filter(p=>p.obs).length;
+return`<section class="crit-m"><h2>${esc(t("m0t"))}</h2><p>${esc(t("m0"))}</p><ul>${Object.keys(CRIT).map(c=>`<li><b>${esc(cName(c))}</b><span>${esc(cDesc(c))}</span><em class="num">${esc(t("critN",{n:cnt(c)}))}</em></li>`).join("")}</ul><p>${esc(t("m0b",{n:obs}))}</p></section>`}
+function aiNorm(p){
+p.gk=p.p==="Portiere";
+p.abil=(Array.isArray(p.ab)?p.ab:[]).filter(a=>Array.isArray(a)&&ATTR[a[0]]).map(a=>({k:a[0],now:+a[1],pro:+a[2],n:+a[3]||0}));
+p.evid=(Array.isArray(p.ev)?p.ev:[]).filter(Array.isArray).map(e=>({o:e[0],it:e[1],en:e[2],w:e[3]||{}}));
+p.hasAI=p.abil.length>0;p.arch=ARCH[p.ar]?p.ar:null;
+if(p.hasAI){p.iNow=avg(p.abil.map(a=>a.now));p.iPro=avg(p.abil.map(a=>a.pro));p.cov=p.abil.filter(a=>a.n>0).length;
+p.pil={};for(const g of Object.keys(GRP)){const L=p.abil.filter(a=>ATTR[a.k][0]===g);if(L.length)p.pil[g]=[avg(L.map(a=>a.now)),avg(L.map(a=>a.pro))]}}
+if(typeof p.ca!=="number"&&typeof p.cs==="number"&&typeof p.ps==="number"){p.ca=p.cs;p.pa=p.ps;p.caAI=true;p.growth=p.pa-p.ca}
+p.ss=Array.isArray(p.ss)?p.ss.filter(Array.isArray):[];
+p.cr=Array.isArray(p.cr)?p.cr.filter(c=>CRIT[c]):null;p.obs=!!p.cr&&p.cr.length===0;
+p.ageF=(TODAY-parseD(p.nb))/(365.25*864e5);
+return p;
+}
+
+/* Portrait: real photo only when it ships with the page, otherwise an illustration */
+const KIT=[["#0E3B2E","#C9F27B"],["#13294B","#F2C14E"],["#5B1A2B","#F4E9DC"],["#1F2937","#5CC8FF"],["#3A1F5C","#FFB45C"],["#0B4F6C","#F2F2EC"],["#6B1F1F","#F2D16B"],["#22333B","#9AE6B4"]];
+function hashS(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
+function avatar(p,size){
+if(p.fo&&/^(foto\/[\w.-]+\.(jpe?g|png|webp)|data:image\/)/i.test(p.fo))return`<img class="av av-${size}" src="${esc(p.fo)}" alt="${esc(p.n)}">`;
+const[a,b]=KIT[hashS(Lx(p.cl)||p.n)%KIT.length],ini=p.n.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join("").toUpperCase(),id="av"+hashS(p.id+size).toString(36);
+return`<svg class="av av-${size}" viewBox="0 0 120 140" role="img" aria-label="${esc(t("avatarOf",{n:p.n}))}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="#050B08"/></linearGradient></defs><rect width="120" height="140" rx="16" fill="url(#${id})"/><g fill="none" stroke="${b}" stroke-opacity=".16"><circle cx="60" cy="140" r="52"/><path d="M0 100H120M60 0V30"/></g><circle cx="60" cy="52" r="21" fill="${b}"/><path d="M16 140c3-30 20-46 44-46s41 16 44 46z" fill="${b}"/><text x="60" y="129" text-anchor="middle" font-size="21" font-weight="700" fill="${a}" font-family="Inter,system-ui,sans-serif">${esc(ini)}</text></svg>`;
+}
+
+/* Game DNA: one slice per ability */
+function dna(p,size){
+const A=p.abil;if(!A.length)return"";
+const n=A.length,c=size/2,R=c-44,r0=R*.27,rad=v=>r0+(R-r0)*Math.max(0,Math.min(20,v))/20,ang=i=>-Math.PI/2+i*2*Math.PI/n;
+const P=(a,r)=>`${(c+r*Math.cos(a)).toFixed(1)} ${(c+r*Math.sin(a)).toFixed(1)}`;
+const slice=(i,rv)=>{const a0=ang(i)-Math.PI/n+.035,a1=ang(i)+Math.PI/n-.035;return`M${P(a0,r0)}L${P(a0,rv)}A${rv.toFixed(1)} ${rv.toFixed(1)} 0 0 1 ${P(a1,rv)}L${P(a1,r0)}A${r0.toFixed(1)} ${r0.toFixed(1)} 0 0 0 ${P(a0,r0)}Z`};
+let g=[5,10,15,20].map(v=>`<circle cx="${c}" cy="${c}" r="${rad(v).toFixed(1)}" class="dg"/>`).join("");
+let s="",lab="";
+A.forEach((a,i)=>{const col=GRP[ATTR[a.k][0]][2];
+s+=`<path d="${slice(i,rad(a.pro))}" fill="${col}" fill-opacity=".14" stroke="${col}" stroke-opacity=".75" stroke-dasharray="3 3"/>`;
+s+=`<path d="${slice(i,rad(a.now))}" fill="${col}" fill-opacity="${a.n>0?.9:.38}"><title>${esc(aName(a.k))}: ${a.now} → ${a.pro}</title></path>`;
+const am=ang(i),lx=c+(R+12)*Math.cos(am),ly=c+(R+12)*Math.sin(am),anc=Math.abs(Math.cos(am))<.2?"middle":Math.cos(am)>0?"start":"end";
+lab+=`<text x="${lx.toFixed(1)}" y="${(ly+3.5).toFixed(1)}" text-anchor="${anc}" class="dl">${esc(aShort(a.k))}</text>`});
+return`<svg class="dna" viewBox="0 0 ${size} ${size}" role="img" aria-label="${esc(t("dnaT"))}: ${esc(A.map(a=>aShort(a.k)+" "+a.now).join(", "))}">${g}${s}${lab}<circle cx="${c}" cy="${c}" r="${(r0-3).toFixed(1)}" class="dc"/><text x="${c}" y="${c+2}" text-anchor="middle" class="dn">${f1(p.iNow)}</text><text x="${c}" y="${c+19}" text-anchor="middle" class="dp">→ ${f1(p.iPro)}</text></svg>`;
+}
+
+/* Trajectory with uncertainty band */
+function traj(p){
+if(!p.hasAI)return"";
+const W=560,H=250,L=40,Rm=16,Tp=16,B=34,a0=p.ageF,x1=23,x0=Math.floor(a0);
+const k=3/Math.max(.5,x1-a0),f=x=>p.iNow+(p.iPro-p.iNow)*(1-Math.exp(-k*Math.max(0,x-a0))),u=x=>.35+Math.max(0,x-a0)*.32*(1.55-p.cov/16);
+const lo=Math.max(1,Math.floor(Math.min(p.iNow-u(a0))-1)),hi=Math.min(20,Math.ceil(p.iPro+u(x1)+.5));
+const X=x=>L+(x-x0)/(x1-x0)*(W-L-Rm),Y=v=>Tp+(hi-Math.max(lo,Math.min(hi,v)))/(hi-lo)*(H-Tp-B);
+const pts=[];for(let x=a0;x<=x1+1e-9;x+=(x1-a0)/40)pts.push(x);
+const line=pts.map((x,i)=>(i?"L":"M")+X(x).toFixed(1)+" "+Y(f(x)).toFixed(1)).join("");
+const band=pts.map((x,i)=>(i?"L":"M")+X(x).toFixed(1)+" "+Y(f(x)+u(x)).toFixed(1)).join("")+pts.slice().reverse().map(x=>"L"+X(x).toFixed(1)+" "+Y(f(x)-u(x)).toFixed(1)).join("")+"Z";
+let ax="";for(let a=x0;a<=x1;a++)ax+=`<text x="${X(a).toFixed(1)}" y="${H-12}" text-anchor="middle" class="tx">${a}</text>`;
+let gy="";for(let v=Math.ceil(lo/2)*2;v<=hi;v+=2)gy+=`<line x1="${L}" x2="${W-Rm}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" class="tg"/><text x="${L-8}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end" class="tx">${v}</text>`;
+const m19=a0<19?`<line x1="${X(19).toFixed(1)}" x2="${X(19).toFixed(1)}" y1="${Tp}" y2="${H-B}" class="tm"/><text x="${(X(19)+5).toFixed(1)}" y="${Tp+11}" class="tl">${esc(t("trU19"))}</text>`:"";
+return`<svg class="traj" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t("trT"))}: ${esc(t("trNow"))} ${f1(p.iNow)}, 23: ${f1(f(x1))}">${gy}${ax}${m19}<path d="${band}" class="tb"/><path d="${line}" class="tc"/><circle cx="${X(a0).toFixed(1)}" cy="${Y(p.iNow).toFixed(1)}" r="5" class="td"/><text x="${(X(a0)+8).toFixed(1)}" y="${(Y(p.iNow)+16).toFixed(1)}" class="tl">${esc(t("trNow"))} ${f1(p.iNow)}</text><circle cx="${X(x1).toFixed(1)}" cy="${Y(f(x1)).toFixed(1)}" r="4" class="te"/><text x="${(X(x1)-6).toFixed(1)}" y="${(Y(f(x1)+u(x1))-6).toFixed(1)}" text-anchor="end" class="tl">23: ${f1(f(x1))}</text><text x="${W-Rm}" y="${H-1}" text-anchor="end" class="tx">${esc(t("trAge"))}</text></svg>`;
+}
+
+function confTag(n){return`<span class="cf c${Math.min(n,2)}">${esc(n===0?t("c0"):n===1?t("c1"):t("c2",{n}))}</span>`}
+function abilList(p){
+return Object.keys(GRP).filter(g=>p.pil[g]).map(g=>`<div class="ag" style="--gc:${GRP[g][2]}"><h4><i></i>${esc(gName(g))}<span class="num">${f1(p.pil[g][0])} → ${f1(p.pil[g][1])}</span></h4>${p.abil.filter(a=>ATTR[a.k][0]===g).map(a=>{
+const ev=p.evid.filter(e=>e.w&&e.w[a.k]);
+const why=ev.length?`<ul>${ev.map(e=>{const w=e.w[a.k];return`<li><b class="${w>0?"pos":"neg"} num">${w>0?"+":"−"}${Math.abs(w)}</b><span>${esc(LANG==="it"?e.it:e.en)}</span><em>${esc(t(OGN[e.o]||"oD"))}</em></li>`}).join("")}</ul>`:`<p>${esc(t("estOnly"))}</p>`;
+return`<details class="ar${a.n?"":" est"}"><summary><span class="an">${esc(aName(a.k))}</span><span class="bar" aria-hidden="true"><i class="now" style="width:${a.now*5}%"></i><i class="pro" style="left:${a.now*5}%;width:${(a.pro-a.now)*5}%"></i></span><span class="av2 num">${a.now}<small>→ ${a.pro}</small></span>${confTag(a.n)}</summary><div class="why"><p class="ad">${esc(aDesc(a.k))}</p>${why}</div></details>`}).join("")}</div>`).join("");
+}
+function fits(p){
+if(!p.hasAI||p.cov<3)return null;
+const K=p.abil.map(a=>a.k),v=p.abil.map(a=>a.now),m=avg(v),d=v.map(x=>x-m),nd=Math.hypot(...d);if(!nd)return null;
+return Object.entries(FIT).filter(([c])=>!!ARCH[c][2]===p.gk).map(([c,w])=>{const wv=K.map(k=>w[k]||0),wm=avg(wv),wc=wv.map(x=>x-wm),nw=Math.hypot(...wc);const cos=nw?d.reduce((s,x,i)=>s+x*wc[i],0)/(nd*nw):0;return[c,Math.round(50+50*cos)]}).sort((a,b)=>b[1]-a[1]).slice(0,3);
+}
+function twins(p){
+if(!p.hasAI)return[];
+const V=new Map(p.abil.map(a=>[a.k,a.now]));
+return PL.filter(q=>q.id!==p.id&&q.hasAI&&q.gk===p.gk).map(q=>{let s=0,n=0;for(const a of q.abil)if(V.has(a.k)){s+=(a.now-V.get(a.k))**2;n++}return[q,n?Math.max(0,Math.round(100-9*Math.sqrt(s/n))):0]}).sort((a,b)=>b[1]-a[1]).slice(0,3);
+}
+function seasons(p){
+if(!p.ss.length)return`<p class="note">${esc(t("ssEmpty"))}</p>`;
+const r=p.ss.map(s=>{const[st,co,cl,pr,ti,mi,go,as,url]=s;const ga=(go||0)+(as||0),p90=mi>=90?f1(ga*90/mi):"–";return`<tr><td>${esc(st)}</td><td>${esc(co)}</td><td>${esc(cl||"")}</td><td class="num">${pr??"–"}</td><td class="num">${ti??"–"}</td><td class="num">${mi??"–"}</td><td class="num">${go??"–"}</td><td class="num">${as??"–"}</td><td class="num">${p90}</td><td>${url?`<a href="${href(url)}" target="_blank" rel="noopener">${esc(t("srcLink"))}</a>`:""}</td></tr>`}).join("");
+return`<div class="tblw"><table class="ss"><thead><tr>${["hS","hC","hT","hA","hSt","hM","hG","hAs","hP90","hF"].map(k=>`<th scope="col">${esc(t(k))}</th>`).join("")}</tr></thead><tbody>${r}</tbody></table></div>`;
+}
+
+/* ------------------------------------------------------------------ */
+/* Player profile                                                       */
+/* ------------------------------------------------------------------ */
+
+/* ---------------- Cover page ---------------- */
+Object.assign(T.it,{cvKick:"Talenti verificati, non supposti.",cvH:"I migliori Under 19 del mondo, con ogni voto spiegato.",cvSub:"Questa è un'anteprima: {n} schede scelte tra le {tot} del catalogo. Prospekt verifica ogni dato su fonti pubbliche e la sua AI trasforma i fatti in abilità, traiettorie e confronti.",
+cvGo:"Esplora i talenti",cvHow:"Come lavoriamo",cvP1t:"Fonti verificate",cvP1:"Ogni scheda nasce da fonti pubbliche controllate e revisionate prima di essere pubblicata.",cvP2t:"AI spiegabile",cvP2:"Tocchi un voto e vedi la prova da cui nasce. Le stime restano segnate come stime.",cvP3t:"Ogni settimana",cvP3:"Nuovi talenti, dati aggiornati e una traiettoria che si muove con il giocatore.",
+cvTop:"I tre con la prospettiva più alta",cvDna:"DNA di gioco di {n}",cvF1:"giocatori",cvF2:"paesi",cvF3:"fonti verificate"});
+Object.assign(T.en,{cvKick:"Verified talent, not assumed.",cvH:"The world's best Under-19s, with every rating explained.",cvSub:"This is a preview: {n} profiles picked from the {tot} in the catalogue. Prospekt checks every fact against public sources, and its AI turns them into abilities, trajectories and comparisons.",
+cvGo:"Explore the talent",cvHow:"How we work",cvP1t:"Verified sources",cvP1:"Every profile is built from checked public sources and reviewed before it goes live.",cvP2t:"Explainable AI",cvP2:"Tap a rating and see the evidence behind it. Estimates stay marked as estimates.",cvP3t:"Every week",cvP3:"New talent, updated data and a trajectory that moves with the player.",
+cvTop:"The three with the highest ceiling",cvDna:"Game DNA of {n}",cvF1:"players",cvF2:"countries",cvF3:"verified sources"});
+const CAT={"n": 104, "c": 45, "f": 396};const MAIL="prospekt.scouting@gmail.com";
+Object.assign(T.it,{cvF1:"giocatori nel catalogo",accBtn:"Richiedi l'accesso",accT:"Accesso al catalogo completo",
+accP:"Qui vedi {n} schede. Il catalogo completo ne ha {tot}, da {c} paesi, aggiornate ogni settimana: è riservato a club e professionisti dello scouting, con accesso a pagamento.",
+accHow:"Per richiederlo scrivi a questo indirizzo, indicando il club o l'organizzazione e il tuo ruolo: ti rispondiamo noi.",
+accCopy:"Copia indirizzo",accOk:"Indirizzo copiato.",accNote:"Anteprima: {n} schede su {tot}. Il catalogo completo è ad accesso a pagamento."});
+Object.assign(T.en,{cvF1:"players in the catalogue",accBtn:"Request access",accT:"Access the full catalogue",
+accP:"You're seeing {n} profiles. The full catalogue has {tot}, from {c} countries, updated every week. It is available to clubs and scouting professionals with paid access.",
+accHow:"To request it, email this address with your club or organisation and your role, and we'll get back to you.",
+accCopy:"Copy address",accOk:"Address copied.",accNote:"Preview: {n} of {tot} profiles. The full catalogue requires paid access."});
+document.addEventListener("click",e=>{
+const a=e.target.closest('[data-act="access"],[data-act="copymail"]');if(!a)return;
+if(a.dataset.act==="copymail"){copyText(MAIL,t("accOk"),"#accOk");return}
+const go=()=>{const el=document.getElementById("accesso");if(el)el.scrollIntoView({behavior:window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})};
+if(S.view!=="home"){location.hash="home";setTimeout(go,180)}else go();
+});
+
+function viewHome(){
+const top=PL.filter(p=>p.hasAI&&!p.obs).sort((a,b)=>b.iPro-a.iPro||b.iNow-a.iNow).slice(0,3),star=top[0];
+const nC=new Set(PL.map(p=>p.c)).size,nF=PL.reduce((x,p)=>x+(p.f||[]).length,0);
+app.innerHTML=`<section class="cover" aria-labelledby="cvH">
+<div class="cv-top"><div class="cv-logo"><img class="cv-m" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQcm9zcGVrdCI+PGRlZnM+PGNsaXBQYXRoIGlkPSJwa2MiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2Ii8+PC9jbGlwUGF0aD48L2RlZnM+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIyNTYiIGZpbGw9IiMwQjFBMTMiLz48ZyBjbGlwLXBhdGg9InVybCgjcGtjKSI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjUxMiIgZmlsbD0iIzBCMUExMyIvPjxyZWN0IHg9IjY0IiB5PSIwIiB3aWR0aD0iNjQiIGhlaWdodD0iNTEyIiBmaWxsPSIjMEUyMjE4Ii8+PHJlY3QgeD0iMTI4IiB5PSIwIiB3aWR0aD0iNjQiIGhlaWdodD0iNTEyIiBmaWxsPSIjMEIxQTEzIi8+PHJlY3QgeD0iMTkyIiB5PSIwIiB3aWR0aD0iNjQiIGhlaWdodD0iNTEyIiBmaWxsPSIjMEUyMjE4Ii8+PHJlY3QgeD0iMjU2IiB5PSIwIiB3aWR0aD0iNjQiIGhlaWdodD0iNTEyIiBmaWxsPSIjMEIxQTEzIi8+PHJlY3QgeD0iMzIwIiB5PSIwIiB3aWR0aD0iNjQiIGhlaWdodD0iNTEyIiBmaWxsPSIjMEUyMjE4Ii8+PHJlY3QgeD0iMzg0IiB5PSIwIiB3aWR0aD0iNjQiIGhlaWdodD0iNTEyIiBmaWxsPSIjMEIxQTEzIi8+PHJlY3QgeD0iNDQ4IiB5PSIwIiB3aWR0aD0iNjQiIGhlaWdodD0iNTEyIiBmaWxsPSIjMEUyMjE4Ii8+PC9nPjxnIHN0cm9rZT0iIzVGRDM5QSIgc3Ryb2tlLW9wYWNpdHk9Ii4yIiBzdHJva2Utd2lkdGg9IjEyIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0yMDcgMTE0IEE5OCA5OCAwIDAgMCAyMDcgMzEwIi8+PHBhdGggZD0iTTIwNyAyMiBWMTE0Ii8+PHBhdGggZD0iTTIwNyAzOTggVjQ5MCIvPjwvZz48ZyBzdHJva2U9IiM1RkQzOUEiIHN0cm9rZS13aWR0aD0iMzQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIwNyAzOTggVjExNCBBOTggOTggMCAwIDEgMjA3IDMxMCIvPjwvZz48Y2lyY2xlIGN4PSIyMDciIGN5PSIyMTIiIHI9IjIyIiBmaWxsPSIjRTZGMkVBIi8+PC9zdmc+" alt=""><img class="cv-w" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTM3IDExMiI+PHBhdGggZD0iTTAgMTEyVjEySDY2LjlRODEuNiAxMiA5MC41IDEzLjRROTkuNSAxNC45IDEwNC4xIDE4LjJRMTA4LjcgMjEuNiAxMTAuNCAyNy4zUTExMiAzMyAxMTIgNDEuNFY0NFExMTIgNTIuMSAxMTAuMyA1Ny43UTEwOC43IDYzLjQgMTAzLjkgNjYuOFE5OS4yIDcwLjMgOTAuMiA3MS45UTgxLjIgNzMuNSA2Ni41IDczLjVIMTIuNVYxMTJaTTk5LjUgNDEuNFE5OS41IDM1LjIgOTguMyAzMS41UTk3LjEgMjcuOCA5My42IDI1LjlROTAuMSAyNCA4My4xIDIzLjRRNzYuMiAyMi44IDY0LjUgMjIuOEgxMi41VjYyLjdINjQuNVE3Ni4yIDYyLjcgODMuMSA2MS45UTkwLjEgNjEuMiA5My42IDU5LjJROTcuMSA1Ny4yIDk4LjMgNTMuNVE5OS41IDQ5LjggOTkuNSA0NFoiIGZpbGw9IiNFNkYyRUEiLz48cGF0aCBkPSJNMTQzIDEySDIwOS45UTIyNC41IDEyIDIzMy41IDEzLjNRMjQyLjQgMTQuNiAyNDcuMSAxNy44UTI1MS43IDIxIDI1My4zIDI2LjVRMjU0LjkgMzIuMSAyNTQuOSA0MC41VjQzLjFRMjU0LjkgNTAuOSAyNTMuMSA1Ni42UTI1MS4yIDYyLjIgMjQ2IDY1LjdRMjQwLjcgNjkuMiAyMzAuMyA3MC42TDI1Mi4xIDExMkgyMzkuNkwyMTguMyA3MS41UTIxNyA3MS42IDIxNS42IDcxLjZRMjE0LjIgNzEuNiAyMTIuNyA3MS42SDE1NS41VjExMkgxNDNaTTE1NS41IDYwLjhIMjEwLjdRMjIxLjkgNjAuOCAyMjguMyA2MFEyMzQuNyA1OS4zIDIzNy43IDU3LjRRMjQwLjcgNTUuNSAyNDEuNiA1MlEyNDIuNCA0OC42IDI0Mi40IDQzLjFWNDAuNVEyNDIuNCAzNC4zIDI0MS4zIDMwLjhRMjQwLjEgMjcuMiAyMzYuNiAyNS41UTIzMy4xIDIzLjggMjI2LjEgMjMuM1EyMTkuMSAyMi44IDIwNy41IDIyLjhIMTU1LjVaIiBmaWxsPSIjRTZGMkVBIi8+PHBhdGggZD0iTTMzNi4xIDExNC4xUTMyMS41IDExNC4xIDMxMiAxMTIuMVEzMDIuNiAxMTAuMSAyOTcuMyAxMDQuOFEyOTIgOTkuNCAyODkuOSA4OS40UTI4Ny43IDc5LjQgMjg3LjcgNjMuM1Y2MC43UTI4Ny43IDQ3LjQgMjg5IDM4LjRRMjkwLjMgMjkuNCAyOTMuNSAyMy43UTI5Ni43IDE4LjEgMzAyLjIgMTUuMVEzMDcuNyAxMi4xIDMxNi4xIDExUTMyNC40IDkuOSAzMzYuMSA5LjlIMzYyLjNRMzc0LjEgOS45IDM4Mi40IDExUTM5MC43IDEyLjEgMzk2LjIgMTUuMVE0MDEuNyAxOC4xIDQwNC45IDIzLjdRNDA4LjEgMjkuNCA0MDkuNCAzOC40UTQxMC43IDQ3LjQgNDEwLjcgNjAuN1Y2My4zUTQxMC43IDc5LjQgNDA4LjYgODkuNFE0MDYuNSA5OS40IDQwMS4yIDEwNC44UTM5NS45IDExMC4xIDM4Ni40IDExMi4xUTM3NyAxMTQuMSAzNjIuMyAxMTQuMVpNMzM2LjEgMTAzLjNIMzYyLjNRMzcxLjcgMTAzLjMgMzc4IDEwMi42UTM4NC40IDEwMiAzODguNCA5OS44UTM5Mi40IDk3LjcgMzk0LjUgOTMuM1EzOTYuNyA4OSAzOTcuNCA4MS43UTM5OC4yIDc0LjQgMzk4LjIgNjMuM1Y2MC43UTM5OC4yIDQ5LjIgMzk3LjQgNDEuOFEzOTYuNyAzNC40IDM5NC41IDMwLjFRMzkyLjQgMjUuOCAzODguNCAyMy44UTM4NC40IDIxLjggMzc4IDIxLjNRMzcxLjcgMjAuNyAzNjIuMyAyMC43SDMzNi4xUTMyNi44IDIwLjcgMzIwLjQgMjEuM1EzMTQgMjEuOCAzMTAgMjMuOFEzMDYgMjUuOCAzMDMuOSAzMC4xUTMwMS44IDM0LjQgMzAxIDQxLjhRMzAwLjIgNDkuMiAzMDAuMiA2MC43VjYzLjNRMzAwLjIgNzQuNCAzMDEgODEuN1EzMDEuOCA4OSAzMDMuOSA5My4zUTMwNiA5Ny43IDMxMCA5OS44UTMxNCAxMDIgMzIwLjQgMTAyLjZRMzI2LjggMTAzLjMgMzM2LjEgMTAzLjNaIiBmaWxsPSIjRTZGMkVBIi8+PHBhdGggZD0iTTU1MS4zIDgzLjFRNTUxLjMgNzcuMyA1NTAuNCA3NFE1NDkuNSA3MC43IDU0Ni4zIDY5LjFRNTQzLjEgNjcuNSA1MzYuNCA2N1E1MjkuNyA2Ni41IDUxOC4xIDY2LjNMNDgxLjkgNjUuOFE0NjguNSA2NS42IDQ2MC4zIDY0LjFRNDUyLjIgNjIuNyA0NDggNTkuNlE0NDMuOCA1Ni41IDQ0Mi40IDUxLjNRNDQxIDQ2LjEgNDQxIDM4LjNRNDQxIDI5LjggNDQzIDI0LjJRNDQ0LjkgMTguNyA0NDkuOSAxNS42UTQ1NSAxMi41IDQ2NC4yIDExLjJRNDczLjUgOS45IDQ4OC4xIDkuOUg1MTZRNTI5LjMgOS45IDUzOC4xIDEwLjhRNTQ3IDExLjYgNTUyLjIgMTQuN1E1NTcuNCAxNy43IDU1OS42IDI0LjJRNTYxLjkgMzAuNiA1NjEuOSA0MS45SDU0OS40UTU0OS40IDMzLjIgNTQ3LjcgMjguN1E1NDYuMSAyNC4yIDU0Mi4yIDIyLjZRNTM4LjQgMjEgNTMyIDIwLjlRNTI1LjUgMjAuNyA1MTYgMjAuN0g0ODguOFE0NzcuMSAyMC43IDQ3MC4xIDIxLjJRNDYzLjEgMjEuNiA0NTkuNSAyMy4zUTQ1NiAyNC45IDQ1NC43IDI4LjVRNDUzLjUgMzIuMSA0NTMuNSAzOC4zUTQ1My41IDQzLjYgNDU0LjQgNDYuOFE0NTUuMiA1MCA0NTguMiA1MS42UTQ2MS4yIDUzLjMgNDY3LjMgNTMuOVE0NzMuNSA1NC41IDQ4NC4yIDU0LjZMNTIzIDU1LjJRNTM2LjcgNTUuNCA1NDQuOSA1Ni44UTU1MyA1OC4yIDU1Ny4xIDYxLjNRNTYxLjIgNjQuNCA1NjIuNSA2OS43UTU2My44IDc1IDU2My44IDgzLjFRNTYzLjggOTEuOSA1NjIuMiA5Ny44UTU2MC41IDEwMy44IDU1NS44IDEwNy40UTU1MSAxMTEgNTQyIDExMi41UTUzMyAxMTQuMSA1MTguNCAxMTQuMUg0ODcuOVE0NzQuNiAxMTQuMSA0NjUuNSAxMTIuOVE0NTYuNSAxMTEuNyA0NTEuMSAxMDguMlE0NDUuNyAxMDQuNiA0NDMuNCA5Ny42UTQ0MSA5MC42IDQ0MSA3OC45SDQ1My41UTQ1My41IDg4IDQ1NSA5My4xUTQ1Ni41IDk4LjEgNDYwLjMgMTAwLjJRNDY0IDEwMi40IDQ3MC44IDEwMi45UTQ3Ny41IDEwMy4zIDQ4Ny45IDEwMy4zSDUxNy43UTUyOS40IDEwMy4zIDUzNi4yIDEwMi41UTU0Mi45IDEwMS44IDU0Ni4yIDk5LjdRNTQ5LjQgOTcuNSA1NTAuNCA5My42UTU1MS4zIDg5LjYgNTUxLjMgODMuMVoiIGZpbGw9IiNFNkYyRUEiLz48cGF0aCBkPSJNNTk3LjkgMTEyVjEySDY2NC45UTY3OS41IDEyIDY4OC41IDEzLjRRNjk3LjQgMTQuOSA3MDIgMTguMlE3MDYuNyAyMS42IDcwOC4zIDI3LjNRNzA5LjkgMzMgNzA5LjkgNDEuNFY0NFE3MDkuOSA1Mi4xIDcwOC4yIDU3LjdRNzA2LjYgNjMuNCA3MDEuOCA2Ni44UTY5Ny4xIDcwLjMgNjg4LjEgNzEuOVE2NzkuMSA3My41IDY2NC41IDczLjVINjEwLjRWMTEyWk02OTcuNCA0MS40UTY5Ny40IDM1LjIgNjk2LjIgMzEuNVE2OTUuMSAyNy44IDY5MS41IDI1LjlRNjg4IDI0IDY4MS4xIDIzLjRRNjc0LjEgMjIuOCA2NjIuNCAyMi44SDYxMC40VjYyLjdINjYyLjRRNjc0LjEgNjIuNyA2ODEuMSA2MS45UTY4OCA2MS4yIDY5MS41IDU5LjJRNjk1LjEgNTcuMiA2OTYuMiA1My41UTY5Ny40IDQ5LjggNjk3LjQgNDRaIiBmaWxsPSIjRTZGMkVBIi8+PHBhdGggZD0iTTc0MC42IDExMlYxMkg4MzguOFYyMi40SDc1My4xVjU1LjhIODM1LjJWNjYuMkg3NTMuMVYxMDEuNkg4NDAuNlYxMTJaIiBmaWxsPSIjRTZGMkVBIi8+PHBhdGggZD0iTTg3Mi4xIDExMlYtMS40ZS0xNEg4ODYuMVY0OUg5MDQuN0w5NzcuMSAtMS40ZS0xNEg5OTguMUw5MTguOCA1NC44TDEwMDAuNSAxMTJIOTc5LjVMOTA0LjggNjAuN0g4ODYuMVYxMTJaIiBmaWxsPSIjNUZEMzlBIi8+PHBhdGggZD0iTTEwNzQuNiAxMTJWMjIuNEgxMDI0LjZWMTJIMTEzNy4xVjIyLjRIMTA4Ny4xVjExMloiIGZpbGw9IiNFNkYyRUEiLz48L3N2Zz4=" alt="Prospekt"></div><div class="lang" role="group" aria-label="Language">${["en","it"].map(l=>`<button type="button" data-act="lang" data-v="${l}" aria-pressed="${LANG===l}">${l.toUpperCase()}</button>`).join("")}</div></div>
+<div class="cv-grid"><div class="cv-txt">
+<p class="cv-kick">${esc(t("cvKick"))}</p>
+<h1 id="cvH">${esc(t("cvH"))}</h1>
+<p class="cv-sub">${esc(t("cvSub",{n:PL.length,c:nC,tot:CAT.n}))}</p>
+<div class="cv-acts"><button type="button" class="cv-go" data-act="enter" data-to="scout">${esc(t("cvGo"))}</button><button type="button" class="cv-ghost" data-act="enter" data-to="method">${esc(t("cvHow"))}</button><button type="button" class="cv-ghost" data-act="access">${esc(t("accBtn"))}</button></div>
+<dl class="cv-facts"><div><dt>${esc(t("cvF1"))}</dt><dd class="num">${CAT.n}</dd></div><div><dt>${esc(t("cvF2"))}</dt><dd class="num">${CAT.c}</dd></div><div><dt>${esc(t("cvF3"))}</dt><dd class="num">${CAT.f}</dd></div></dl>
+</div>
+${star?`<figure class="cv-dna">${dna(star,380)}<figcaption><button type="button" class="cv-link" data-act="enter" data-to="p-${esc(star.id)}">${esc(t("cvDna",{n:star.n}))}</button></figcaption></figure>`:""}</div>
+<section class="acc" id="accesso" aria-labelledby="accH"><h2 id="accH">${esc(t("accT"))}</h2><p>${esc(t("accP",{n:PL.length,tot:CAT.n,c:CAT.c}))}</p><p>${esc(t("accHow"))}</p><div class="acc-addr"><span class="acc-mail">${esc(MAIL)}</span><button type="button" data-act="copymail">${esc(t("accCopy"))}</button></div><p class="acc-ok" id="accOk" role="status" aria-live="polite"></p></section>
+<ul class="cv-pts"><li><b>${esc(t("cvP1t"))}</b><span>${esc(t("cvP1"))}</span></li><li><b>${esc(t("cvP2t"))}</b><span>${esc(t("cvP2"))}</span></li><li><b>${esc(t("cvP3t"))}</b><span>${esc(t("cvP3"))}</span></li></ul>
+${top.length?`<div class="cv-top3"><h2>${esc(t("cvTop"))}</h2><ul>${top.map(p=>`<li><button type="button" data-act="enter" data-to="p-${esc(p.id)}">${avatar(p,"sm")}<span><b>${esc(p.n)}</b><small>${esc(archName(p.arch)||roleName(p))}, ${esc(Lx(p.cl))}</small></span><em class="num">${f1(p.iNow)}<small>→ ${f1(p.iPro)}</small></em></button></li>`).join("")}</ul></div>`:""}
+</section>`;
+}
+document.addEventListener("click",e=>{
+const a=e.target.closest('[data-act="enter"]');if(!a)return;
+const to=a.dataset.to||"scout",reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,cv=document.querySelector(".cover");
+S.fromHome=true;
+if(reduce||!cv){location.hash=to;return}
+cv.classList.add("leaving");setTimeout(()=>{location.hash=to},420);
+});
+function viewProfile(id){
+const p=BYID.get(id);
+if(!p){app.innerHTML=`<div class="page"><h1>${esc(t("notFound"))}</h1><p class="lead">${esc(t("notFoundTxt"))}</p><p><a class="btn big" href="#scout">${esc(t("backAll"))}</a></p></div>`;return}
+const order=LIST.length&&LIST.includes(id)?LIST:PL.slice().sort(SORTS.recent).map(x=>x.id);
+const i=order.indexOf(id),prev=i>0?order[i-1]:null,next=i>=0&&i<order.length-1?order[i+1]:null;
+const tags=[];
+if(p.cat)tags.push(`<span class="tag">${esc(t("catTag"))} <b>${esc(p.cat)}</b></span>`);
+if(p.liv)tags.push(`<span class="tag">${esc(t("priTag"))} ${stars(p.liv)}</span>`);
+tags.push(`<span class="tag">${esc(origin(p))}</span>`);
+tags.push(p.rev?`<span class="tag">${esc(t("reviewedOn",{d:fmtD(p.rev)}))}</span>`:`<span class="tag">${esc(t("pending"))}</span>`);
+const closing=p.days19>=0&&p.days19<=120,tab=["ai","stats","report","src"].includes(S.tab)?S.tab:"ai";
+const st=p.st.map(s=>`<li><b class="num">${esc(s[2])}</b><span>${esc(LANG==="it"?(s[0]??s[1]):(s[1]??s[0]))}</span></li>`).join("");
+const pr=Lx(p.pr)||[],di=Lx(p.di)||[];
+const src=p.f.map(f=>`<li><span class="st-k${OFF[f[2]]?" off":""}">${esc(t("t"+(f[2]||"altro")))}</span><a href="${href(f[1])}" target="_blank" rel="noopener">${esc(f[0]||f[1])}</a></li>`).join("");
+const F=fits(p),TW=twins(p);
+const tabs=[["ai","tAI"],["stats","tStats"],["report","tReport"],["src","tSrc"]].map(([v,k])=>`<button type="button" role="tab" class="tb2" data-act="tab" data-v="${v}" aria-selected="${tab===v}">${esc(t(k))}</button>`).join("");
+const aiPanel=!p.hasAI?`<p class="empty">${esc(t("noAI"))}</p>`:`<div class="lab">
+<div class="lab-top"><div class="lab-dna"><h3>${esc(t("dnaT"))}</h3>${dna(p,360)}<p class="lab-cap">${esc(t("dnaCap"))}</p><ul class="lab-leg">${Object.keys(GRP).filter(g=>p.pil[g]).map(g=>`<li style="--gc:${GRP[g][2]}"><i></i>${esc(gName(g))} <b class="num">${f1(p.pil[g][0])}</b></li>`).join("")}</ul></div>
+<div class="lab-tr"><h3>${esc(t("trT"))}</h3>${traj(p)}<p class="lab-cap">${esc(t("trCap"))}</p>
+<div class="lab-fit"><h3>${esc(t("fitT"))}</h3>${F?`<ul class="fit">${F.map(([c,v],j)=>`<li${p.arch===c?' class="me"':""}><span>${esc(archName(c))}</span><i><b style="width:${v}%"></b></i><em class="num">${v}%</em></li>`).join("")}</ul><p class="lab-cap">${esc(t("fitCap"))}</p>`:`<p class="lab-cap">${esc(t("fitLow"))}</p>`}</div></div></div>
+<div class="lab-ab"><h3>${esc(t("abT"))}</h3><p class="lab-cap">${esc(t("abHint"))}</p><div class="abl">${abilList(p)}</div></div>
+${TW.length?`<div class="lab-tw"><h3>${esc(t("twT"))}</h3><p class="lab-cap">${esc(t("twCap"))}</p><ul>${TW.map(([q,v])=>`<li><a href="#p-${esc(q.id)}">${avatar(q,"xs")}<span><b>${esc(q.n)}</b><small>${esc(archName(q.arch)||roleName(q))}</small></span><em class="num">${esc(t("simL",{n:v}))}</em></a></li>`).join("")}</ul></div>`:""}
+<p class="lab-foot">${esc(t("aiBy",{d:fmtD(p.ad)}))}${p.ao?` · <b>${esc(t("aiStale"))}</b>`:""}</p></div>`;
+const statsPanel=`${st?`<h2>${esc(t("keyNums"))}</h2><ul class="nums">${st}</ul>`:""}<h2 style="margin-top:26px">${esc(t("ssT"))}</h2>${seasons(p)}
+<div class="side side2"><div><h3>${esc(t("zone"))}: ${esc(roleName(p))}</h3>${pitch(p.rk,"lg")}</div><div class="win${closing?" closing":""}"><div class="win-h"><span>${esc(t("u19"))}</span><b>${esc(w19(p))}</b></div><div class="win-bar"><span style="width:${Math.round(p.win*100)}%"></span></div><div class="win-ax"><span>16</span><span>17</span><span>18</span><span>19</span></div><p class="cap">${esc(t("u19Cap"))}</p></div></div>`;
+const reportPanel=`<div class="cols"><div>${Lx(p.sg)?`<h3>${esc(t("style"))}</h3><p class="lead">${esc(Lx(p.sg))}</p>`:""}
+${pr.length||di.length?`<div class="sw">${pr.length?`<div><h3>${esc(t("strengths"))}</h3><ul>${pr.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}${di.length?`<div class="minus"><h3>${esc(t("improve"))}</h3><ul>${di.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}</div>`:""}
+${Lx(p.t)?`<h3 style="margin-top:22px">${esc(t("profile"))}</h3><p class="lead">${esc(Lx(p.t))}</p>`:""}</div>
+<div><h2>${esc(t("rating"))}</h2><div class="rating">${cpMeter(p,true)||`<p class="note">–</p>`}${p.caAI?`<p class="note">${esc(t("estAI"))}</p>`:""}${p.growth!=null?`<p class="growth">${esc(t("growth",{n:p.growth}))}</p>`:""}${Lx(p.pm)?`<p class="pm">${esc(Lx(p.pm))}</p>`:""}<p class="note">${esc(t("ratingNote"))}</p></div></div></div>`;
+const srcPanel=`<div class="ev"><div>${p.q!=null?`<h3>${esc(t("confTitle"))}: <span class="num">${p.q}</span>/100</h3>`:""}<p class="note">${esc(t("sourcesN",{n:p.f.length,o:p.nOff}))}</p><p class="note" style="margin-top:8px">${esc(t("confCap"))}</p><div class="dates"><span>${esc(t("verifiedOn",{d:fmtD(p.v)}))}</span><span>${p.rev?esc(t("reviewedOnL",{d:fmtD(p.rev)})):esc(t("notReviewed"))}</span><span>${esc(t("addedOn",{d:fmtD(p.agg)}))}</span></div></div><ul class="src">${src}</ul></div>`;
+app.innerHTML=`<article class="prof">
+<nav class="crumbs" aria-label="${esc(t("backAll"))}"><a href="#scout">← ${esc(t("backAll"))}</a><span class="pn">${prev?`<a class="btn" href="#p-${esc(prev)}">${esc(t("prev"))}</a>`:""}${next?`<a class="btn" href="#p-${esc(next)}">${esc(t("next"))}</a>`:""}</span></nav>
+<header class="hero2"><div class="hero-av">${avatar(p,"lg")}</div><div class="hero-id">
+<p class="ph-k">${esc(roleName(p))}, ${esc(t("ageN",{n:p.age}))}, ${esc(t("born",{y:p.y}))}</p>
+<h1>${esc(p.n)}</h1>
+${p.arch?`<p class="arch-chip"><span>${esc(t("archL"))}</span>${esc(archName(p.arch))}</p>`:""}
+<p class="ph-club">${esc(Lx(p.cl))} <span>${esc(Lx(p.lg))}, ${esc(country(p.c))}</span></p>
+${Lx(p.pq)?`<div class="why-here${p.obs?" obs":""}"><h3>${esc(t("whyT"))}${p.obs?` <span class="obs-b">${esc(t("obsL"))}</span>`:""}</h3><p>${esc(Lx(p.pq))}</p>${p.cr&&p.cr.length?`<ul class="crit">${p.cr.map(c=>`<li title="${esc(cDesc(c))}">${esc(cName(c))}</li>`).join("")}</ul>`:`<p class="note">${esc(t("obsTxt"))}</p>`}</div>`:Lx(p.m)?`<p class="ph-hook">${esc(Lx(p.m))}</p>`:""}
+<div class="ph-tags">${tags.join("")}</div>
+<div class="ph-acts">${slBtn(p)}${cmpBtn(p)}<button type="button" class="btn" data-act="copylink">${esc(t("copyLink"))}</button><span class="copied" id="copyMsg" role="status"></span></div></div>
+${p.hasAI?`<div class="idx"><p class="idx-k">${esc(t("idxT"))}</p><div class="idx-v"><div><span>${esc(t("idxNow"))}</span><b class="num">${f1(p.iNow)}</b></div><i aria-hidden="true">→</i><div><span>${esc(t("idxPro"))}</span><b class="num pro">${f1(p.iPro)}</b></div></div><div class="idx-cov"><i><b style="width:${p.cov/p.abil.length*100}%"></b></i><span>${esc(t("covL",{c:p.cov,n:p.abil.length}))}</span></div></div>`:""}</header>
+<div class="tabs" role="tablist">${tabs}</div>
+<section class="tabp">${tab==="ai"?aiPanel:tab==="stats"?statsPanel:tab==="report"?reportPanel:srcPanel}</section>
+</article>`;
+}
+
+/* ------------------------------------------------------------------ */
+/* Head to head                                                         */
+/* ------------------------------------------------------------------ */
+function radarOverlay(L,keys,mode,size){
+const n=keys.length,c=size/2,R=c-48,ang=i=>-Math.PI/2+i*2*Math.PI/n,P=(i,v)=>{const r=R*Math.max(0,Math.min(20,v))/20;return`${(c+r*Math.cos(ang(i))).toFixed(1)},${(c+r*Math.sin(ang(i))).toFixed(1)}`};
+let g=[5,10,15,20].map(v=>`<polygon points="${keys.map((k,i)=>P(i,v)).join(" ")}" class="rg"/>`).join("")+keys.map((k,i)=>`<line x1="${c}" y1="${c}" x2="${P(i,20).split(",")[0]}" y2="${P(i,20).split(",")[1]}" class="rs"/>`).join("");
+const polys=L.map((p,j)=>{const V=new Map(p.abil.map(a=>[a.k,mode==="pro"?a.pro:a.now]));return`<polygon points="${keys.map((k,i)=>P(i,V.get(k)||0)).join(" ")}" fill="${P_COL[j]}" fill-opacity=".16" stroke="${P_COL[j]}" stroke-width="2.4" stroke-dasharray="${P_DASH[j]}"/>`}).join("");
+const lab=keys.map((k,i)=>{const a=ang(i),x=c+(R+14)*Math.cos(a),y=c+(R+14)*Math.sin(a),anc=Math.abs(Math.cos(a))<.2?"middle":Math.cos(a)>0?"start":"end";return`<text x="${x.toFixed(1)}" y="${(y+3.5).toFixed(1)}" text-anchor="${anc}" class="dl">${esc(aShort(k))}</text>`}).join("");
+return`<svg class="dna radar" viewBox="0 0 ${size} ${size}" role="img" aria-label="${esc(t("radarT"))}">${g}${polys}${lab}</svg>`;
+}
+function viewCompare(){
+const L=CMP.map(id=>BYID.get(id)).filter(Boolean);
+if(!L.length){app.innerHTML=`<div class="page"><h1>${esc(t("cmpTitle"))}</h1><p class="empty">${esc(t("cmpEmpty"))}</p><p><a class="btn big" href="#scout">${esc(t("goScout"))}</a></p></div>`;return}
+const mode=S.cmpMode==="pro"?"pro":"now",A=L.filter(p=>p.hasAI),miss=L.filter(p=>!p.hasAI);
+const allGK=A.every(p=>p.gk),allO=A.every(p=>!p.gk),keys=allGK?ORD_G:allO?ORD_O:SHARED;
+const val=(p,k)=>{const a=p.abil.find(x=>x.k===k);return a?(mode==="pro"?a.pro:a.now):null};
+const wins=new Map(A.map(p=>[p.id,0]));let ties=0;
+const rows=keys.map(k=>{const vs=A.map(p=>val(p,k));const mx=Math.max(...vs.map(v=>v??-1));const w=vs.filter(v=>v===mx).length===1?A[vs.indexOf(mx)]:null;if(w)wins.set(w.id,wins.get(w.id)+1);else ties++;return{k,vs,w}});
+const idx=p=>mode==="pro"?p.iPro:p.iNow,arg=f=>A.length?A.reduce((b,p)=>f(p)>f(b)?p:b,A[0]):null;
+const lead=arg(p=>p.iNow),ceil=arg(p=>p.iPro),grow=arg(p=>p.iPro-p.iNow),data=arg(p=>p.cov*100+(p.q||0)),time=L.reduce((b,p)=>p.days19>b.days19?p:b,L[0]);
+const colOf=p=>P_COL[A.indexOf(p)]||"var(--mu)";
+const fighters=L.map((p,j)=>{const ai=A.indexOf(p);return`<div class="ft" style="--pc:${ai>=0?P_COL[ai]:"#8A9A90"}">${avatar(p,"md")}<div><h3><a href="#p-${esc(p.id)}">${esc(p.n)}</a></h3><p class="sub">${esc(archName(p.arch)||roleName(p))}</p><p class="sub">${esc(t("ageN",{n:p.age}))}, ${esc(Lx(p.cl))}</p>${p.hasAI?`<p class="ft-i num">${f1(idx(p))}<small>${esc(mode==="pro"?t("idxPro"):t("idxNow"))}</small></p><p class="ft-w num">${esc(t("winsOf",{w:wins.get(p.id)}))}</p>`:""}<button type="button" class="btn" data-act="cmp" data-id="${esc(p.id)}">${esc(t("remove"))}</button></div></div>${j<L.length-1?`<span class="vs" aria-hidden="true">vs</span>`:""}`}).join("");
+let sum="";
+if(A.length>=2){const second=A.filter(p=>p!==lead).reduce((b,p)=>p.iNow>b.iNow?p:b);const d=lead.iNow-second.iNow;
+sum=d<.05?`<p>${esc(t("vLevel"))}</p>`:`<p>${esc(t("vLead",{a:lead.n,d:f1(d),w:wins.get(lead.id),n:keys.length}))}</p>`;
+sum+=ceil===lead?`<p>${esc(t("vProSame",{a:lead.n}))}</p>`:`<p>${esc(t("vProOther",{b:ceil.n,g:f1(ceil.iPro-ceil.iNow)}))}</p>`}
+const vcard=(k,p,v)=>p?`<li style="--pc:${colOf(p)}"><span>${esc(t(k))}</span><b>${esc(p.n)}</b><em class="num">${esc(v)}</em></li>`:"";
+const verdict=A.length>=2?`<div class="verdict"><h2>${esc(t("vTitle"))}</h2>${sum}<ul>${vcard("vNow",lead,f1(lead.iNow))}${vcard("vPro",ceil,f1(ceil.iPro))}${vcard("vGrow",grow,"+"+f1(grow.iPro-grow.iNow))}${vcard("vWins",arg(p=>wins.get(p.id)),String(Math.max(...wins.values())))}${vcard("vData",data,data.cov+"/"+data.abil.length)}${vcard("vTime",time,w19(time))}</ul></div>`:"";
+const h2h=A.length>=2?`<div class="h2h${A.length===2?" two":""}"><h2>${esc(t("h2hT"))}</h2><p class="note">${esc(t("tieN",{n:ties}))}${allGK||allO?"":" · "+esc(t("vMixed"))}</p>${rows.map(r=>`<div class="hr"><span class="hn">${esc(aName(r.k))}</span>${A.length===2?`<div class="hb"><span class="hv num${r.w===A[0]?" win":""}">${r.vs[0]??"–"}</span><i class="l"><b style="width:${(r.vs[0]||0)*5}%;background:${P_COL[0]}"></b></i><i class="r"><b style="width:${(r.vs[1]||0)*5}%;background:${P_COL[1]}"></b></i><span class="hv num${r.w===A[1]?" win":""}">${r.vs[1]??"–"}</span></div>`:`<div class="hb3">${A.map((p,j)=>`<div><i><b style="width:${(r.vs[j]||0)*5}%;background:${P_COL[j]}"></b></i><span class="hv num${r.w===p?" win":""}">${r.vs[j]??"–"}</span></div>`).join("")}</div>`}</div>`).join("")}</div>`:"";
+const pil=A.length>=2?`<div class="pil"><h2>${esc(t("pilT"))}</h2><div class="pil-g">${Object.keys(GRP).map(g=>{const vs=A.map(p=>p.pil[g]?p.pil[g][mode==="pro"?1:0]:null);if(vs.every(v=>v==null))return"";const mx=Math.max(...vs.map(v=>v??-1));return`<div style="--gc:${GRP[g][2]}"><h3><i></i>${esc(gName(g))}</h3>${A.map((p,j)=>`<p class="${vs[j]===mx&&vs.filter(v=>v===mx).length===1?"win":""}"><span style="color:${P_COL[j]}">●</span> ${esc(p.n.split(" ").slice(-1)[0])} <b class="num">${vs[j]==null?"–":f1(vs[j])}</b></p>`).join("")}</div>`}).join("")}</div></div>`:"";
+const best=(f,v)=>{const vals=L.map(f).filter(x=>typeof x==="number");return vals.length>1&&v===Math.max(...vals)};
+const num=(f,fmt,hi=true)=>L.map(p=>{const v=f(p);return`<div class="num${hi&&best(f,v)?" best":""}">${v==null?"–":esc(fmt?fmt(v,p):v)}</div>`}).join("");
+const txt=f=>L.map(p=>`<div>${f(p)||"–"}</div>`).join("");
+const row=(k,cells)=>`<div class="rl">${esc(t(k))}</div>${cells}`;
+const list=a=>a&&a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+app.innerHTML=`<div class="page duel"><h1>${esc(t("duelT"))}</h1><p class="lead">${esc(t("cmpLead"))}</p>
+<div class="modes" role="group">${[["now","modeNow"],["pro","modePro"]].map(([v,k])=>`<button type="button" class="btn" data-act="cmode" data-v="${v}" aria-pressed="${mode===v}">${esc(t(k))}</button>`).join("")}</div>
+<div class="lab arena"><div class="fighters n${L.length}">${fighters}</div>${miss.map(p=>`<p class="lab-cap">${esc(t("noAIcmp",{n:p.n}))}</p>`).join("")}
+${A.length>=2?`<div class="arena-g">${verdict}<div class="rad"><h2>${esc(t("radarT"))}</h2>${radarOverlay(A,keys,mode,380)}<ul class="lab-leg">${A.map((p,j)=>`<li style="--gc:${P_COL[j]}"><i class="${j?"d"+j:""}"></i>${esc(p.n)}</li>`).join("")}</ul></div></div>${pil}${h2h}`:""}</div>
+<h2 class="tt">${esc(t("tableT"))}</h2><div class="cmp-wrap"><div class="cmp" style="--n:${L.length}">
+<div class="rl hdr"></div>${L.map(p=>`<div class="hdr">${pitch(p.rk,"sm")}<h3><a href="#p-${esc(p.id)}">${esc(p.n)}</a></h3><p class="sub">${esc(roleName(p))}</p></div>`).join("")}
+${row("rClub",txt(p=>esc(Lx(p.cl))))}${row("rLeague",txt(p=>esc(Lx(p.lg))))}${row("rNat",txt(p=>esc(country(p.c))))}
+${row("rAge",num(p=>p.age,null,false))}${row("rWinL",txt(p=>esc(w19(p))))}${row("rCat",txt(p=>esc(p.cat||"")))}${row("rPri",txt(p=>stars(p.liv)))}
+${row("rCur",num(p=>p.ca))}${row("rPot",num(p=>p.pa))}${row("rGrowL",num(p=>p.growth,v=>"+"+v))}${row("rConf",num(p=>p.q))}
+${row("rSrc",txt(p=>esc(t("sourcesN",{n:p.f.length,o:p.nOff}))))}${row("rRev",txt(p=>esc(p.rev?t("yes"):t("no"))))}
+${row("rNums",txt(p=>list(p.st.slice(0,3).map(s=>(LANG==="it"?(s[0]??s[1]):(s[1]??s[0]))+": "+s[2]))))}
+${row("rStyle",txt(p=>esc(Lx(p.sg)||"")))}${row("rStr",txt(p=>list(Lx(p.pr))))}${row("rImp",txt(p=>list(Lx(p.di))))}
+</div></div></div>`;
+}
+document.addEventListener("click",e=>{
+const a=e.target.closest('[data-act="tab"],[data-act="cmode"]');if(!a)return;
+if(a.dataset.act==="tab"){S.tab=a.dataset.v;render(true);const b=document.querySelector(`[data-act="tab"][data-v="${a.dataset.v}"]`);if(b)b.focus()}
+else{S.cmpMode=a.dataset.v;render(true)}
+});
+
+
+const ROLE={Portiere:["Portiere","Goalkeeper","gk"],Difensore:["Difensore","Centre-back","def"],Terzino:["Terzino","Full-back","fb"],Centrocampista:["Centrocampista","Midfielder","mid"],Trequartista:["Trequartista","Attacking midfielder","am"],Ala:["Ala","Winger","wing"],Esterno:["Esterno","Wide player","wide"],Attaccante:["Attaccante","Forward","fw"]};
+const GROUP={gk:"gk",def:"def",fb:"def",mid:"mid",am:"mid",wing:"att",wide:"att",fw:"att"};
+const AREA={IT:["Italia","Italy"],EU:["Europa","Europe"],AF:["Africa","Africa"],AS:["Asia","Asia"],NA:["Nord e Centro America","North & Central America"],SA:["Sud America","South America"],OC:["Oceania","Oceania"]};
+const CEN={Albania:"Albania",Argentina:"Argentina",Australia:"Australia",Belgio:"Belgium",Brasile:"Brazil",Canada:"Canada",Cile:"Chile",Cina:"China",Colombia:"Colombia","Corea del Sud":"South Korea",Croazia:"Croatia",Danimarca:"Denmark",Ecuador:"Ecuador",Egitto:"Egypt",Figi:"Fiji",Francia:"France",Germania:"Germany",Giamaica:"Jamaica",Giappone:"Japan","Guinea-Bissau":"Guinea-Bissau",Honduras:"Honduras",Inghilterra:"England",Islanda:"Iceland",Italia:"Italy",Kazakistan:"Kazakhstan",Marocco:"Morocco",Messico:"Mexico",Mozambico:"Mozambique","Nuova Zelanda":"New Zealand","Paesi Bassi":"Netherlands",Panama:"Panama","Peru'":"Peru","Perù":"Peru",Polonia:"Poland",Portogallo:"Portugal",Romania:"Romania",Senegal:"Senegal",Serbia:"Serbia","Stati Uniti":"United States",Svezia:"Sweden",Tagikistan:"Tajikistan",Tanzania:"Tanzania",Turchia:"Turkey",Ucraina:"Ukraine",Uruguay:"Uruguay",Uzbekistan:"Uzbekistan",Vietnam:"Vietnam"};
+const country=c=>LANG==="it"?String(c||"").replace("Peru'","Perù"):(CEN[c]||c);
+const roleName=p=>{const r=ROLE[p.p];return r?(LANG==="it"?r[0]:r[1]):p.p};
+const OFF={club:1,federazione:1,lega:1};
+
+/* ------------------------------------------------------------------ */
+/* Data                                                                 */
+/* ------------------------------------------------------------------ */
+const TODAY=new Date();TODAY.setHours(0,0,0,0);
+const slugify=s=>String(s).normalize("NFKD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function norm(r){
+const nb=parseD(r.nb);
+let age=TODAY.getFullYear()-nb.getFullYear();
+if(TODAY<new Date(TODAY.getFullYear(),nb.getMonth(),nb.getDate()))age--;
+const d16=new Date(nb.getFullYear()+16,nb.getMonth(),nb.getDate()),d19=new Date(nb.getFullYear()+19,nb.getMonth(),nb.getDate());
+const role=ROLE[r.p]||[r.p,r.p,"fw"];
+const f=Array.isArray(r.f)?r.f.filter(x=>Array.isArray(x)&&x[1]):[];
+return{...r,id:r.slug||slugify(r.n),age,y:r.y||nb.getFullYear(),
+days19:Math.round((d19-TODAY)/864e5),win:Math.max(0,Math.min(1,(TODAY-d16)/(d19-d16))),
+rk:role[2],grp:GROUP[role[2]]||"att",
+growth:(typeof r.ca==="number"&&typeof r.pa==="number")?r.pa-r.ca:null,
+f,nOff:f.filter(x=>OFF[x[2]]).length,st:Array.isArray(r.st)?r.st:[],
+q:typeof r.q==="number"?r.q:null,agg:r.agg||r.v||"2026-01-01"};
+}
+let SNAP;
+try{SNAP=JSON.parse($("#dati").textContent)}catch(e){SNAP={aggiornato:null,giocatori:[]}}
+let DATA=SNAP,PL=[],BYID=new Map(),LIST=[];
+function load(d){DATA=d;PL=(d.giocatori||[]).filter(r=>r&&r.n&&r.nb).map(r=>aiNorm(norm(r)));BYID=new Map(PL.map(p=>[p.id,p]))}
+load(SNAP);
+
+/* ------------------------------------------------------------------ */
+/* State                                                                */
+/* ------------------------------------------------------------------ */
+const DEF={q:"",area:"all",role:"all",age:"all",cat:"all",origin:"all",rev:false,sort:"recent"};
+const S={...DEF,...store.get("pk-filtri",{}),view:"scout",id:null};
+const saveF=()=>store.set("pk-filtri",{q:S.q,area:S.area,role:S.role,age:S.age,cat:S.cat,origin:S.origin,rev:S.rev,sort:S.sort});
+const SL=new Set(store.get("pk-lista",[]));
+let NOTES=store.get("pk-note",{});
+let CMP=store.get("pk-confronto",["lacine-megnan-pave","lorenzo-mezzotero"]).slice(0,3);
+const saveSL=()=>store.set("pk-lista",[...SL]);
+const saveCMP=()=>store.set("pk-confronto",CMP);
+
+/* ------------------------------------------------------------------ */
+/* Pieces                                                               */
+/* ------------------------------------------------------------------ */
+const ZONES={gk:[[3,23,11,18]],def:[[17,13,16,38]],fb:[[17,3,22,13],[17,48,22,13]],mid:[[37,15,26,34]],am:[[58,20,17,24]],wing:[[62,3,27,13],[62,48,27,13]],wide:[[40,3,42,13],[40,48,42,13]],fw:[[76,20,17,24]]};
+function pitch(k,size){
+const z=(ZONES[k]||ZONES.fw).map(([x,y,w,h])=>`<rect class="zone" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>`).join("");
+return`<svg class="pitch ${size}" viewBox="0 0 100 64" aria-hidden="true"><rect class="turf" x="1" y="1" width="98" height="62" rx="3"/><g class="lines"><rect x="1" y="1" width="98" height="62" rx="3"/><line x1="50" y1="1" x2="50" y2="63"/><circle cx="50" cy="32" r="8"/><rect x="1" y="16" width="15" height="32"/><rect x="84" y="16" width="15" height="32"/><rect x="1" y="25" width="5" height="14"/><rect x="94" y="25" width="5" height="14"/></g>${z}<path class="dir" d="M88 4 l6 3 -6 3z"/></svg>`;
+}
+function cpMeter(p,big){
+if(typeof p.ca!=="number"||typeof p.pa!=="number")return"";
+const c=Math.max(0,Math.min(100,p.ca)),q=Math.max(0,Math.min(100,p.pa));
+return`<div class="cp${big?" big-cp":""}" role="img" aria-label="${esc(t("now"))} ${c}, ${esc(t("potential"))} ${q}"><div class="cp-bar"><span class="cp-pot" style="left:${c}%;width:${Math.max(0,q-c)}%"></span><span class="cp-now" style="width:${c}%"></span><span class="cp-pin" style="left:calc(${q}% - 1.5px)"></span></div><div class="cp-lab"><span>${esc(t("now"))} <b class="num">${c}</b></span><span>${esc(t("potential"))} <b class="num">${q}</b></span></div></div>`;
+}
+const confLine=p=>p.q==null?"":`<div class="conf"><span>${esc(t("data"))}</span><i><span style="width:${Math.max(0,Math.min(100,p.q))}%"></span></i><b class="num">${p.q}</b></div>`;
+function w19(p){
+if(p.days19<0)return t("aged");
+if(p.days19===0)return t("turns19today");
+if(p.days19===1)return t("turns19one");
+if(p.days19<=120)return t("turns19",{d:p.days19});
+const m=Math.round(p.days19/30.44);return m===1?t("monthLeft"):t("monthsLeft",{m});
+}
+function origin(p){
+if(p.cod==="SCOUT"||!p.cod)return t("originScout");
+if(p.cod==="STAFF")return t("originStaff");
+const l=Lx(p.li);return (l||p.cod)+(p.pos!=null?" #"+p.pos:"");
+}
+const latestAgg=()=>PL.reduce((m,p)=>p.agg>m?p.agg:m,"");
+function isNew(p){const L=latestAgg();if(!L)return false;return(parseD(L)-parseD(p.agg))/864e5<=6}
+function flags(p){
+let h="";
+if(p.days19>=0&&p.days19<=120)h+=`<span class="flag gold">${esc(w19(p))}</span>`;
+if(isNew(p))h+=`<span class="flag new">${esc(t("isNew"))}</span>`;
+if(!p.rev)h+=`<span class="flag">${esc(t("pending"))}</span>`;
+if(p.cod&&p.cod!=="SCOUT"&&p.cod!=="STAFF")h+=`<span class="flag blue">${esc(origin(p))}</span>`;
+return h;
+}
+const slBtn=p=>`<button type="button" class="btn" data-act="star" data-id="${esc(p.id)}" aria-pressed="${SL.has(p.id)}">${esc(SL.has(p.id)?t("inSL"):t("addSL"))}</button>`;
+const cmpBtn=p=>{const on=CMP.includes(p.id);return`<button type="button" class="btn dark" data-act="cmp" data-id="${esc(p.id)}" aria-pressed="${on}"${!on&&CMP.length>=3?" disabled":""}>${esc(on?t("inCmp"):t("addCmp"))}</button>`};
+function card(p,mini){
+return`<li class="card${mini?" mini":""}"><div class="card-top">${avatar(p,"sm")}<div><h3><a class="card-link" href="#p-${esc(p.id)}">${esc(p.n)}</a></h3><p class="sub">${esc(t("ageN",{n:p.age}))}, ${esc(roleName(p))}, ${esc(country(p.c))}</p></div></div><p class="club"><span>${esc(Lx(p.cl))}</span><span class="lg">${esc(Lx(p.lg))}</span></p>${p.hasAI?`<p class="ailine"><span class="arch">${esc(archName(p.arch)||roleName(p))}</span><span class="idx2 num" title="${esc(t("idxT"))}">${f1(p.iNow)}<small>→ ${f1(p.iPro)}</small></span></p>`:""}${mini?"":`<p class="hook">${esc(Lx(p.m))}</p>`}${cpMeter(p)}${mini?"":confLine(p)}<div class="flags">${flags(p)}${p.obs?`<span class="obs-b">${esc(t("obsL"))}</span>`:""}</div>${mini?"":`<div class="acts">${slBtn(p)}${cmpBtn(p)}</div>`}</li>`;
+}
+const stars=l=>{if(!l)return"";const n=Math.max(0,Math.min(4,5-l));return`<span class="stars" aria-label="${n}/4">${"★".repeat(n)}<span class="off">${"★".repeat(4-n)}</span></span>`};
+
+/* ------------------------------------------------------------------ */
+/* Filtering                                                            */
+/* ------------------------------------------------------------------ */
+const SORTS={recent:(a,b)=>b.agg.localeCompare(a.agg)||a.n.localeCompare(b.n),
+pot:(a,b)=>(b.pa??-1)-(a.pa??-1)||a.n.localeCompare(b.n),
+cur:(a,b)=>(b.ca??-1)-(a.ca??-1)||a.n.localeCompare(b.n),
+grow:(a,b)=>(b.growth??-99)-(a.growth??-99)||a.n.localeCompare(b.n),
+conf:(a,b)=>(b.q??-1)-(a.q??-1)||a.n.localeCompare(b.n),
+young:(a,b)=>String(b.nb).localeCompare(String(a.nb))||a.n.localeCompare(b.n),
+name:(a,b)=>a.n.localeCompare(b.n,loc()),
+pri:(a,b)=>(a.liv||9)-(b.liv||9)||a.n.localeCompare(b.n),
+ai:(a,b)=>(b.iPro??-1)-(a.iPro??-1)||a.n.localeCompare(b.n),
+ainow:(a,b)=>(b.iNow??-1)-(a.iNow??-1)||a.n.localeCompare(b.n)};
+const hay=p=>[p.n,...(Array.isArray(p.cl)?p.cl:[p.cl]),...(Array.isArray(p.lg)?p.lg:[p.lg]),p.c,CEN[p.c]].join(" ").toLowerCase();
+function match(p,skip){
+const q=S.q.trim().toLowerCase();
+if(q&&!hay(p).includes(q))return false;
+if(skip!=="area"&&S.area!=="all"&&p.z!==S.area)return false;
+if(skip!=="role"&&S.role!=="all"&&p.grp!==S.role)return false;
+if(skip!=="age"&&S.age!=="all"&&String(p.age)!==S.age)return false;
+if(skip!=="cat"&&S.cat!=="all"&&p.cat!==S.cat)return false;
+if(skip!=="origin"&&S.origin!=="all"&&((S.origin==="it")!==(p.z==="IT")))return false;
+if(S.rev&&!p.rev)return false;
+return true;
+}
+const filtered=skip=>PL.filter(p=>match(p,skip));
+
+/* ------------------------------------------------------------------ */
+/* Views                                                                */
+/* ------------------------------------------------------------------ */
+const app=$("#app");
+function stats(){
+const n=PL.length,countries=new Set(PL.map(p=>p.c)).size,leagues=new Set(PL.map(p=>Array.isArray(p.lg)?(p.lg[0]||p.lg[1]):p.lg)).size,sources=PL.reduce((s,p)=>s+p.f.length,0);
+const qs=PL.filter(p=>p.q!=null).map(p=>p.q);
+return{n,countries,leagues,sources,conf:qs.length?Math.round(qs.reduce((a,b)=>a+b,0)/qs.length):"–"};
+}
+function rail(kind){
+let items=[],title,desc,mk="";
+if(kind==="new"){items=PL.filter(isNew).sort(SORTS.recent);title=t("rNew");desc=t("rNewD")}
+else if(kind==="grow"){items=PL.filter(p=>p.growth!=null).sort(SORTS.grow);title=t("rGrow");desc=t("rGrowD");mk="blue"}
+else{items=PL.filter(p=>p.days19>=0&&p.days19<=120).sort((a,b)=>a.days19-b.days19);title=t("rWin");desc=t("rWinD");mk="gold"}
+items=items.slice(0,10);
+return`<div class="rail"><div class="rail-h"><h2><span class="mark ${mk}" aria-hidden="true"></span>${esc(title)}</h2><p>${esc(desc)}</p></div>${items.length?`<ul class="track">${items.map(p=>card(p,true)).join("")}</ul>`:`<p class="rail-empty">${esc(t("rEmpty"))}</p>`}</div>`;
+}
+function viewScout(){
+const D=stats();
+app.innerHTML=`<section class="intro"><div><h1>${esc(t("h1"))}</h1><p>${esc(t("lede",{n:D.n,c:D.countries}))}</p><p class="acc-note">${esc(t("accNote",{n:PL.length,tot:CAT.n}))}<button type="button" data-act="access">${esc(t("accBtn"))}</button></p>${DATA.aggiornato?`<p class="updated">${esc(t("updated",{d:fmtD(DATA.aggiornato)}))}</p>`:""}</div>
+<dl class="facts"><div><dt>${esc(t("fPlayers"))}</dt><dd class="num">${D.n}</dd></div><div><dt>${esc(t("fCountries"))}</dt><dd class="num">${D.countries}</dd></div><div><dt>${esc(t("fLeagues"))}</dt><dd class="num">${D.leagues}</dd></div><div><dt>${esc(t("fSources"))}</dt><dd class="num">${D.sources}</dd></div><div><dt>${esc(t("fConf"))}</dt><dd class="num">${D.conf}</dd></div></dl></section>
+<section class="rails" aria-label="${esc(t("highlights"))}">${rail("new")}${rail("grow")}${rail("window")}</section>
+<section class="board" id="board"><aside class="filters" id="filters" aria-label="${esc(t("filters"))}">
+<div class="f-h"><h2>${esc(t("filters"))}</h2><button type="button" class="linkbtn" data-act="reset">${esc(t("reset"))}</button></div>
+<label class="fg"><span>${esc(t("search"))}</span><input type="search" class="search" id="q" placeholder="${esc(t("searchPh"))}" value="${esc(S.q)}" autocomplete="off"></label>
+<div class="fg"><span id="lb-area">${esc(t("area"))}</span><div class="chips" id="fc-area" role="group" aria-labelledby="lb-area"></div></div>
+<div class="fg"><span id="lb-role">${esc(t("role"))}</span><div class="chips" id="fc-role" role="group" aria-labelledby="lb-role"></div></div>
+<div class="fg"><span id="lb-age">${esc(t("age"))}</span><div class="chips" id="fc-age" role="group" aria-labelledby="lb-age"></div></div>
+<div class="fg"><span id="lb-cat">${esc(t("category"))}</span><div class="chips" id="fc-cat" role="group" aria-labelledby="lb-cat"></div></div>
+<div class="fg"><span id="lb-origin">${esc(t("origin"))}</span><div class="chips" id="fc-origin" role="group" aria-labelledby="lb-origin"></div></div>
+<label class="toggle"><input type="checkbox" id="rev"${S.rev?" checked":""}> ${esc(t("reviewedOnly"))}</label></aside>
+<div class="results"><div class="res-h"><h2 id="resCount" class="num" aria-live="polite"></h2><div class="res-tools"><button type="button" class="ftoggle" data-act="ftoggle" aria-controls="filters" aria-expanded="false">${esc(t("filters"))}</button><label><select id="sort" aria-label="${esc(t("sortBy"))}">${[["recent","sRecent"],["ai","sAI"],["ainow","sAINow"],["pot","sPot"],["cur","sCur"],["grow","sGrow"],["conf","sConf"],["young","sYoung"],["pri","sPri"],["name","sName"]].map(([v,k])=>`<option value="${v}"${S.sort===v?" selected":""}>${esc(t(k))}</option>`).join("")}</select></label></div></div><ul class="grid" id="grid"></ul></div></section>`;
+renderChips();renderResults();
+}
+function chipGroup(el,key,opts){
+const base=filtered(key);
+el.innerHTML=opts.map(([v,label,test])=>{const n=v==="all"?base.length:base.filter(test).length;return`<button type="button" class="chip" data-act="chip" data-k="${key}" data-v="${esc(v)}" aria-pressed="${S[key]===v}">${esc(label)} <small class="num">${n}</small></button>`}).join("");
+}
+function renderChips(){
+const ar=$("#fc-area");if(!ar)return;
+chipGroup(ar,"area",[["all",t("all"),()=>true],...Object.keys(AREA).map(k=>[k,LANG==="it"?AREA[k][0]:AREA[k][1],p=>p.z===k])]);
+chipGroup($("#fc-role"),"role",[["all",t("all"),()=>true],["gk",t("gk"),p=>p.grp==="gk"],["def",t("def"),p=>p.grp==="def"],["mid",t("mid"),p=>p.grp==="mid"],["att",t("att"),p=>p.grp==="att"]]);
+chipGroup($("#fc-age"),"age",[["all",t("all"),()=>true],["16","16",p=>p.age===16],["17","17",p=>p.age===17],["18","18",p=>p.age===18]]);
+chipGroup($("#fc-cat"),"cat",[["all",t("all"),()=>true],["A","A",p=>p.cat==="A"],["B","B",p=>p.cat==="B"],["C","C",p=>p.cat==="C"],["D","D",p=>p.cat==="D"]]);
+chipGroup($("#fc-origin"),"origin",[["all",t("all"),()=>true],["it",t("italian"),p=>p.z==="IT"],["foreign",t("foreign"),p=>p.z!=="IT"]]);
+}
+function renderResults(){
+const g=$("#grid");if(!g)return;
+const L=filtered().sort(SORTS[S.sort]||SORTS.recent);
+LIST=L.map(p=>p.id);
+$("#resCount").textContent=L.length===1?t("nPlayer"):t("nPlayers",{n:L.length});
+g.innerHTML=L.length?L.map(p=>card(p,false)).join(""):`<li class="empty">${esc(t("noMatch"))} <button type="button" class="linkbtn" data-act="reset">${esc(t("resetAll"))}</button></li>`;
+}
+function viewShortlist(){
+const L=[...SL].map(id=>BYID.get(id)).filter(Boolean);
+app.innerHTML=`<div class="page"><h1>${esc(t("slTitle"))}</h1><p class="lead">${esc(t("slLead"))}</p>
+${L.length?`<div class="tools"><button type="button" class="btn big" data-act="copysl">${esc(t("copySL"))}</button><button type="button" class="btn big" data-act="clearsl">${esc(t("clearSL"))}</button><span class="copied" id="slMsg" role="status"></span></div>
+<ul class="sl">${L.map(p=>`<li><div><h3><a href="#p-${esc(p.id)}">${esc(p.n)}</a></h3><p class="sub">${esc(t("ageN",{n:p.age}))}, ${esc(roleName(p))}, ${esc(country(p.c))}</p><p class="club"><span>${esc(Lx(p.cl))}</span><span class="lg">${esc(Lx(p.lg))}</span></p><div class="flags">${flags(p)}</div></div>
+<label><span>${esc(t("notes"))}</span><textarea data-note="${esc(p.id)}" rows="3">${esc(NOTES[p.id]||"")}</textarea></label>
+<div class="acts">${cmpBtn(p)}<button type="button" class="btn" data-act="star" data-id="${esc(p.id)}">${esc(t("remove"))}</button></div></li>`).join("")}</ul>`
+:`<p class="empty">${esc(t("slEmpty"))}</p><p><a class="btn big" href="#scout">${esc(t("goScout"))}</a></p>`}</div>`;
+}
+function viewMethod(){
+app.innerHTML=`<div class="page"><h1>${esc(t("mTitle"))}</h1><p class="lead">${esc(t("mLead"))}</p><div class="method">${critBlock()}${[7,8,9,1,2,3,4,5,6].map(i=>`<section><h2>${esc(t("m"+i+"t"))}</h2><p>${esc(t("m"+i))}</p></section>`).join("")}</div></div>`;
+}
+
+/* ------------------------------------------------------------------ */
+/* Shell                                                                */
+/* ------------------------------------------------------------------ */
+function shell(){
+document.documentElement.lang=LANG;
+document.querySelectorAll("[data-nav]").forEach(a=>{const v=a.dataset.nav;const label={scout:"nScout",shortlist:"nShort",compare:"nCmp",method:"nMethod"}[v];const n=v==="shortlist"?SL.size:v==="compare"?CMP.length:0;a.innerHTML=esc(t(label))+(v==="shortlist"||v==="compare"?`<span class="cnt num">${n||""}</span>`:"");if((S.view===v)||(S.view==="profile"&&v==="scout"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+document.querySelectorAll('[data-act="lang"]').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===LANG)));
+$("#footTxt").textContent=t("foot");
+}
+function render(keepScroll){
+const ae=document.activeElement,wasQ=ae&&ae.id==="q",caret=wasQ?ae.selectionStart:0;
+shell();
+if(S.view==="profile")viewProfile(S.id);
+else if(S.view==="shortlist")viewShortlist();
+else if(S.view==="compare")viewCompare();
+else if(S.view==="method")viewMethod();
+else if(S.view==="home")viewHome();
+else viewScout();
+document.body.classList.toggle("cover-mode",S.view==="home");
+if(S.fromHome&&S.view!=="home"){S.fromHome=false;app.classList.remove("fadein");void app.offsetWidth;app.classList.add("fadein")}
+if(wasQ){const q=$("#q");if(q){q.focus();try{q.setSelectionRange(caret,caret)}catch(e){}}}
+if(!keepScroll){window.scrollTo(0,0);if(!wasQ)try{app.focus({preventScroll:true})}catch(e){}}
+}
+function route(){
+const h=decodeURIComponent(location.hash.slice(1));
+if(h.startsWith("p-")){S.view="profile";S.id=h.slice(2)}
+else if(h==="shortlist"||h==="compare"||h==="method"){S.view=h;S.id=null}
+else if(h===""||h==="home"){S.view="home";S.id=null}
+else{S.view="scout";S.id=null}
+render(false);
+}
+window.addEventListener("hashchange",route);
+
+function refreshAfterToggle(){
+shell();
+if(S.view==="scout"){renderResults()}
+else render(true);
+}
+function copyText(text,okMsg,elId){
+const out=$(elId);
+const fail=()=>{if(!out)return;out.textContent="";const ta=document.createElement("textarea");ta.className="linkbox";ta.value=text;ta.rows=Math.min(8,text.split("\n").length+1);out.replaceChildren(ta);ta.focus();ta.select()};
+try{navigator.clipboard.writeText(text).then(()=>{if(out)out.textContent=okMsg},fail)}catch(e){fail()}
+}
+let clearArmed=false;
+document.addEventListener("click",e=>{
+const a=e.target.closest("[data-act]");if(!a)return;
+const act=a.dataset.act,id=a.dataset.id;
+if(act==="lang"){LANG=a.dataset.v==="it"?"it":"en";store.set("pk-lang",LANG);render(true);setLive();return}
+if(act==="chip"){S[a.dataset.k]=a.dataset.v;saveF();renderChips();renderResults();return}
+if(act==="reset"){Object.assign(S,DEF);saveF();if(S.view==="scout"){const q=$("#q");if(q)q.value="";const r=$("#rev");if(r)r.checked=false;const so=$("#sort");if(so)so.value=S.sort;renderChips();renderResults()}return}
+if(act==="ftoggle"){const f=$("#filters");const open=!f.classList.contains("open");f.classList.toggle("open",open);a.setAttribute("aria-expanded",String(open));return}
+if(act==="star"){SL.has(id)?SL.delete(id):SL.add(id);saveSL();refreshAfterToggle();return}
+if(act==="cmp"){const i=CMP.indexOf(id);if(i>=0)CMP.splice(i,1);else if(CMP.length<3)CMP.push(id);saveCMP();refreshAfterToggle();return}
+if(act==="copylink"){copyText(location.href,t("copied"),"#copyMsg");return}
+if(act==="copysl"){const L=[...SL].map(x=>BYID.get(x)).filter(Boolean);const text=L.map(p=>`${p.n} (${t("ageN",{n:p.age})}, ${roleName(p)}), ${Lx(p.cl)}, ${Lx(p.lg)}${NOTES[p.id]?"\n  "+NOTES[p.id].replace(/\n/g,"\n  "):""}`).join("\n");copyText(text,t("copiedSL"),"#slMsg");return}
+if(act==="clearsl"){if(!clearArmed){clearArmed=true;a.textContent=t("clearSure");setTimeout(()=>{clearArmed=false;if(a.isConnected)a.textContent=t("clearSL")},4000);return}clearArmed=false;SL.clear();saveSL();render(true);return}
+});
+document.addEventListener("input",e=>{
+if(e.target.id==="q"){S.q=e.target.value;saveF();renderChips();renderResults();return}
+if(e.target.dataset&&e.target.dataset.note){NOTES[e.target.dataset.note]=e.target.value;store.set("pk-note",NOTES)}
+});
+document.addEventListener("change",e=>{
+if(e.target.id==="sort"){S.sort=e.target.value;saveF();renderResults();return}
+if(e.target.id==="rev"){S.rev=e.target.checked;saveF();renderChips();renderResults()}
+});
+route();
+
+/* ------------------------------------------------------------------ */
+/* Live data from the Prospekt database (Supabase), through the        */
+/* viewer's own Supabase connector. Others keep the saved copy.        */
+/* ------------------------------------------------------------------ */
+const PROGETTO="";
+const AREE=["IT","EU","AF","AS","NA","SA","OC"];
+const SQL=``;
+const sqlPer=(area,k,n)=>SQL.replace("__FILTRO__",`g.area = '${area}'`+(n>1?` and mod(abs(hashtext(g.nome)), ${n}) = ${k}`:""));
+const box=$("#live"),boxTxt=$("#liveTxt"),boxBtn=$("#liveBtn");
+let mcp=null,inCorso=false,live=false,liveInfo=null,lastErr=null,azione=null;
+function setLive(){
+if(!mcp){box.hidden=true;return}
+box.hidden=false;
+if(inCorso){box.dataset.stato="attesa";boxTxt.textContent=t("liveReading");boxBtn.hidden=true;return}
+if(lastErr){const[msgKey,btnKey,act]=lastErr;box.dataset.stato="errore";boxTxt.textContent=t(msgKey)+" "+(live?t("lastData"):t("savedCopy"));azione=act;boxBtn.hidden=!btnKey;if(btnKey)boxBtn.textContent=t(btnKey);return}
+if(live&&liveInfo){box.dataset.stato="ok";boxTxt.textContent=t("liveOk",{n:liveInfo.n,t:liveInfo.time.toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"})});azione=leggi;boxBtn.hidden=false;boxBtn.textContent=t("refresh");return}
+box.hidden=true;
+}
+boxBtn.addEventListener("click",()=>{if(azione)azione()});
+function righe(payload){
+let p=payload;
+if(Array.isArray(p))return p;
+if(p&&typeof p==="object"){
+if(Array.isArray(p.rows))return p.rows;
+if(Array.isArray(p.result))return p.result;
+if(typeof p.result==="string")p=p.result;
+else if(Array.isArray(p.content)){const x=p.content.find(b=>b&&b.type==="text");p=x?x.text:""}
+}
+if(typeof p!=="string")throw{code:"formato"};
+const m=p.match(/<untrusted-data-([\w-]+)>([\s\S]*?)<\/untrusted-data-\1>/);
+const corpo=(m?m[2]:p).trim();
+try{const j=JSON.parse(corpo);if(Array.isArray(j))return j;if(j&&typeof j.result==="string")return righe(j.result)}catch(e){}
+const a=corpo.indexOf("["),b=corpo.lastIndexOf("]");
+if(a>=0&&b>a)return JSON.parse(corpo.slice(a,b+1));
+throw{code:"formato"};
+}
+const pausa=ms=>new Promise(r=>setTimeout(r,ms));
+async function chiama(query){
+try{return await mcp.callTool("Supabase","execute_sql",{project_id:PROGETTO,query},{cache:false})}
+catch(err){
+if(err&&err.retryable){await pausa(Math.min(err.retryAfterMs||0,60000)||(800+Math.random()*1200));return await mcp.callTool("Supabase","execute_sql",{project_id:PROGETTO,query},{cache:false})}
+throw err;
+}
+}
+async function leggiArea(area){
+for(let n=1;;n*=2){
+try{const out=[];for(let k=0;k<n;k++){const r=await chiama(sqlPer(area,k,n));out.push(...righe(r.payload))}return out}
+catch(err){if(err&&err.code==="response_too_large"&&n<8)continue;throw err}
+}
+}
+function backToCopy(){if(live){load(SNAP);live=false;render(true)}}
+async function leggi(){
+if(inCorso||!mcp)return;
+inCorso=true;lastErr=null;setLive();
+try{
+const prima=await leggiArea(AREE[0]);
+const resto=await Promise.all(AREE.slice(1).map(leggiArea));
+const rows=[prima,...resto].flat().map(r=>r&&r.s?r.s:r).filter(p=>p&&p.n&&p.nb);
+if(!rows.length)throw{code:"vuoto"};
+const agg=rows.reduce((m,p)=>p.sx&&p.sx>m?p.sx:m,"");
+load({aggiornato:agg||SNAP.aggiornato,giocatori:rows});
+live=true;liveInfo={n:rows.length,time:new Date()};
+render(true);
+}catch(err){
+const c=err&&err.code;
+if(c==="approval_required"||c==="consent_required"){backToCopy();lastErr=["eApprove","allow",leggi]}
+else if(c==="not_in_manifest"){backToCopy();lastErr=["eOff","retry",leggi]}
+else if(c==="needs_reauth"){backToCopy();lastErr=["eReauth",null,null]}
+else if(c==="server_not_connected"||c==="selection_required"||c==="server_not_found"){backToCopy();lastErr=["eAdd",null,null]}
+else if(c==="blocked_by_policy"){backToCopy();lastErr=["ePolicy",null,null]}
+else if(c==="not_granted"||c==="capability_disabled"||c==="capability_removed"){backToCopy();mcp=null}
+else if(c==="tool_error")lastErr=["eTool","retry",leggi];
+else if(c==="response_too_large")lastErr=["eBig","retry",leggi];
+else if(c==="vuoto"||c==="formato")lastErr=["eRead","retry",leggi];
+else lastErr=["eNet","retry",leggi];
+}finally{inCorso=false;setLive()}
+}
+})();
+</script>
