@@ -89,7 +89,9 @@ en: {
 const PAESI_EN = { Albania: "Albania", Argentina: "Argentina", Australia: "Australia", Belgio: "Belgium", Brasile: "Brazil", Canada: "Canada", Cile: "Chile", Cina: "China", Colombia: "Colombia", "Corea del Sud": "South Korea", Croazia: "Croatia", Danimarca: "Denmark", Ecuador: "Ecuador", Egitto: "Egypt", Figi: "Fiji", Francia: "France", Germania: "Germany", Giamaica: "Jamaica", Giappone: "Japan", Honduras: "Honduras", Indonesia: "Indonesia", Inghilterra: "England", Islanda: "Iceland", Italia: "Italy", Kazakistan: "Kazakhstan", Marocco: "Morocco", Messico: "Mexico", Mozambico: "Mozambique", "Nuova Zelanda": "New Zealand", "Paesi Bassi": "Netherlands", Panama: "Panama", "Peru'": "Peru", Polonia: "Poland", Portogallo: "Portugal", Senegal: "Senegal", Serbia: "Serbia", Spagna: "Spain", "Stati Uniti": "United States", Svezia: "Sweden", Tagikistan: "Tajikistan", Tanzania: "Tanzania", Thailandia: "Thailand", Turchia: "Turkey", Ucraina: "Ukraine", Uruguay: "Uruguay", Uzbekistan: "Uzbekistan", Vietnam: "Vietnam", Svizzera: "Switzerland", Austria: "Austria", Grecia: "Greece", Irlanda: "Ireland", Norvegia: "Norway", Romania: "Romania", Ungheria: "Hungary", Slovenia: "Slovenia", Slovacchia: "Slovakia", Finlandia: "Finland", "Repubblica Ceca": "Czech Republic", Scozia: "Scotland", Galles: "Wales", Nigeria: "Nigeria", Ghana: "Ghana", "Costa d'Avorio": "Ivory Coast", Camerun: "Cameroon", Giappone_: "Japan" };
 const RUOLI = { Portiere: ["gk", "Goalkeeper"], Difensore: ["def", "Defender"], Terzino: ["def", "Full-back"], Centrocampista: ["mid", "Midfielder"], Trequartista: ["mid", "Attacking midfielder"], Ala: ["att", "Winger"], Esterno: ["att", "Wide player"], Attaccante: ["att", "Forward"] };
 
-let LANG = CFG.lingue.includes(store.get("pk-lingua", CFG.lingue[0])) ? store.get("pk-lingua", CFG.lingue[0]) : CFG.lingue[0];
+/* Prima visita: italiano per chi ha il browser in italiano, inglese per tutti gli altri. Poi vale la scelta fatta con i tasti IT/EN */
+const PREF = CFG.lingue.includes("en") && !/^it\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "it") ? "en" : CFG.lingue[0];
+let LANG = CFG.lingue.includes(store.get("pk-lingua", PREF)) ? store.get("pk-lingua", PREF) : PREF;
 const tr = (k, v) => { let s = k.split(".").reduce((o, x) => (o == null ? o : o[x]), T[LANG]); if (s == null) s = k.split(".").reduce((o, x) => (o == null ? o : o[x]), T.it) ?? ""; if (v && typeof s === "string") for (const [a, b] of Object.entries(v)) s = s.split("{" + a + "}").join(String(b)); return s; };
 const loc = () => (LANG === "en" ? "en-GB" : "it-IT");
 const parseD = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
@@ -219,7 +221,8 @@ ${c.fascia ? `<p><b>${esc(tr("costL", { c: tr("costs." + c.fascia) }))}</b>${c.f
 }
 
 function u19(p) {
-  const nb = parseD(p.nb); if (!nb) return "";
+  const q = /^(\d{4})-(\d{2})/.exec(p.nb || ""); if (!q) return "";
+  const nb = new Date(+q[1], +q[2] - 1, 15); // solo mese e anno: il giorno di nascita non esce mai
   const a = new Date(nb.getFullYear() + 16, nb.getMonth(), nb.getDate()), b = new Date(nb.getFullYear() + 19, nb.getMonth(), nb.getDate()), now = new Date();
   const k = Math.max(0, Math.min(1, (now - a) / (b - a))), m = Math.max(0, Math.round((b - now) / (30.44 * 864e5)));
   return `<div class="blk win"><h3>${esc(tr("u19"))}</h3><div class="bar"><i style="inline-size:${(k * 100).toFixed(1)}%"></i></div><p class="ax"><span>${esc(tr("b16"))}</span><span>${esc(now >= b ? tr("u19Gone") : tr("u19Left", { m }))}</span><span>${esc(tr("b19"))}</span></p></div>`;
