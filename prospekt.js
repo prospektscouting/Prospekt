@@ -103,13 +103,15 @@ const gruppoRuolo = p => (RUOLI[p.ruolo] || ["att"])[0];
 const passaporto = p => (p.ita ? "ita" : p.ue ? "ue" : "extra");
 
 /* Dati */
-let DATA = {}; let LIVE = { fonte: "", copiaDel: "", inCorso: false, ultimo: "", motivo: "" };
+let DATA = {}; const LIVE = {};
+/* Stato del caricamento, uno per lingua: la copia salvata e i dati dal vivo esistono in italiano e in inglese */
+const live = (l = LANG) => (LIVE[l] = LIVE[l] || { fonte: "", copiaDel: "", inCorso: false, quando: "", motivo: null });
 const players = () => (DATA[LANG] || DATA.it || []);
 const bySlug = slug => players().find(p => p.slug === slug);
 function setData(lang, list) {
   const seen = new Set();
   DATA[lang] = (list || []).filter(p => p && p.slug && !seen.has(p.slug) && seen.add(p.slug));
-  for (const p of DATA[lang]) p._k = norm([p.nome, p.club, p.camp, p.naz, PAESI_EN[p.naz], p.ruolo].join(" "));
+  for (const p of DATA[lang]) p._k = norm([p.nome, p.club, p.club_nota, p.camp, p.naz, PAESI_EN[p.naz], p.ruolo].join(" "));
 }
 
 /* Stato */
@@ -124,7 +126,10 @@ const save = () => { store.set("pk-filtri-" + CFG.modo, S); store.set("pk-lista"
 const brand = (href = "#top", act = "") => `<a class="brand" href="${href}" rel="home"${act ? ` data-act="${act}"` : ""}><img class="pk-m" src="logo.svg" alt="" width="34" height="34"><img class="pk-w" src="wordmark.svg" alt="Prospekt" width="142" height="14"></a>`;
 const trendCls = a => ({ in_crescita: "up", in_calo: "down", stabile: "flat", fermo: "stop" }[a] || "");
 const trendTxt = a => (a && a !== "non_valutabile" ? `<span class="tr ${trendCls(a)}">${a === "in_crescita" ? "↑ " : a === "in_calo" ? "↓ " : ""}${esc(tr("trends." + a))}</span>` : "");
-const meta = p => [p.eta != null ? tr("years", { n: p.eta }) : "", esc(ruolo(p)), esc(p.club)].filter(Boolean).join(", ");
+/* club_nota dice anche seconda squadra e prestito: «Inter (Under 23)», «Crystal Palace (prestito dall'Atalanta)» */
+const sigUE = () => (LANG === "en" ? "EU" : "UE");
+const clubT = p => p.club_nota || p.club || "";
+const meta = p => [p.eta != null ? tr("years", { n: p.eta }) : "", esc(ruolo(p)), esc(clubT(p))].filter(Boolean).join(", ");
 
 /* Grafici del primo Prospekt: DNA di gioco, radar, ritratto disegnato, zona di campo */
 const GC = { TEC: "#5CC8FF", TAT: "#B9A7FF", FIS: "#FFB45C", MEN: "#6EE7A8" }, GORD = ["TEC", "TAT", "FIS", "MEN"];
@@ -180,7 +185,7 @@ function card(p, big, mini) {
   return `<article class="pc${big ? " big" : ""}${mini ? " mini" : ""}" data-slug="${esc(p.slug)}">
 <button class="open" type="button" data-act="apri" data-slug="${esc(p.slug)}"><span class="sr">${esc(tr("open"))}: ${esc(p.nome)}</span></button>
 <div class="pc-h">${avatar(p, big ? "md" : "sm")}<div><h3 class="nm">${esc(p.nome)}</h3><p class="mt">${meta(p)}</p></div></div>
-<p class="club">${esc(paese(p))}${p.ue && !p.ita ? ", UE" : ""}${p.liv ? `<span>${esc(tr("levels." + p.liv))}</span>` : ""}</p>
+<p class="club">${esc(paese(p))}${p.ue && !p.ita ? ", " + sigUE() : ""}${p.liv ? `<span>${esc(tr("levels." + p.liv))}</span>` : ""}</p>
 ${p.perche && (!mini || big) ? `<p class="why">${esc(p.perche)}</p>` : ""}
 <p class="nums">${p.ca != null ? `<span><b>${esc(p.ca)}</b> ${esc(tr("nowS"))}</span>` : ""}${p.pa != null ? `<span><b>${esc(p.pa)}</b> ${esc(tr("potS"))}</span>` : ""}${p.val ? trendTxt(p.val.andamento) : ""}</p>
 ${p.ca != null && p.pa != null ? miniScale(p) : ""}
@@ -289,7 +294,7 @@ function profile(p) {
   return `<article class="prof" data-slug="${esc(p.slug)}">
 <header class="prof-h"><div class="prof-id">${avatar(p, "lg")}<div>
 <h1>${esc(p.nome)}</h1>
-<p class="who">${meta(p)}. ${esc(p.camp || "")}${p.camp ? ", " : ""}${esc(paese(p))}${p.ue && !p.ita ? " (UE)" : ""}</p>
+<p class="who">${[p.eta != null ? tr("years", { n: p.eta }) : "", esc(ruolo(p))].filter(Boolean).join(", ")}. ${[esc(clubT(p)), esc(p.camp || "")].filter(Boolean).join(", ")}. ${esc(tr("rNat"))}: ${esc(paese(p))}${p.ue && !p.ita ? ` (${sigUE()})` : ""}</p>
 ${p.perche ? `<p class="why">${esc(p.perche)}</p>` : ""}
 ${Array.isArray(p.criteri) && p.criteri.length ? `<ul class="crit">${p.criteri.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
 </div></div>
@@ -344,7 +349,7 @@ function compareView() {
   const wins = new Map(A.map(p => [p.slug, 0])); let ties = 0;
   const rows = keys.map(k => { const vs = A.map(p => val(p, k)); const mx = Math.max(...vs.map(v => v ?? -1)); const w = vs.filter(v => v === mx).length === 1 ? A[vs.indexOf(mx)] : null; if (w) wins.set(w.slug, wins.get(w.slug) + 1); else ties++; return { k, vs, w }; });
   const col = p => { const j = A.indexOf(p); return j >= 0 ? P_COL[j] : "#8A9A90"; };
-  const fighters = ps.map((p, j) => `<div class="ft" style="--pc:${col(p)}">${avatar(p, "md")}<div><h3><a href="#${esc(p.slug)}">${esc(p.nome)}</a></h3><p class="sub">${esc(p.arch || ruolo(p))}, ${esc(p.club || "")}</p><p class="fi">${esc((mode === "pro" ? p.pa : p.ca) ?? "–")}<small>${esc(tr(mode === "pro" ? "pot" : "now"))}</small></p>${A.length > 1 && wins.has(p.slug) ? `<p class="fw">${esc(tr("wins", { w: wins.get(p.slug), n: keys.length }))}</p>` : ""}<button type="button" class="link" data-act="confronta" data-slug="${esc(p.slug)}">${esc(tr("remove"))}</button></div></div>${j < ps.length - 1 ? `<span class="vs" aria-hidden="true">vs</span>` : ""}`).join("");
+  const fighters = ps.map((p, j) => `<div class="ft" style="--pc:${col(p)}">${avatar(p, "md")}<div><h3><a href="#${esc(p.slug)}">${esc(p.nome)}</a></h3><p class="sub">${esc(p.arch || ruolo(p))}, ${esc(clubT(p))}</p><p class="fi">${esc((mode === "pro" ? p.pa : p.ca) ?? "–")}<small>${esc(tr(mode === "pro" ? "pot" : "now"))}</small></p>${A.length > 1 && wins.has(p.slug) ? `<p class="fw">${esc(tr("wins", { w: wins.get(p.slug), n: keys.length }))}</p>` : ""}<button type="button" class="link" data-act="confronta" data-slug="${esc(p.slug)}">${esc(tr("remove"))}</button></div></div>${j < ps.length - 1 ? `<span class="vs" aria-hidden="true">vs</span>` : ""}`).join("");
   let verdict = "";
   const byCa = ps.filter(p => p.ca != null).sort((a, b) => b.ca - a.ca), byPa = ps.filter(p => p.pa != null).sort((a, b) => b.pa - a.pa);
   if (byCa.length >= 2) verdict += `<p>${esc(byCa[0].ca === byCa[1].ca ? tr("vSame", { x: byCa[0].ca }) : tr("vLead", { a: byCa[0].nome, x: byCa[0].ca, y: byCa[1].ca }))}</p>`;
@@ -369,9 +374,9 @@ ${row(tr("now"), ps.map(p => ({ raw: p.ca, html: `<b>${esc(p.ca ?? "–")}</b>` 
 ${row(tr("pot"), ps.map(p => ({ raw: p.pa, html: `<b>${esc(p.pa ?? "–")}</b>` })), pa)}
 ${row(tr("rTrend"), ps.map(p => ({ raw: null, html: trendTxt(p.val?.andamento) || "–" })))}
 ${row(tr("rAge"), ps.map(p => ({ raw: p.eta, html: esc(p.eta ?? "–") })), age)}
-${row(tr("rClub"), ps.map(p => ({ raw: null, html: esc(p.club || "–") })))}
+${row(tr("rClub"), ps.map(p => ({ raw: null, html: esc(clubT(p) || "–") })))}
 ${row(tr("rLeague"), ps.map(p => ({ raw: null, html: esc(p.camp || "–") })))}
-${row(tr("rNat"), ps.map(p => ({ raw: null, html: esc(paese(p)) + (p.ue && !p.ita ? " (UE)" : "") })))}
+${row(tr("rNat"), ps.map(p => ({ raw: null, html: esc(paese(p)) + (p.ue && !p.ita ? ` (${sigUE()})` : "") })))}
 ${row(tr("rCon"), ps.map(p => ({ raw: null, html: p.contratto ? esc(tr("sit." + p.contratto.situazione)) + (p.contratto.scadenza ? `, ${esc(tr("until", { y: p.contratto.scadenza }))}` : "") + (p.contratto.indicativo ? ` (${esc(tr("indicS"))})` : p.contratto.scad_ind ? ` (${esc(tr("scadIndS"))})` : "") : `<span class="mute">${esc(tr("toCheck"))}</span>` })))}
 ${row(tr("rCost"), ps.map(p => ({ raw: p.contratto?.fascia ?? NaN, html: p.contratto?.fascia ? esc(tr("costs." + p.contratto.fascia)) : `<span class="mute">${esc(tr("toCheck"))}</span>` })), cost)}
 ${row(tr("rBest"), ps.map(p => ({ raw: null, html: top3(p) || "–" })))}
@@ -457,7 +462,7 @@ document.addEventListener("input", e => {
 document.addEventListener("change", e => { const f = e.target.closest("select[data-f]"); if (f) { S[f.dataset.f] = f.value; save(); drawGrid(); } });
 document.addEventListener("click", e => { const c = e.target.closest(".chips[data-f] button"); if (!c) return; S[c.closest("[data-f]").dataset.f] = c.dataset.v || ""; save(); drawGrid(); });
 window.addEventListener("hashchange", route);
-addEventListener("claude:export", e => e.detail.setRows("#pk-grid", players().map(p => ({ [tr("players")]: p.nome, [tr("rAge")]: p.eta ?? "", [tr("role")]: ruolo(p), [tr("rClub")]: p.club || "", [tr("rLeague")]: p.camp || "", [tr("rNat")]: paese(p), [tr("now")]: p.ca ?? "", [tr("pot")]: p.pa ?? "", [tr("rTrend")]: p.val?.andamento ? tr("trends." + p.val.andamento) : "", [tr("rCon")]: p.contratto ? tr("sit." + p.contratto.situazione) : tr("toCheck"), [tr("rCost")]: p.contratto?.fascia ? tr("costs." + p.contratto.fascia) : tr("toCheck"), [tr("whyHere")]: p.perche || "", [tr("rSrc")]: (p.fonti || []).filter(x => https(x.url)).map(x => x.url).join(" ") }))));
+addEventListener("claude:export", e => e.detail.setRows("#pk-grid", players().map(p => ({ [tr("players")]: p.nome, [tr("rAge")]: p.eta ?? "", [tr("role")]: ruolo(p), [tr("rClub")]: clubT(p), [tr("rLeague")]: p.camp || "", [tr("rNat")]: paese(p), [tr("now")]: p.ca ?? "", [tr("pot")]: p.pa ?? "", [tr("rTrend")]: p.val?.andamento ? tr("trends." + p.val.andamento) : "", [tr("rCon")]: p.contratto ? tr("sit." + p.contratto.situazione) : tr("toCheck"), [tr("rCost")]: p.contratto?.fascia ? tr("costs." + p.contratto.fascia) : tr("toCheck"), [tr("whyHere")]: p.perche || "", [tr("rSrc")]: (p.fonti || []).filter(x => https(x.url)).map(x => x.url).join(" ") }))));
 
 /* Lingua */
 function setLang(l) {
@@ -468,6 +473,7 @@ function setLang(l) {
   if (typeof window.PK_onLang === "function") window.PK_onLang(l);
   mountBoard(!!CFG.filtriCompleti);
   if (SHEET) { $(".bar [data-act=copia-link]", SHEET).textContent = tr("copyLink"); $(".bar [data-act=chiudi]", SHEET).textContent = tr("close"); if (SHEET.open) route(); }
+  if (CFG.live) { if (!DATA[l]) loadCopy(l); if (live(l).fonte !== "db") liveLoad(l); else showState(); }
 }
 
 /* Dati dal vivo (solo catalogo) */
@@ -481,28 +487,34 @@ function readResult(res) {
   const c = JSON.parse(m[2])?.[0]?.c; if (!c || !Array.isArray(c.giocatori)) throw { code: "formato" };
   return c;
 }
-async function readDb(mcp) {
-  const ask = da => mcp.callTool("Supabase", "execute_sql", { project_id: CFG.progetto, query: `select public.prospekt_catalogo_privato(${da}, 40, 'it') as c;` }, { cache: false });
+async function readDb(mcp, l) {
+  const ask = da => mcp.callTool("Supabase", "execute_sql", { project_id: CFG.progetto, query: `select public.prospekt_catalogo_privato(${da}, 40, '${l === "en" ? "en" : "it"}') as c;` }, { cache: false });
   const first = readResult(await ask(0)); const rest = [];
   for (let da = 40; da < first.totale; da += 40) rest.push(ask(da));
   let g = first.giocatori.slice(); for (const r of await Promise.all(rest)) g = g.concat(readResult(r).giocatori);
   return { generato_il: first.generato_il, giocatori: g };
 }
 function errMsg(e) { const c = e && e.code; if (["needs_reauth", "server_not_connected", "selection_required", "rate_limited"].includes(c)) return tr("err." + c); if (["consent_required", "not_granted", "cancelled", "approval_required", "not_in_manifest", "blocked_by_policy"].includes(c)) return tr("err.consent"); return tr("err.other", { c: c || "?" }); }
-function copyState() { if (LIVE.fonte === "db") return; stateMsg("copia", (LIVE.copiaDel ? tr("live.copia", { t: when(LIVE.copiaDel) }) : "") + (LIVE.motivo ? " " + LIVE.motivo : "")); }
-async function liveLoad() {
-  if (LIVE.inCorso) return; LIVE.inCorso = true; const btn = $("#pk-refresh"); if (btn) btn.disabled = true;
-  stateMsg("car", tr("live.car"));
+function showState() {
+  const v = live(), btn = $("#pk-refresh"); if (btn) btn.disabled = v.inCorso;
+  const copia = v.copiaDel ? tr("live.copia", { t: when(v.copiaDel) }) : "", motivo = v.motivo ? v.motivo() : "";
+  if (v.inCorso) stateMsg("car", [v.fonte === "copia" ? copia : "", tr("live.car")].filter(Boolean).join(" "));
+  else if (v.fonte === "db") stateMsg("db", motivo || tr("live.db", { t: when(v.quando) }));
+  else stateMsg("copia", [copia, motivo].filter(Boolean).join(" "));
+}
+async function liveLoad(l = LANG) {
+  const v = live(l); if (v.inCorso) return; v.inCorso = true; v.motivo = null; if (l === LANG) showState();
   try {
     const mcp = window.claude && window.claude.use ? await window.claude.use("mcp") : null;
-    if (!mcp) { LIVE.motivo = tr("live.noLink"); if (LIVE.fonte === "db") stateMsg("db", LIVE.ultimo); else copyState(); return; }
-    let d; try { d = await readDb(mcp); } catch (e) { if (!(e && e.retryable)) throw e; await new Promise(r => setTimeout(r, Math.min(+e.retryAfterMs || 0, 60000) + 1500)); d = await readDb(mcp); }
-    setData("it", d.giocatori); LIVE.fonte = "db"; LIVE.ultimo = tr("live.db", { t: when(d.generato_il) }); stateMsg("db", LIVE.ultimo); afterData();
-  } catch (e) { LIVE.motivo = errMsg(e); if (LIVE.fonte === "db") stateMsg("db", LIVE.motivo); else copyState(); }
-  finally { LIVE.inCorso = false; if (btn) btn.disabled = false; }
+    if (!mcp) { if (v.fonte !== "db") v.motivo = () => tr("live.noLink"); return; }
+    let d; try { d = await readDb(mcp, l); } catch (e) { if (!(e && e.retryable)) throw e; await new Promise(r => setTimeout(r, Math.min(+e.retryAfterMs || 0, 60000) + 1500)); d = await readDb(mcp, l); }
+    setData(l, d.giocatori); v.fonte = "db"; v.quando = d.generato_il; if (l === LANG) afterData();
+  } catch (e) { v.motivo = () => errMsg(e); }
+  finally { v.inCorso = false; if (l === LANG) showState(); }
 }
-async function loadCopy(url) {
-  try { const r = await fetch(url, { cache: "no-store" }); if (!r.ok) throw 0; const d = await r.json(); LIVE.copiaDel = d.generato_il || ""; if (LIVE.fonte !== "db") { setData("it", d.giocatori); LIVE.fonte = "copia"; afterData(); if (!LIVE.inCorso) copyState(); else stateMsg("car", tr("live.copia", { t: when(LIVE.copiaDel) }) + " " + tr("live.car")); } } catch (e) {}
+async function loadCopy(l = LANG) {
+  const url = typeof CFG.copia === "string" ? (l === CFG.lingue[0] ? CFG.copia : "") : (CFG.copia || {})[l]; if (!url) return;
+  try { const r = await fetch(url, { cache: "no-store" }); if (!r.ok) throw 0; const d = await r.json(), v = live(l); v.copiaDel = d.generato_il || ""; if (v.fonte !== "db") { setData(l, d.giocatori); v.fonte = "copia"; if (l === LANG) { afterData(); showState(); } } } catch (e) {}
 }
 
 function afterData() { mountBoard(!!CFG.filtriCompleti); if (typeof window.PK_onData === "function") window.PK_onData(players()); route(); }
@@ -516,7 +528,7 @@ function start(hot) {
   for (const b of $$("[data-act=lingua]")) b.setAttribute("aria-pressed", String(b.dataset.v === LANG));
   for (const el of $$("[data-t]")) el.textContent = tr(el.dataset.t);
   if (players().length) afterData();
-  if (CFG.live) { if (CFG.copia) loadCopy(CFG.copia); liveLoad(); }
+  if (CFG.live) { loadCopy(); liveLoad(); }
 }
 window.PK = { tr, esc, https, host, day, card, scale, abilities, profile, players, bySlug, brand, trendTxt, meta, paese, ruolo, lang: () => LANG, contractBlock, dna, heroDna, legend, avatar, pitch, abilOf, media, f1 };
 const hot = window.claude && window.claude.hot;
