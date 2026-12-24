@@ -299,6 +299,11 @@ th,td{padding:.55rem .6rem;text-align:start;border-block-end:1px solid var(--lin
 th{color:var(--mute);font-weight:500;font-size:.84rem}
 td.n,th.n{text-align:end;white-space:nowrap}
 .best{font-weight:700;color:var(--signal)}
+.rf{display:block;inline-size:fit-content;padding-block:.15rem;color:var(--mute);font-size:.8rem}
+.rf.off{color:var(--signal)}
+.rf-n{margin-block-start:.6rem}
+.seas td:first-child{white-space:nowrap}
+@media (max-width:480px){.seas th,.seas td{padding-inline:.35rem}}
 
 /* Fonti */
 .srcs{display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem}
