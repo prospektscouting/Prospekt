@@ -26,6 +26,7 @@ a:hover{text-decoration-color:var(--signal)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:6px}
+h1[tabindex="-1"]:focus-visible{outline:none}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mute{color:var(--mute)}
@@ -148,7 +149,7 @@ button{cursor:pointer}
 }
 
 /* Scheda breve del giocatore */
-.pc{position:relative;display:grid;gap:.65rem;align-content:start;padding:1rem 1rem 1.05rem;border-radius:14px;background:var(--sheet);border:1px solid var(--line);color:var(--ink);inline-size:100%;transition:border-color .15s}
+.pc{position:relative;display:flex;flex-direction:column;gap:.65rem;padding:1rem 1rem 1.05rem;border-radius:14px;background:var(--sheet);border:1px solid var(--line);color:var(--ink);inline-size:100%;transition:border-color .15s}
 .pc:hover{border-color:var(--signal)}
 .pc .pc-h{display:flex;gap:.75rem;align-items:center}
 .pc .nm{font:600 1.15rem/1.2 var(--serif);color:var(--head)}
@@ -156,7 +157,7 @@ button{cursor:pointer}
 .pc .club{display:flex;flex-wrap:wrap;gap:.1rem .9rem;font-size:.86rem;color:var(--soft)}
 .pc .club span{color:var(--mute)}
 .pc .why{font-size:.95rem;line-height:1.45;color:var(--ink)}
-.pc .nums{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1.1rem}
+.pc .nums{margin-block-start:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1.1rem}
 .pc .nums b{font-size:1.8rem;font-weight:700;line-height:1;color:var(--head)}
 .pc .nums span{color:var(--mute);font-size:.82rem}
 .pc .open{all:unset;cursor:pointer;position:absolute;inset:0;border-radius:14px}
@@ -197,7 +198,7 @@ button{cursor:pointer}
 .selects label{display:grid;gap:.25rem;font-size:.84rem;color:var(--mute)}
 .selects select{inline-size:100%;min-block-size:44px;padding:0 .6rem;border-radius:10px;border:1px solid var(--line);background:var(--sheet);font-size:16px;color:var(--ink)}
 .count{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1rem;color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:.9rem;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:.9rem;align-items:stretch}
 .empty{padding:2rem 0;color:var(--mute)}
 
 /* Scheda completa */
@@ -215,6 +216,11 @@ button{cursor:pointer}
 .prof-h .why{font-size:clamp(1.05rem,1.4vw,1.35rem);line-height:1.45;margin-block-start:1rem;max-inline-size:46ch}
 .prof-h .crit{display:flex;flex-wrap:wrap;gap:.35rem .5rem;margin-block-start:.9rem}
 .prof-h .crit li{padding:.2rem .7rem;border-radius:999px;background:var(--signal-soft);color:var(--signal);font-size:.84rem;font-weight:600}
+.prof-h .crit li.watch{background:none;color:var(--mute,inherit);box-shadow:inset 0 0 0 1px var(--line)}
+.prof-h .watch-n{margin-block-start:.45rem;max-inline-size:34rem}
+.how{margin-block:.35rem .6rem}
+.how summary{cursor:pointer;color:var(--signal);font-size:.92rem;font-weight:600}
+.how p{margin-block-start:.45rem;font-size:.92rem;line-height:1.5;color:var(--mute,inherit)}
 .rating{display:grid;gap:1rem}
 .rating .nums{display:flex;gap:2rem;flex-wrap:wrap}
 .rating .nums div{display:grid}
@@ -229,6 +235,11 @@ button{cursor:pointer}
 .abil-side{display:grid;gap:.6rem;align-content:start}
 .abil-side h2{font-size:clamp(1.3rem,1.9vw,1.75rem)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(1.5rem,3vw,3rem) var(--gap);align-items:start}
+/* I testi della scheda scorrono in colonne pari: nessun blocco resta da solo su una riga */
+.cols.flow{display:block;columns:4 280px;column-gap:var(--gap)}
+.cols.flow>.blk{break-inside:avoid;margin-block-end:clamp(1.5rem,3vw,3rem)}
+.cols.flow>.blk:last-child{margin-block-end:0}
+.kv dd.long::first-letter{text-transform:uppercase}
 .blk{display:grid;gap:.6rem;align-content:start}
 .blk h2{font-size:clamp(1.25rem,1.8vw,1.65rem);line-height:1.15}
 .blk h3{font-size:1rem}
@@ -242,7 +253,19 @@ button{cursor:pointer}
 .kv dd{order:-1;font-size:1.65rem;font-weight:700;line-height:1.05;color:var(--head)}
 .kv dd.long{font-size:1.02rem;font-weight:600;line-height:1.3}
 .kv dt{color:var(--mute);line-height:1.45}
+.kv .wide{grid-template-columns:minmax(0,1fr);gap:.15rem}
 @media (max-width:420px){.kv div{grid-template-columns:minmax(0,1fr);gap:.15rem}}
+
+/* Da dove nascono i voti */
+.proofs{margin-block-start:1.1rem;display:grid;gap:.5rem}
+.proofs h3{font-size:1.05rem}
+.proofs ul{display:grid}
+.proofs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1rem;align-items:baseline;padding:.6rem 0;border-block-start:1px solid var(--line);font-size:.94rem;line-height:1.45}
+.proofs .to{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:flex-end;max-inline-size:22rem}
+.proofs .to b{--gc:var(--signal);font-weight:600;font-size:.82rem;white-space:nowrap;padding:.12rem .55rem;border-radius:999px;color:var(--gc);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gc) 45%,transparent)}
+.proofs .to b[data-g=TEC]{--gc:var(--g-tec)}.proofs .to b[data-g=TAT]{--gc:var(--g-tat)}.proofs .to b[data-g=FIS]{--gc:var(--g-fis)}.proofs .to b[data-g=MEN]{--gc:var(--g-men)}
+.proofs .to b.neg{--gc:var(--down)}
+@media (max-width:640px){.proofs li{grid-template-columns:minmax(0,1fr)}.proofs .to{justify-content:flex-start}}
 
 /* Abilità con le prove, colorate come gli spicchi del DNA */
 .abil{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1.4rem var(--gap)}

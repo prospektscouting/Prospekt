@@ -22,19 +22,19 @@ it: {
   now: "Livello attuale", pot: "Potenziale", potS: "Pot.", nowS: "Liv.", follow: "Segui", following: "Seguito", cmpAdd: "Confronta", cmpIn: "In confronto",
   close: "Chiudi", back: "Torna ai giocatori", copyLink: "Copia link", copied: "Link copiato", copyFail: "Copia questo link:",
   whyHere: "Perché è qui", rating: "Valutazione", from: { rendimento: "Aggiornata al rendimento", scheda: "Valutazione della scheda", ai: "Stima dell'AI dai testi" },
-  scaleNote: "Su 100. Sono stime di Prospekt, non previsioni.", before: "prima {n}", source: "Fonte", sources: "Fonti e verifica",
+  proofsT: "Da dove nascono i voti", scaleNote: "Su 100. Sono stime di Prospekt, non previsioni.", before: "prima {n}", source: "Fonte", sources: "Fonti e verifica",
   abil: "Abilità", abilHint: "Tocca un'abilità per vedere le prove da cui nasce il voto. Barra piena: oggi. Barra chiara: prospettiva, su 20.",
   noEv: "Nessuna prova diretta: valore stimato dal livello generale.", evFrom: { stile: "stile", descrizione: "profilo", momento: "momento", punto_forza: "punto di forza", da_migliorare: "da migliorare", statistica: "numero" },
   groups: { TEC: "Tecnica", TAT: "Tattica", FIS: "Fisico", MEN: "Mentalità" },
   nowWhat: "Adesso", who: "Chi è", style: "Come gioca", strengths: "Punti di forza", improve: "Da migliorare", keyNums: "Numeri chiave", seasons: "Stagione per stagione",
   hS: "Stagione", hC: "Competizione", hA: "Pres.", hSt: "Tit.", hM: "Min.", hG: "Gol", hAs: "Assist",
-  contract: "Contratto e costo", noContract: "Non ancora verificato: l'agente Contratti lo controlla nei prossimi giri.", until: "fino al {y}", ownedBy: "di proprietà di {c}", costL: "Costo stimato {c}", checked: "controllato il {d}", indic: "Dato indicativo, non confermato da una fonte ufficiale", indicS: "indicativo", scadInd: "Scadenza indicativa, non confermata da una fonte ufficiale", scadIndS: "scadenza indicativa",
+  contract: "Contratto e costo", noContract: "Contratto non ancora verificato.", until: "fino al {y}", ownedBy: "di proprietà di {c}", costL: "Costo stimato: {c}", checked: "Controllato il {d}", ownUntil: "contratto fino al {y}", watch: "In osservazione", watchNote: "Non raggiunge ancora nessuno dei nostri otto criteri d'ingresso: lo seguiamo per quello che ha fatto finora.", howCost: "Come stimiamo il costo", howCostT: "Alto: contratto fino al 2029 o oltre con un club di prima divisione, già regolare in uno dei grandi campionati europei, già in campo con una nazionale maggiore tra le prime 50 al mondo, trasferimento o offerta di almeno un milione riportati dalla stampa, oppure già promesso a un altro club. Basso: contratto in scadenza entro il 2027, accordo giovanile, oppure nessun contratto da professionista trovato per chi non è ancora in una prima squadra professionistica. Medio: tutti gli altri. È una stima per l'acquisto: il prestito si tratta a parte.", indic: "Dato indicativo, non confermato da una fonte ufficiale", indicS: "indicativo", scadInd: "Scadenza indicativa, non confermata da una fonte ufficiale", scadIndS: "scadenza indicativa",
   sit: { giovanile: "Giovanile, senza contratto da professionista", professionista: "Contratto da professionista", prestito: "In prestito", svincolato: "Svincolato", sotto_contratto: "Sotto contratto, tipo non precisato", non_trovata: "Situazione non trovata" },
   costs: { 1: "basso", 2: "medio", 3: "alto" },
   trends: { in_crescita: "In crescita", stabile: "Stabile", in_calo: "In calo", fermo: "Fermo, pochi minuti", non_valutabile: "Non valutabile" },
-  official: "ufficiale", types: { club: "club", federazione: "federazione", lega: "lega", stampa: "stampa", database: "database statistico", enciclopedia: "enciclopedia", altro: "altro" },
-  added: "Nel catalogo dal {d}", verified: "Dati verificati il {d}", reviewed: "Seconda revisione il {d}", notReviewed: "Non ancora rivista da una seconda persona",
-  u19: "Finestra Under 19", u19Left: "{m} mesi al 19° compleanno", u19Gone: "Non più Under 19", b16: "16 anni", b19: "19 anni",
+  official: "ufficiale", types: { club: "club", federazione: "federazione", lega: "lega", stampa: "stampa", database: "database statistico", enciclopedia: "enciclopedia", altro: "sito sportivo" },
+  added: "Nel catalogo dal {d}", verified: "Dati verificati il {d}", reviewed: "Seconda revisione il {d}", notReviewed: "Seconda revisione in corso",
+  u19: "Finestra Under 19", u19Left: "{m} mesi al 19° compleanno", u19One: "1 mese al 19° compleanno", u19Soon: "Compie 19 anni a giorni", u19Gone: "Non più Under 19", b16: "16 anni", b19: "19 anni",
   twins: "Gemelli di gioco", twinsNote: "Stesso ruolo e stessi punti forti, contando solo le abilità con una prova. Il livello può essere diverso.", twVery: "molto simile", twSim: "simile", twPart: "in parte simile", twBoth: "In comune", twWeak: "Da migliorare per entrambi", twFew: "Ancora poche prove sul suo modo di giocare per indicare un gemello affidabile.", twNone: "Per ora nessun giocatore gli somiglia abbastanza.",
   levels: { 1: "Prima divisione", 2: "Seconda divisione", 3: "Categorie inferiori", 4: "Giovanili" },
   cmpTitle: "Confronto", cmpEmpty: "Ancora niente da confrontare: usa «Confronta» su due o tre giocatori.", cmpLead: "Fino a tre giocatori affiancati: scegli se confrontare le abilità di oggi o la prospettiva.",
@@ -59,19 +59,19 @@ en: {
   now: "Current level", pot: "Potential", potS: "Pot.", nowS: "Now", follow: "Follow", following: "Following", cmpAdd: "Compare", cmpIn: "Comparing",
   close: "Close", back: "Back to players", copyLink: "Copy link", copied: "Link copied", copyFail: "Copy this link:",
   whyHere: "Why he's here", rating: "Rating", from: { rendimento: "Updated with recent form", scheda: "Profile rating", ai: "AI estimate from the profile texts" },
-  scaleNote: "Out of 100. Prospekt estimates, not predictions.", before: "was {n}", source: "Source", sources: "Sources and checks",
+  proofsT: "Where the scores come from", scaleNote: "Out of 100. Prospekt estimates, not predictions.", before: "was {n}", source: "Source", sources: "Sources and checks",
   abil: "Abilities", abilHint: "Tap an ability to see the evidence behind its score. Solid bar: now. Light bar: projection, out of 20.",
   noEv: "No direct evidence: estimated from his overall level.", evFrom: { stile: "style", descrizione: "profile", momento: "current form", punto_forza: "strength", da_migliorare: "to improve", statistica: "number" },
   groups: { TEC: "Technique", TAT: "Tactics", FIS: "Physical", MEN: "Mentality" },
   nowWhat: "Right now", who: "Who he is", style: "How he plays", strengths: "Strengths", improve: "To improve", keyNums: "Key numbers", seasons: "Season by season",
   hS: "Season", hC: "Competition", hA: "Apps", hSt: "Starts", hM: "Min", hG: "Goals", hAs: "Assists",
-  contract: "Contract and cost", noContract: "Not checked yet: the contracts agent will verify it soon.", until: "until {y}", ownedBy: "owned by {c}", costL: "Estimated cost: {c}", checked: "checked on {d}", indic: "Indicative, not confirmed by an official source", indicS: "indicative", scadInd: "Indicative expiry, not confirmed by an official source", scadIndS: "indicative expiry",
+  contract: "Contract and cost", noContract: "Contract not checked yet.", until: "until {y}", ownedBy: "owned by {c}", costL: "Estimated cost: {c}", checked: "Checked on {d}", ownUntil: "contract until {y}", watch: "Under observation", watchNote: "He doesn't meet any of our eight entry criteria yet: we follow him for what he has done so far.", howCost: "How we estimate the cost", howCostT: "High: contract to 2029 or beyond with a top-division club, already a regular in one of Europe's big leagues, already capped by a senior national team in the world's top 50, a transfer or bid of at least one million reported by the press, or already promised to another club. Low: contract ending by 2027, a youth agreement, or no professional contract found for a player who is not yet in a professional first team. Medium: everyone else. This is an estimate for a transfer: loans are a separate matter.", indic: "Indicative, not confirmed by an official source", indicS: "indicative", scadInd: "Indicative expiry, not confirmed by an official source", scadIndS: "indicative expiry",
   sit: { giovanile: "Youth player, no professional contract", professionista: "Professional contract", prestito: "On loan", svincolato: "Free agent", sotto_contratto: "Under contract, type not specified", non_trovata: "Status not found" },
   costs: { 1: "low", 2: "medium", 3: "high" },
   trends: { in_crescita: "Rising", stabile: "Steady", in_calo: "Dipping", fermo: "Few minutes lately", non_valutabile: "Not assessable" },
-  official: "official", types: { club: "club", federazione: "federation", lega: "league", stampa: "press", database: "stats database", enciclopedia: "encyclopedia", altro: "other" },
-  added: "In the catalogue since {d}", verified: "Data verified on {d}", reviewed: "Second review on {d}", notReviewed: "Not yet reviewed by a second person",
-  u19: "Under-19 window", u19Left: "{m} months to his 19th birthday", u19Gone: "No longer under 19", b16: "16", b19: "19",
+  official: "official", types: { club: "club", federazione: "federation", lega: "league", stampa: "press", database: "stats database", enciclopedia: "encyclopedia", altro: "sports site" },
+  added: "In the catalogue since {d}", verified: "Data verified on {d}", reviewed: "Second review on {d}", notReviewed: "Second review under way",
+  u19: "Under-19 window", u19Left: "{m} months to his 19th birthday", u19One: "1 month to his 19th birthday", u19Soon: "Turns 19 within days", u19Gone: "No longer under 19", b16: "16", b19: "19",
   twins: "Game twins", twinsNote: "Same role and same strengths, counting only abilities backed by evidence. Their level may differ.", twVery: "very similar", twSim: "similar", twPart: "partly similar", twBoth: "In common", twWeak: "Both need to improve", twFew: "Not enough evidence yet on how he plays to name a reliable twin.", twNone: "No player is similar enough for now.",
   levels: { 1: "Top division", 2: "Second division", 3: "Lower divisions", 4: "Youth football" },
   cmpTitle: "Compare", cmpEmpty: "Nothing to compare yet: use “Compare” on two or three players.", cmpLead: "Up to three players side by side: choose whether to compare today's abilities or the projection.",
@@ -216,12 +216,26 @@ function abilities(p, open) {
   }).join("")}</div>`;
 }
 
+/* Da dove nascono i voti: le prove tutte insieme, senza dover toccare ogni abilità */
+function proofs(p) {
+  const nm = new Map((p.abil || []).map(a => [a[5], a])), L = (Array.isArray(p.prove) ? p.prove : []).filter(e => Array.isArray(e) && e[1] && e[2] && typeof e[2] === "object");
+  if (!L.length || !nm.size) return "";
+  return `<div class="proofs"><h3>${esc(tr("proofsT"))}</h3><ul>${L.map(e => `<li><span>${esc(e[1])}</span><span class="to">${Object.entries(e[2]).filter(([k, w]) => nm.has(k) && +w).sort((x, y) => Math.abs(y[1]) - Math.abs(x[1])).map(([k, w]) => `<b class="${+w < 0 ? "neg" : ""}" data-g="${esc(nm.get(k)[1])}">${esc(nm.get(k)[0])} ${+w > 0 ? "+" : ""}${esc(w)}</b>`).join("")}</span></li>`).join("")}</ul></div>`;
+}
+
+/* Contratto in una riga: nei prestiti la scadenza è quella del contratto con il club proprietario */
+function conTxt(c, bold) {
+  const b = s => bold ? `<b>${esc(s)}</b>` : esc(s), s = b(tr("sit." + c.situazione) || c.situazione);
+  if (c.situazione === "prestito") return s + (c.proprietario ? `, ${esc(tr("ownedBy", { c: c.proprietario }))}` : "") + (c.scadenza ? ` (${esc(tr("ownUntil", { y: c.scadenza }))})` : "");
+  return s + (c.scadenza ? `, ${esc(tr("until", { y: c.scadenza }))}` : "");
+}
 function contractBlock(p) {
   const c = p.contratto;
   if (!c) return `<p class="mute">${esc(tr("noContract"))}</p>`;
-  return `<p><b>${esc(tr("sit." + c.situazione) || c.situazione)}</b>${c.scadenza ? `, ${esc(tr("until", { y: c.scadenza }))}` : ""}${c.proprietario ? `, ${esc(tr("ownedBy", { c: c.proprietario }))}` : ""}</p>
+  return `<p>${conTxt(c, true)}</p>
 ${c.nota ? `<p>${esc(c.nota)}</p>` : ""}
-${c.fascia ? `<p><b>${esc(tr("costL", { c: tr("costs." + c.fascia) }))}</b>${c.fascia_perche ? `: ${esc(c.fascia_perche)}` : ""}</p>` : ""}
+${c.fascia ? `<p><b>${esc(tr("costL", { c: tr("costs." + c.fascia) }))}.</b>${c.fascia_perche ? ` ${esc(c.fascia_perche)}` : ""}</p>
+<details class="how"><summary>${esc(tr("howCost"))}</summary><p>${esc(tr("howCostT"))}</p></details>` : ""}
 <p class="mute small">${https(c.fonte) ? `${esc(tr("source"))}: <a href="${esc(c.fonte)}" target="_blank" rel="noopener">${esc(host(c.fonte))}</a>. ` : ""}${c.indicativo ? esc(tr("indic")) + ". " : c.scad_ind ? esc(tr("scadInd")) + ". " : ""}${c.controllato ? esc(tr("checked", { d: day(c.controllato) })) + "." : ""}</p>`;
 }
 
@@ -230,7 +244,7 @@ function u19(p) {
   const nb = new Date(+q[1], +q[2] - 1, 15); // solo mese e anno: il giorno di nascita non esce mai
   const a = new Date(nb.getFullYear() + 16, nb.getMonth(), nb.getDate()), b = new Date(nb.getFullYear() + 19, nb.getMonth(), nb.getDate()), now = new Date();
   const k = Math.max(0, Math.min(1, (now - a) / (b - a))), m = Math.max(0, Math.round((b - now) / (30.44 * 864e5)));
-  return `<div class="blk win"><h3>${esc(tr("u19"))}</h3><div class="bar"><i style="inline-size:${(k * 100).toFixed(1)}%"></i></div><p class="ax"><span>${esc(tr("b16"))}</span><span>${esc(now >= b ? tr("u19Gone") : tr("u19Left", { m }))}</span><span>${esc(tr("b19"))}</span></p></div>`;
+  return `<div class="blk win"><h3>${esc(tr("u19"))}</h3><div class="bar"><i style="inline-size:${(k * 100).toFixed(1)}%"></i></div><p class="ax"><span>${esc(tr("b16"))}</span><span>${esc(now >= b ? tr("u19Gone") : m === 0 ? tr("u19Soon") : m === 1 ? tr("u19One") : tr("u19Left", { m }))}</span><span>${esc(tr("b19"))}</span></p></div>`;
 }
 
 /* Gemelli di gioco: stesso ruolo e stessi punti forti, contando solo le abilità con una prova */
@@ -289,14 +303,14 @@ function profile(p) {
   const fonti = (p.fonti || []).filter(x => https(x.url));
   const list = (a, cls) => Array.isArray(a) && a.length ? `<ul class="dots${cls ? " " + cls : ""}">${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
   const blk = (h, body) => body ? `<section class="blk"><h2>${esc(h)}</h2>${body}</section>` : "";
-  const st = Array.isArray(p.stagioni) && p.stagioni.length ? `<div class="scroll"><table><thead><tr><th>${esc(tr("hS"))}</th><th>${esc(tr("hC"))}</th><th class="n">${esc(tr("hA"))}</th><th class="n">${esc(tr("hSt"))}</th><th class="n">${esc(tr("hM"))}</th><th class="n">${esc(tr("hG"))}</th><th class="n">${esc(tr("hAs"))}</th></tr></thead><tbody>${p.stagioni.map(s => `<tr><td>${esc(s.s)}</td><td>${esc(s.comp)}</td><td class="n">${esc(s.pres ?? "")}</td><td class="n">${esc(s.tit ?? "")}</td><td class="n">${esc(s.min ?? "")}</td><td class="n">${esc(s.gol ?? "")}</td><td class="n">${esc(s.ass ?? "")}</td></tr>`).join("")}</tbody></table></div>` : "";
-  const kv = Array.isArray(p.chiave) && p.chiave.length ? `<dl class="kv">${p.chiave.map(k => `<div><dt>${esc(k.e)}</dt><dd${String(k.v ?? "").length > 6 ? ' class="long"' : ""}>${esc(k.v)}</dd></div>`).join("")}</dl>` : "";
+  const st = Array.isArray(p.stagioni) && p.stagioni.length ? `<div class="scroll"><table><thead><tr><th>${esc(tr("hS"))}</th><th>${esc(tr("hC"))}</th><th class="n">${esc(tr("hA"))}</th><th class="n">${esc(tr("hSt"))}</th><th class="n">${esc(tr("hM"))}</th><th class="n">${esc(tr("hG"))}</th><th class="n">${esc(tr("hAs"))}</th></tr></thead><tbody>${p.stagioni.map(s => `<tr><td>${esc(s.s)}</td><td>${esc(s.comp)}</td><td class="n">${esc(s.pres ?? "–")}</td><td class="n">${esc(s.tit ?? "–")}</td><td class="n">${esc(s.min ?? "–")}</td><td class="n">${esc(s.gol ?? "–")}</td><td class="n">${esc(s.ass ?? "–")}</td></tr>`).join("")}</tbody></table></div>` : "";
+  const kv = Array.isArray(p.chiave) && p.chiave.length ? `<dl class="kv">${p.chiave.map(k => { const long = String(k.v ?? "").length > 6; return `<div${long ? ' class="wide"' : ""}><dt>${esc(k.e)}</dt><dd${long ? ' class="long"' : ""}>${esc(k.v)}</dd></div>`; }).join("")}</dl>` : "";
   return `<article class="prof" data-slug="${esc(p.slug)}">
 <header class="prof-h"><div class="prof-id">${avatar(p, "lg")}<div>
 <h1>${esc(p.nome)}</h1>
 <p class="who">${[p.eta != null ? tr("years", { n: p.eta }) : "", esc(ruolo(p))].filter(Boolean).join(", ")}. ${[esc(clubT(p)), esc(p.camp || "")].filter(Boolean).join(", ")}. ${esc(tr("rNat"))}: ${esc(paese(p))}${p.ue && !p.ita ? ` (${sigUE()})` : ""}</p>
 ${p.perche ? `<p class="why">${esc(p.perche)}</p>` : ""}
-${Array.isArray(p.criteri) && p.criteri.length ? `<ul class="crit">${p.criteri.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+${Array.isArray(p.criteri) && p.criteri.length ? `<ul class="crit">${p.criteri.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : p.perche ? `<ul class="crit"><li class="watch">${esc(tr("watch"))}</li></ul><p class="mute small watch-n">${esc(tr("watchNote"))}</p>` : ""}
 </div></div>
 <section class="rating lab" aria-label="${esc(tr("rating"))}">
 <div class="nums"><div><b>${esc(p.ca ?? "–")}</b><span>${esc(tr("now"))}</span></div><div><b>${esc(p.pa ?? "–")}</b><span>${esc(tr("pot"))}</span></div></div>
@@ -305,8 +319,8 @@ ${p.ca != null && p.pa != null ? scale(p) : ""}
 <p class="mute small">${esc(tr("from." + (v.da || "ai")))}${v.del ? ", " + esc(day(v.del)) : ""}. ${esc(tr("scaleNote"))}${https(v.fonte) ? ` ${esc(tr("source"))}: <a href="${esc(v.fonte)}" target="_blank" rel="noopener">${esc(host(v.fonte))}</a>.` : ""}</p></div>
 </section></header>
 ${abilOf(p).length >= 3 ? `<section class="dna-blk"><div class="lab dna-side"><h2>${esc(tr("dnaT"))}</h2>${dna(p)}${legend(p)}<p class="mute small">${esc(tr("dnaHint"))}</p><div class="zona">${pitch(p, "lg")}<p class="mute small">${esc(tr("zone", { r: ruolo(p) }))}</p></div></div>
-<div class="abil-side"><h2>${esc(tr("abil"))}${p.arch ? `: ${esc(p.arch)}` : ""}</h2><p class="mute small">${esc(tr("abilHint"))}</p>${abilities(p)}</div></section>` : `<section class="blk"><h2>${esc(tr("abil"))}</h2>${abilities(p)}</section>`}
-<div class="cols">${blk(tr("nowWhat"), p.momento ? `<p>${esc(p.momento)}</p>` : "")}${blk(tr("who"), p.descr ? `<p>${esc(p.descr)}</p>` : "")}${blk(tr("style"), p.stile ? `<p>${esc(p.stile)}</p>` : "")}${blk(tr("strengths"), list(p.forza))}${blk(tr("improve"), list(p.migliorare, "minus"))}${blk(tr("keyNums"), kv)}</div>
+<div class="abil-side"><h2>${esc(tr("abil"))}${p.arch ? `: ${esc(p.arch)}` : ""}</h2><p class="mute small">${esc(tr("abilHint"))}</p>${abilities(p)}${proofs(p)}</div></section>` : `<section class="blk"><h2>${esc(tr("abil"))}</h2>${abilities(p)}</section>`}
+<div class="cols flow">${blk(tr("nowWhat"), p.momento ? `<p>${esc(p.momento)}</p>` : "")}${blk(tr("who"), p.descr ? `<p>${esc(p.descr)}</p>` : "")}${blk(tr("style"), p.stile ? `<p>${esc(p.stile)}</p>` : "")}${blk(tr("strengths"), list(p.forza))}${blk(tr("improve"), list(p.migliorare, "minus"))}${blk(tr("keyNums"), kv)}</div>
 ${st ? `<section class="blk"><h2>${esc(tr("seasons"))}</h2>${st}</section>` : ""}
 <div class="cols"><section class="blk"><h2>${esc(tr("contract"))}</h2>${contractBlock(p)}</section>
 <section class="blk"><h2>${esc(tr("sources"))}</h2><ul class="srcs">${fonti.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.titolo || host(x.url))}</a><span class="k${off(x) ? " off" : ""}">${esc(off(x) ? tr("official") : tr("types." + x.tipo) || "")}</span></li>`).join("")}</ul>
@@ -377,7 +391,7 @@ ${row(tr("rAge"), ps.map(p => ({ raw: p.eta, html: esc(p.eta ?? "–") })), age)
 ${row(tr("rClub"), ps.map(p => ({ raw: null, html: esc(clubT(p) || "–") })))}
 ${row(tr("rLeague"), ps.map(p => ({ raw: null, html: esc(p.camp || "–") })))}
 ${row(tr("rNat"), ps.map(p => ({ raw: null, html: esc(paese(p)) + (p.ue && !p.ita ? ` (${sigUE()})` : "") })))}
-${row(tr("rCon"), ps.map(p => ({ raw: null, html: p.contratto ? esc(tr("sit." + p.contratto.situazione)) + (p.contratto.scadenza ? `, ${esc(tr("until", { y: p.contratto.scadenza }))}` : "") + (p.contratto.indicativo ? ` (${esc(tr("indicS"))})` : p.contratto.scad_ind ? ` (${esc(tr("scadIndS"))})` : "") : `<span class="mute">${esc(tr("toCheck"))}</span>` })))}
+${row(tr("rCon"), ps.map(p => ({ raw: null, html: p.contratto ? conTxt(p.contratto) + (p.contratto.indicativo ? ` (${esc(tr("indicS"))})` : p.contratto.scad_ind ? ` (${esc(tr("scadIndS"))})` : "") : `<span class="mute">${esc(tr("toCheck"))}</span>` })))}
 ${row(tr("rCost"), ps.map(p => ({ raw: p.contratto?.fascia ?? NaN, html: p.contratto?.fascia ? esc(tr("costs." + p.contratto.fascia)) : `<span class="mute">${esc(tr("toCheck"))}</span>` })), cost)}
 ${row(tr("rBest"), ps.map(p => ({ raw: null, html: top3(p) || "–" })))}
 ${row(tr("rSrc"), ps.map(p => ({ raw: (p.fonti || []).length, html: esc((p.fonti || []).length) })), src)}
@@ -530,7 +544,7 @@ function start(hot) {
   if (players().length) afterData();
   if (CFG.live) { loadCopy(); liveLoad(); }
 }
-window.PK = { tr, esc, https, host, day, card, scale, abilities, profile, players, bySlug, brand, trendTxt, meta, paese, ruolo, lang: () => LANG, contractBlock, dna, heroDna, legend, avatar, pitch, abilOf, media, f1 };
+window.PK = { tr, esc, https, host, day, card, scale, abilities, profile, players, bySlug, brand, trendTxt, meta, paese, ruolo, lang: () => LANG, contractBlock, conTxt, dna, heroDna, legend, avatar, pitch, abilOf, media, f1 };
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) hot.snapshot(() => ({ f: Object.assign({}, S) }));
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
