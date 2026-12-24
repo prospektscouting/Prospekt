@@ -40,7 +40,7 @@ it: {
   cmpTitle: "Confronto", cmpEmpty: "Ancora niente da confrontare: usa «Confronta» su due o tre giocatori.", cmpLead: "Fino a tre giocatori affiancati: scegli se confrontare le abilità di oggi o la prospettiva.",
   rClub: "Club", rLeague: "Campionato", rNat: "Nazionalità", rAge: "Età", rCon: "Contratto", rCost: "Costo stimato", rTrend: "Andamento", rSrc: "Fonti", rBest: "Abilità migliori",
   listTitle: "La mia lista", listLead: "I giocatori che segui, con le tue note. Restano solo in questo browser.", listEmpty: "La lista è vuota: usa «Segui» su un giocatore.", notes: "Le tue note", copyList: "Copia la lista", listCopied: "Lista copiata", remove: "Togli", open: "Apri la scheda",
-  live: { car: "Leggo il database…", db: "Dati letti adesso dal database ({t}).", copia: "Copia salvata del {t}.", noLink: "Qui il collegamento al database non è disponibile.", refresh: "Aggiorna dal database" },
+  live: { car: "Leggo il database…", db: "Dati letti adesso dal database ({t}).", copia: "Dati aggiornati al {t}.", refresh: "Aggiorna dal database" },
   err: { needs_reauth: "Supabase va ricollegato da claude.ai, Impostazioni, Connettori.", server_not_connected: "Supabase non risulta collegato al tuo account claude.ai.", selection_required: "Hai più connettori Supabase: scegli quello di Prospekt.", consent: "Serve il tuo permesso per leggere il database: tocca «Aggiorna dal database» e accetta.", rate_limited: "Troppe richieste: riprova tra un minuto.", other: "Non sono riuscito a leggere il database ({c})." },
   dnaT: "DNA di gioco", dnaOf: "DNA di gioco di {n}", dnaHint: "Ogni spicchio è un'abilità, su 20: pieno oggi, bordo tratteggiato la prospettiva. Gli spicchi più chiari sono stimati, senza una prova diretta. Al centro la media, oggi e in prospettiva.",
   zone: "Zona di campo: {r}", radarT: "Sovrapposizione DNA", h2hT: "Abilità per abilità", modeNow: "Oggi", modePro: "Prospettiva", modes: "Cosa confrontare",
@@ -77,7 +77,7 @@ en: {
   cmpTitle: "Compare", cmpEmpty: "Nothing to compare yet: use “Compare” on two or three players.", cmpLead: "Up to three players side by side: choose whether to compare today's abilities or the projection.",
   rClub: "Club", rLeague: "League", rNat: "Nationality", rAge: "Age", rCon: "Contract", rCost: "Estimated cost", rTrend: "Form", rSrc: "Sources", rBest: "Best abilities",
   listTitle: "My list", listLead: "The players you follow, with your notes. They stay in this browser only.", listEmpty: "Your list is empty: use “Follow” on a player.", notes: "Your notes", copyList: "Copy the list", listCopied: "List copied", remove: "Remove", open: "Open profile",
-  live: { car: "Reading the database…", db: "Data read from the database just now ({t}).", copia: "Saved copy from {t}.", noLink: "The database link isn't available here.", refresh: "Refresh from the database" },
+  live: { car: "Reading the database…", db: "Data read from the database just now ({t}).", copia: "Data updated on {t}.", refresh: "Refresh from the database" },
   err: { needs_reauth: "Reconnect Supabase in claude.ai Settings, Connectors.", server_not_connected: "Supabase isn't connected to your claude.ai account.", selection_required: "You have several Supabase connectors: pick the Prospekt one.", consent: "Reading the database needs your permission: tap “Refresh from the database” and allow it.", rate_limited: "Too many requests: try again in a minute.", other: "Couldn't read the database ({c})." },
   dnaT: "Game DNA", dnaOf: "{n}'s game DNA", dnaHint: "Each wedge is one ability, out of 20: solid for now, dashed outline for the projection. Faded wedges are estimated, with no direct evidence. The centre shows the average, now and projected.",
   zone: "Pitch zone: {r}", radarT: "DNA overlap", h2hT: "Ability by ability", modeNow: "Now", modePro: "Projection", modes: "What to compare",
@@ -435,7 +435,7 @@ function boardHTML(full) {
 <label class="search"><span class="sr">${esc(tr("search"))}</span><input type="search" id="pk-q" data-f="q" value="${esc(S.q)}" placeholder="${esc(tr("search"))}" autocomplete="off" enterkeyhint="search"></label>
 ${chips("pass", [["", tr("all")], ["itaue", tr("itaue")], ["ita", tr("ita")], ["ue", tr("ue")], ["extra", tr("extra")]])}
 ${chips("ruolo", [["", tr("all")], ["gk", tr("gk")], ["def", tr("def")], ["mid", tr("mid")], ["att", tr("att")]])}
-<div class="selects">${full ? sel("liv", tr("level"), [["", tr("allLevels")], ["1", tr("levels.1")], ["2", tr("levels.2")], ["3", tr("levels.3")], ["4", tr("levels.4")]]) + sel("eta", tr("age"), [["", tr("ages")], ...etas.map(e => [String(e), tr("years", { n: e })])]) + sel("and", tr("trend"), [["", tr("all")], ["in_crescita", tr("trends.in_crescita")], ["stabile", tr("trends.stabile")], ["in_calo", tr("trends.in_calo")], ["fermo", tr("trends.fermo")], ["nd", tr("notYet")]]) + sel("costo", tr("cost"), [["", tr("allCosts")], ["1", tr("costs.1")], ["2", tr("costs.2")], ["3", tr("costs.3")], ["nd", tr("toCheck")]]) : ""}${sel("ord", tr("sort"), [["nome", tr("sName")], ["pot", tr("sPot")], ["ca", tr("sNow")], ["giovani", tr("sYoung")], ["nuovi", tr("sNew")], ["costo", tr("sCost")]])}</div>
+<div class="selects">${full ? sel("liv", tr("level"), [["", tr("allLevels")], ["1", tr("levels.1")], ["2", tr("levels.2")], ["3", tr("levels.3")], ["4", tr("levels.4")]]) + sel("eta", tr("age"), [["", tr("ages")], ...etas.map(e => [String(e), tr("years", { n: e })])]) + sel("and", tr("trend"), [["", tr("all")], ["in_crescita", tr("trends.in_crescita")], ["stabile", tr("trends.stabile")], ["in_calo", tr("trends.in_calo")], ["fermo", tr("trends.fermo")], ["nd", tr("notYet")]]) + sel("costo", tr("cost"), [["", tr("allCosts")], ...[1, 2, 3].map(k => [String(k), cap(tr("costs." + k))]), ["nd", tr("toCheck")]]) : ""}${sel("ord", tr("sort"), [["nome", tr("sName")], ["pot", tr("sPot")], ["ca", tr("sNow")], ["giovani", tr("sYoung")], ["nuovi", tr("sNew")], ["costo", tr("sCost")]])}</div>
 <p class="count" role="status"><span id="pk-count"></span><button type="button" class="link" data-act="azzera" id="pk-reset" hidden>${esc(tr("reset"))}</button><a class="link" href="#confronto">${esc(tr("compare"))} (<span id="pk-ncmp">${CMP.length}</span>)</a><a class="link" href="#lista">${esc(tr("list"))} (<span id="pk-nlist">${FOLLOW.length}</span>)</a></p>
 </div><div class="grid" id="pk-grid"></div><p class="empty" id="pk-empty" hidden>${esc(tr("none"))} <button type="button" class="link" data-act="azzera">${esc(tr("reset"))}</button></p>`;
 }
@@ -491,6 +491,7 @@ function setLang(l) {
 }
 
 /* Dati dal vivo (solo catalogo) */
+const cap = t => (t ? t[0].toUpperCase() + t.slice(1) : t);
 function stateMsg(kind, text) { const s = $("#pk-state"); if (!s) return; s.dataset.s = kind; $("span", s).textContent = text; }
 function readResult(res) {
   let txt = ""; for (const b of (res && res.content) || []) if (b && b.type === "text" && typeof b.text === "string") txt += b.text;
@@ -510,20 +511,20 @@ async function readDb(mcp, l) {
 }
 function errMsg(e) { const c = e && e.code; if (["needs_reauth", "server_not_connected", "selection_required", "rate_limited"].includes(c)) return tr("err." + c); if (["consent_required", "not_granted", "cancelled", "approval_required", "not_in_manifest", "blocked_by_policy"].includes(c)) return tr("err.consent"); return tr("err.other", { c: c || "?" }); }
 function showState() {
-  const v = live(), btn = $("#pk-refresh"); if (btn) btn.disabled = v.inCorso;
+  const v = live(), btn = $("#pk-refresh"); if (btn) { btn.disabled = v.inCorso; btn.hidden = !!v.senza; } // chi non ha il collegamento al database vede solo la data dei dati
   const copia = v.copiaDel ? tr("live.copia", { t: when(v.copiaDel) }) : "", motivo = v.motivo ? v.motivo() : "";
   if (v.inCorso) stateMsg("car", [v.fonte === "copia" ? copia : "", tr("live.car")].filter(Boolean).join(" "));
   else if (v.fonte === "db") stateMsg("db", motivo || tr("live.db", { t: when(v.quando) }));
-  else stateMsg("copia", [copia, motivo].filter(Boolean).join(" "));
+  else stateMsg(v.senza ? "db" : "copia", [copia, motivo].filter(Boolean).join(" "));
 }
 async function liveLoad(l = LANG) {
   const v = live(l); if (v.inCorso) return; v.inCorso = true; v.motivo = null; if (l === LANG) showState();
   try {
     const mcp = window.claude && window.claude.use ? await window.claude.use("mcp") : null;
-    if (!mcp) { if (v.fonte !== "db") v.motivo = () => tr("live.noLink"); return; }
+    if (!mcp) { v.senza = true; return; }
     let d; try { d = await readDb(mcp, l); } catch (e) { if (!(e && e.retryable)) throw e; await new Promise(r => setTimeout(r, Math.min(+e.retryAfterMs || 0, 60000) + 1500)); d = await readDb(mcp, l); }
     setData(l, d.giocatori); v.fonte = "db"; v.quando = d.generato_il; if (l === LANG) afterData();
-  } catch (e) { v.motivo = () => errMsg(e); }
+  } catch (e) { if (e && e.code === "server_not_connected") v.senza = true; else v.motivo = () => errMsg(e); }
   finally { v.inCorso = false; if (l === LANG) showState(); }
 }
 async function loadCopy(l = LANG) {
@@ -544,7 +545,7 @@ function start(hot) {
   if (players().length) afterData();
   if (CFG.live) { loadCopy(); liveLoad(); }
 }
-window.PK = { tr, esc, https, host, day, card, scale, abilities, profile, players, bySlug, brand, trendTxt, meta, paese, ruolo, lang: () => LANG, contractBlock, conTxt, dna, heroDna, legend, avatar, pitch, abilOf, media, f1 };
+window.PK = { tr, esc, cap, https, host, day, card, scale, abilities, profile, players, bySlug, brand, trendTxt, meta, paese, ruolo, lang: () => LANG, contractBlock, conTxt, dna, heroDna, legend, avatar, pitch, abilOf, media, f1 };
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) hot.snapshot(() => ({ f: Object.assign({}, S) }));
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);

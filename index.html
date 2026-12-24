@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prospekt</title>
 <meta name="claude:search" content="Sito di Prospekt: schede verificate di giovani calciatori dai 16 ai 18 anni con il DNA di gioco, valutazioni AI spiegate abilità per abilità, rendimento, contratti e fonti. Pagina a sezioni con sei schede vere da aprire e da confrontare con radar e testa a testa, più la richiesta di accesso al catalogo completo. Grafica scura da campo di notte, titoli in Lora, verde menta.">
-<meta name="description" content="Schede verificate di giovani calciatori dai 16 ai 18 anni: ogni dato con la sua fonte, ogni voto con la sua prova, aggiornate con le partite.">
+<meta name="description" content="Schede verificate di giovani calciatori dai 16 ai 18 anni: ogni dato con la sua fonte, ogni voto spiegato, aggiornate con le partite.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://prospektscouting.eu/">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="Prospekt">
 <meta property="og:url" content="https://prospektscouting.eu/">
 <meta property="og:title" content="Prospekt – talenti Under 19 verificati">
-<meta property="og:description" content="Schede di giocatori dai 16 ai 18 anni: ogni dato con la sua fonte, ogni voto con la sua prova, aggiornate con le partite.">
+<meta property="og:description" content="Schede di giocatori dai 16 ai 18 anni: ogni dato con la sua fonte, ogni voto spiegato, aggiornate con le partite.">
 <meta property="og:image" content="https://prospektscouting.eu/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -66,7 +66,7 @@
   <div class="hero-in">
     <div>
       <h1 id="s-h1" data-s="h1">Talenti Under 19 verificati, con ogni voto spiegato.</h1>
-      <p class="lede" id="s-lede">Calciatori dai 16 ai 18 anni da 48 paesi: 119 schede in cui ogni dato ha la sua fonte, ogni voto la sua prova, e i voti si muovono con le partite.</p>
+      <p class="lede" id="s-lede">Calciatori dai 16 ai 18 anni da 48 paesi: 119 schede in cui ogni dato ha la sua fonte, ogni voto dice da dove viene, e i voti si muovono con le partite.</p>
       <p class="acts"><a class="ts-button" href="#accesso" data-s="ctaAccess">Richiedi l'accesso</a><a class="ts-button quiet" href="#giocatori" data-s="ctaSee">Guarda sei schede</a></p>
       <dl class="facts"><div><dt data-s="fN">giocatori nel catalogo</dt><dd id="s-fn">119</dd></div><div><dt data-s="fC">paesi</dt><dd id="s-fc">48</dd></div><div><dt data-s="fF">fonti consultabili</dt><dd id="s-ff">684</dd></div></dl>
     </div>
@@ -85,8 +85,8 @@
 
   <section class="piece-3" id="prove" aria-labelledby="h-prove">
     <div class="work" id="s-abil"></div>
-    <h2 class="heading" id="h-prove" data-s="h2Ev">Ogni voto ha la sua prova</h2>
-    <div class="action"><p data-s="evAct">Tocca un'abilità per aprire le prove. Cambia giocatore:</p><div class="picker" id="s-pick" role="group" aria-label="Giocatore"></div><figure class="pick-dna" id="s-pdna"></figure></div>
+    <h2 class="heading" id="h-prove" data-s="h2Ev">Ogni voto dice da dove viene</h2>
+    <div class="action"><p data-s="evAct">Tocca un'abilità per aprire le prove. Senza una prova diretta il voto è una stima, e lo scriviamo. Cambia giocatore:</p><div class="picker" id="s-pick" role="group" aria-label="Giocatore"></div><figure class="pick-dna" id="s-pdna"></figure></div>
   </section>
 
   <section class="piece-4" id="rendimento" aria-labelledby="h-rend">
@@ -107,7 +107,7 @@
       <li>Ogni settimana cerchiamo nelle fonti pubbliche ragazzi dai 16 ai 18 anni che giocano bene ma non sono ancora su tutti i radar.</li>
       <li>Ogni scheda ha almeno due fonti che puoi aprire. Quello che le fonti non confermano resta fuori, o è segnato come non trovato.</li>
       <li>Un secondo controllo, separato dal primo, rilegge ogni scheda contro le fonti prima che venga pubblicata.</li>
-      <li>L'AI trasforma i fatti in 16 abilità e in un livello su 100, mostrando la prova dietro ogni voto.</li>
+      <li>L'AI trasforma i fatti in 16 abilità e in un livello su 100. Di ogni voto si vede la prova da cui nasce; se manca, è segnato come stima.</li>
       <li>Rendimento e contratti vengono ricontrollati a intervalli regolari: la scheda dice sempre quando.</li>
     </ol>
   </section>
@@ -148,15 +148,15 @@ const SITE = {
     navPlayers: "Giocatori", navMethod: "Come lavoriamo", navAccess: "Accesso",
     h1: "Talenti Under\u00a019 verificati, con ogni voto spiegato.",
     fN: "giocatori nel catalogo", fC: "paesi", fF: "fonti consultabili",
-    lede: "Calciatori dai 16 ai 18 anni da {c} paesi: {n} schede in cui ogni dato ha la sua fonte, ogni voto la sua prova, e i voti si muovono con le partite.",
+    lede: "Calciatori dai 16 ai 18 anni da {c} paesi: {n} schede in cui ogni dato ha la sua fonte, ogni voto dice da dove viene, e i voti si muovono con le partite.",
     ctaAccess: "Richiedi l'accesso", ctaSee: "Guarda sei schede",
     h2Src: "Due fonti, una scheda", srcCap: "Le fonti: la lega francese e la federazione, entrambe ufficiali.", factCap: "La scheda: entra solo ciò che le fonti confermano.", official: "fonte ufficiale", confirmed: "confermato",
-    h2Ev: "Ogni voto ha la sua prova", evAct: "Tocca un'abilità per aprire le prove. Cambia giocatore:",
+    h2Ev: "Ogni voto dice da dove viene", evAct: "Tocca un'abilità per aprire le prove. Senza una prova diretta il voto è una stima, e lo scriviamo. Cambia giocatore:",
     h2Form: "Il voto segue le partite", formCap: "Ogni tre o quattro settimane l'AI rilegge presenze, minuti e notizie, poi sposta livello e potenziale. Il valore di prima resta visibile, con il motivo e la fonte.", was: "prima",
     h2Cost: "Passaporto, contratto e costo", costCap: "Per un club con un budget piccolo contano passaporto e costo. Ogni scheda li dice, con la fonte del contratto; dove la fonte manca, lo scriviamo.",
     thPlayer: "Giocatore", thPass: "Passaporto", thClub: "Club", thCon: "Contratto", thCost: "Costo stimato", pIta: "Italiano", pUe: "Comunitario", pExtra: "Extra-UE",
     h2Method: "Come lavoriamo",
-    steps: ["Ogni settimana cerchiamo nelle fonti pubbliche ragazzi dai 16 ai 18 anni che giocano bene ma non sono ancora su tutti i radar.", "Ogni scheda ha almeno due fonti che puoi aprire. Quello che le fonti non confermano resta fuori, o è segnato come non trovato.", "Un secondo controllo, separato dal primo, rilegge ogni scheda contro le fonti prima che venga pubblicata.", "L'AI trasforma i fatti in 16 abilità e in un livello su 100, mostrando la prova dietro ogni voto.", "Rendimento e contratti vengono ricontrollati a intervalli regolari: la scheda dice sempre quando."],
+    steps: ["Ogni settimana cerchiamo nelle fonti pubbliche ragazzi dai 16 ai 18 anni che giocano bene ma non sono ancora su tutti i radar.", "Ogni scheda ha almeno due fonti che puoi aprire. Quello che le fonti non confermano resta fuori, o è segnato come non trovato.", "Un secondo controllo, separato dal primo, rilegge ogni scheda contro le fonti prima che venga pubblicata.", "L'AI trasforma i fatti in 16 abilità e in un livello su 100. Di ogni voto si vede la prova da cui nasce; se manca, è segnato come stima.", "Rendimento e contratti vengono ricontrollati a intervalli regolari: la scheda dice sempre quando."],
     h2Board: "Sei schede vere, aperte", boardNote: "Anteprima: {k} schede su {n}. Tocca un giocatore per aprire la scheda completa.",
     h2Access: "Il catalogo completo", acc: "{n} giocatori da {c} paesi, aggiornati ogni settimana, con valutazioni AI, rendimento, contratti e fonti. È riservato a club e professionisti dello scouting, con accesso a pagamento.",
     accHow: "Scrivi a questo indirizzo con il nome del club e il tuo ruolo: ti rispondiamo noi.", copyMail: "Copia l'indirizzo", mailCopied: "Indirizzo copiato.", writeMail: "Scrivi un'email", copyFail: "Copia a mano: info@prospektscouting.eu",
@@ -166,15 +166,15 @@ const SITE = {
     navPlayers: "Players", navMethod: "How we work", navAccess: "Access",
     h1: "Under-19 talent, verified, with every rating explained.",
     fN: "players in the catalogue", fC: "countries", fF: "sources you can open",
-    lede: "Footballers aged 16 to 18 from {c} countries: {n} profiles where every fact has a source, every rating its evidence, and the ratings move with the matches.",
+    lede: "Footballers aged 16 to 18 from {c} countries: {n} profiles where every fact has a source, every rating shows where it comes from, and the ratings move with the matches.",
     ctaAccess: "Request access", ctaSee: "See six profiles",
     h2Src: "Two sources, one profile", srcCap: "The sources: the French league and the federation, both official.", factCap: "The profile: only what the sources confirm goes in.", official: "official source", confirmed: "confirmed",
-    h2Ev: "Every rating has its evidence", evAct: "Tap an ability to open its evidence. Switch player:",
+    h2Ev: "Every rating shows where it comes from", evAct: "Tap an ability to open its evidence. With no direct evidence the score is an estimate, and we say so. Switch player:",
     h2Form: "The rating follows the matches", formCap: "Every three to four weeks the AI re-reads appearances, minutes and news, then moves the current level and potential. The old value stays visible, with the reason and the source.", was: "was",
     h2Cost: "Passport, contract and cost", costCap: "For a club on a small budget, passport and cost matter. Every profile states them, with the contract's source; where there is no source, we say so.",
     thPlayer: "Player", thPass: "Passport", thClub: "Club", thCon: "Contract", thCost: "Estimated cost", pIta: "Italian", pUe: "EU", pExtra: "Non-EU",
     h2Method: "How we work",
-    steps: ["Every week we search public sources for 16 to 18 year olds who are playing well but are not yet on every radar.", "Every profile has at least two sources you can open. What the sources don't confirm stays out, or is marked as not found.", "A second check, separate from the first, re-reads every profile against its sources before it is published.", "The AI turns the facts into 16 abilities and a level out of 100, showing the evidence behind every score.", "Form and contracts are re-checked at regular intervals: the profile always says when."],
+    steps: ["Every week we search public sources for 16 to 18 year olds who are playing well but are not yet on every radar.", "Every profile has at least two sources you can open. What the sources don't confirm stays out, or is marked as not found.", "A second check, separate from the first, re-reads every profile against its sources before it is published.", "The AI turns the facts into 16 abilities and a level out of 100. Each score shows the evidence it comes from; where there is none, it is marked as an estimate.", "Form and contracts are re-checked at regular intervals: the profile always says when."],
     h2Board: "Six real profiles, open", boardNote: "Preview: {k} of {n} profiles. Tap a player to open the full profile.",
     h2Access: "The full catalogue", acc: "{n} players from {c} countries, updated every week, with AI ratings, form, contracts and sources. It is for clubs and scouting professionals, with paid access.",
     accHow: "Email this address with your club and your role, and we'll get back to you.", copyMail: "Copy the address", mailCopied: "Address copied.", writeMail: "Write an email", copyFail: "Copy it by hand: info@prospektscouting.eu",
@@ -222,7 +222,7 @@ ${PK.scale(p)}<p>${PK.trendTxt(v.andamento)}</p><p>${PK.esc(v.nota || "")}</p>
 function costs() {
   const l = L();
   const pass = p => p.ita ? l.pIta : p.ue ? l.pUe : l.pExtra;
-  $("#s-cost").innerHTML = `<table class="tbl-cost"><thead><tr><th>${PK.esc(l.thPlayer)}</th><th>${PK.esc(l.thPass)}</th><th>${PK.esc(l.thClub)}</th><th>${PK.esc(l.thCon)}</th><th>${PK.esc(l.thCost)}</th></tr></thead><tbody>${ord().map(p => { const c = p.contratto; return `<tr><td data-l="${PK.esc(l.thPlayer)}"><button type="button" class="link" data-act="apri" data-slug="${PK.esc(p.slug)}">${PK.esc(p.nome)}</button></td><td data-l="${PK.esc(l.thPass)}">${PK.esc(pass(p))}, ${PK.esc(PK.paese(p))}</td><td data-l="${PK.esc(l.thClub)}">${PK.esc(p.club)}</td><td data-l="${PK.esc(l.thCon)}">${c ? PK.conTxt(c) + (PK.https(c.fonte) ? ` <a class="small" href="${PK.esc(c.fonte)}" target="_blank" rel="noopener">${PK.esc(PK.host(c.fonte))}</a>` : "") : `<span class="mute">${PK.esc(PK.tr("toCheck"))}</span>`}</td><td data-l="${PK.esc(l.thCost)}">${c && c.fascia ? PK.esc(PK.tr("costs." + c.fascia)) : `<span class="mute">${PK.esc(PK.tr("toCheck"))}</span>`}</td></tr>`; }).join("")}</tbody></table>`;
+  $("#s-cost").innerHTML = `<table class="tbl-cost"><thead><tr><th>${PK.esc(l.thPlayer)}</th><th>${PK.esc(l.thPass)}</th><th>${PK.esc(l.thClub)}</th><th>${PK.esc(l.thCon)}</th><th>${PK.esc(l.thCost)}</th></tr></thead><tbody>${ord().map(p => { const c = p.contratto; return `<tr><td data-l="${PK.esc(l.thPlayer)}"><button type="button" class="link" data-act="apri" data-slug="${PK.esc(p.slug)}">${PK.esc(p.nome)}</button></td><td data-l="${PK.esc(l.thPass)}">${PK.esc(pass(p))}, ${PK.esc(PK.paese(p))}</td><td data-l="${PK.esc(l.thClub)}">${PK.esc(p.club)}</td><td data-l="${PK.esc(l.thCon)}">${c ? PK.conTxt(c) + (PK.https(c.fonte) ? ` <a class="small" href="${PK.esc(c.fonte)}" target="_blank" rel="noopener">${PK.esc(PK.host(c.fonte))}</a>` : "") : `<span class="mute">${PK.esc(PK.tr("toCheck"))}</span>`}</td><td data-l="${PK.esc(l.thCost)}">${c && c.fascia ? PK.esc(PK.cap(PK.tr("costs." + c.fascia))) : `<span class="mute">${PK.esc(PK.tr("toCheck"))}</span>`}</td></tr>`; }).join("")}</tbody></table>`;
 }
 function last() { let s = null; try { s = JSON.parse(localStorage.getItem("pk-ultimo") || "null"); } catch (e) {} const p = (s && PK.bySlug(s)) || ord()[0]; if (p) $("#s-last").innerHTML = PK.card(p, true); }
 function all() { texts(); opening(); sources(); evidence(); form(); costs(); last(); }

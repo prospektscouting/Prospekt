@@ -197,7 +197,7 @@ h1[tabindex="-1"]:focus-visible{outline:none}
 .selects{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem}
 .selects label{display:grid;gap:.25rem;font-size:.84rem;color:var(--mute)}
 .selects select{inline-size:100%;min-block-size:44px;padding:0 .6rem;border-radius:10px;border:1px solid var(--line);background:var(--sheet);font-size:16px;color:var(--ink)}
-.count{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1rem;color:var(--mute)}
+.count{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1rem;color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:.9rem;align-items:stretch}
 .empty{padding:2rem 0;color:var(--mute)}
 
@@ -209,7 +209,7 @@ h1[tabindex="-1"]:focus-visible{outline:none}
 .prof{display:grid;gap:clamp(1.75rem,3.5vw,3rem);padding:clamp(1.25rem,2.5vw,2.5rem) var(--side) clamp(3rem,6vw,6rem)}
 .prof>header{display:grid;gap:.5rem}
 .prof>header h1{font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.04}
-.prof-h{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--gap);align-items:end}
+.prof-h{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--gap);align-items:center}
 .prof-id{display:flex;gap:clamp(.9rem,2vw,1.5rem);align-items:flex-start}
 .prof-h h1{font-size:clamp(2.1rem,5.2vw,4.6rem);line-height:1.02;letter-spacing:-.025em}
 .prof-h .who{font-size:clamp(1rem,1.3vw,1.25rem);color:var(--mute);margin-block-start:.55rem}
