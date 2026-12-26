@@ -183,6 +183,9 @@ h1[tabindex="-1"]:focus-visible{outline:none}
 .scale .sl b{color:var(--ink);font-weight:700}
 .scale.mini .bar{block-size:8px}
 .scale.mini .pot{inset-block:-3px;inline-size:2px}
+.pc .fas{color:var(--signal);font-size:.88rem;font-weight:600}
+.fascia{display:grid;gap:.3rem}
+.fascia>p b{color:var(--signal);font-size:1.2rem;font-weight:700}
 
 /* Bacheca */
 .board{display:grid;gap:1.25rem}

@@ -33,6 +33,8 @@ it: {
   now: "Livello attuale", pot: "Potenziale", potS: "Pot.", nowS: "Liv.", follow: "Segui", following: "Seguito", cmpAdd: "Confronta", cmpIn: "In confronto",
   close: "Chiudi", back: "Torna ai giocatori", copyLink: "Copia link", copied: "Link copiato", copyFail: "Copia questo link:",
   whyHere: "Perché è qui", rating: "Valutazione", from: { rendimento: "Aggiornata al rendimento", scheda: "Valutazione della scheda", ai: "Stima dell'AI dai testi" },
+  fasce: { A: "Potenziale da Serie A", B: "Potenziale da Serie B", C: "Potenziale da Serie C", Z: "Potenziale sotto la Serie C" }, fasciaS: "È il punto più alto che vediamo oggi, non una promessa.", fasciaH: "Come lo sappiamo",
+  fasciaT: "Abbiamo guardato che livello hanno oggi i ragazzi del catalogo che giocano già, con almeno 10 presenze in campionato nel 2026-27. Il valore di mezzo è 84 per chi gioca in Serie A, 58 in Serie B e 50 in Serie C. Contiamo insieme i campionati dello stesso gradino in Italia, Inghilterra, Spagna, Germania e Francia. La fascia è la più alta che il potenziale raggiunge, con la stessa regola per tutti. Il confronto si basa su 9 ragazzi e il potenziale è una stima, quindi la fascia è un'indicazione. Misure del 26 dicembre 2026.",
   proofsT: "Da dove nascono i voti", scaleNote: "Su 100. Sono stime di Prospekt, non previsioni.", before: "prima {n}", source: "Fonte", sources: "Fonti e verifica",
   abil: "Abilità", abilHint: "Tocca un'abilità per vedere le prove da cui nasce il voto. Barra piena: oggi. Barra chiara: prospettiva, su 20.",
   noEv: "Nessuna prova diretta: valore stimato dal livello generale.", evFrom: { stile: "stile", descrizione: "profilo", momento: "momento", punto_forza: "punto di forza", da_migliorare: "da migliorare", statistica: "numero" },
@@ -70,6 +72,8 @@ en: {
   now: "Current level", pot: "Potential", potS: "Pot.", nowS: "Now", follow: "Follow", following: "Following", cmpAdd: "Compare", cmpIn: "Comparing",
   close: "Close", back: "Back to players", copyLink: "Copy link", copied: "Link copied", copyFail: "Copy this link:",
   whyHere: "Why he's here", rating: "Rating", from: { rendimento: "Updated with recent form", scheda: "Profile rating", ai: "AI estimate from the profile texts" },
+  fasce: { A: "Serie A potential", B: "Serie B potential", C: "Serie C potential", Z: "Potential below Serie C" }, fasciaS: "It is the highest point we see today, not a promise.", fasciaH: "How we know",
+  fasciaT: "We looked at the current level of the players in the catalogue who already play, with at least 10 league appearances in 2026-27. The middle value is 84 for those in Serie A, 58 in Serie B and 50 in Serie C. We count together the leagues at the same tier in Italy, England, Spain, Germany and France. The band is the highest one the potential reaches, with the same rule for everyone. The comparison rests on 9 players and the potential is an estimate, so the band is a guide. Measured on 26 December 2026.",
   proofsT: "Where the scores come from", scaleNote: "Out of 100. Prospekt estimates, not predictions.", before: "was {n}", source: "Source", sources: "Sources and checks",
   abil: "Abilities", abilHint: "Tap an ability to see the evidence behind its score. Solid bar: now. Light bar: projection, out of 20.",
   noEv: "No direct evidence: estimated from his overall level.", evFrom: { stile: "style", descrizione: "profile", momento: "current form", punto_forza: "strength", da_migliorare: "to improve", statistica: "number" },
@@ -189,6 +193,9 @@ function pitch(p, size) {
   const z = (ZONES[ZONA[p.ruolo]] || ZONES.fw).map(([x, y, w, h]) => `<rect class="zone" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>`).join("");
   return `<svg class="pitch ${size}" viewBox="0 0 100 64" role="img" aria-label="${esc(tr("zone", { r: ruolo(p) }))}"><rect class="turf" x="1" y="1" width="98" height="62" rx="3"/><g class="lines"><rect x="1" y="1" width="98" height="62" rx="3"/><line x1="50" y1="1" x2="50" y2="63"/><circle cx="50" cy="32" r="8"/><rect x="1" y="16" width="15" height="32"/><rect x="84" y="16" width="15" height="32"/><rect x="1" y="25" width="5" height="14"/><rect x="94" y="25" width="5" height="14"/></g>${z}<path class="dir" d="M88 4 l6 3 -6 3z"/></svg>`;
 }
+/* Fascia del potenziale: valore di mezzo del livello di chi gioca già (10+ presenze) nei campionati di 1ª, 2ª e 3ª fascia dei cinque grandi paesi, 26 dic 2026 */
+const FASCE = [["A", 84], ["B", 58], ["C", 50], ["Z", -1]];
+function fascia(p) { return p.pa == null ? "" : tr("fasce." + FASCE.find(f => +p.pa >= f[1])[0]); }
 function miniScale(p) { const ca = Math.max(0, Math.min(100, +p.ca || 0)), pa = Math.max(ca, Math.min(100, +p.pa || 0)); return `<div class="scale mini" aria-hidden="true"><div class="bar"><i class="gap" style="inset-inline-start:${ca}%;inline-size:${pa - ca}%"></i><i class="now" style="inline-size:${ca}%"></i><i class="pot" style="inset-inline-start:${pa}%"></i></div></div>`; }
 
 function card(p, big, mini) {
@@ -200,6 +207,7 @@ function card(p, big, mini) {
 ${p.perche && (!mini || big) ? `<p class="why">${esc(p.perche)}</p>` : ""}
 <p class="nums">${p.ca != null ? `<span><b>${esc(p.ca)}</b> ${esc(tr("nowS"))}</span>` : ""}${p.pa != null ? `<span><b>${esc(p.pa)}</b> ${esc(tr("potS"))}</span>` : ""}${p.val ? trendTxt(p.val.andamento) : ""}</p>
 ${p.ca != null && p.pa != null ? miniScale(p) : ""}
+${p.pa != null ? `<p class="fas">${esc(fascia(p))}</p>` : ""}
 ${mini ? "" : `<p class="tools"><button type="button" data-act="segui" data-slug="${esc(p.slug)}" aria-pressed="${f}">${esc(tr(f ? "following" : "follow"))}</button><button type="button" data-act="confronta" data-slug="${esc(p.slug)}" aria-pressed="${c}">${esc(tr(c ? "cmpIn" : "cmpAdd"))}</button></p>`}
 </article>`;
 }
@@ -328,6 +336,7 @@ ${Array.isArray(p.criteri) && p.criteri.length ? `<ul class="crit">${p.criteri.m
 <section class="rating lab" aria-label="${esc(tr("rating"))}">
 <div class="nums"><div><b>${esc(p.ca ?? "–")}</b><span>${esc(tr("now"))}</span></div><div><b>${esc(p.pa ?? "–")}</b><span>${esc(tr("pot"))}</span></div></div>
 ${p.ca != null && p.pa != null ? scale(p) : ""}
+${p.pa != null ? `<div class="fascia"><p><b>${esc(fascia(p))}</b></p><p class="mute small">${esc(tr("fasciaS"))}</p><details class="how"><summary>${esc(tr("fasciaH"))}</summary><p class="mute small">${esc(tr("fasciaT"))}</p></details></div>` : ""}
 <div class="trend">${v.andamento && v.andamento !== "non_valutabile" ? `<p>${trendTxt(v.andamento)}</p>` : ""}${v.nota && v.nota !== p.perche ? `<p>${esc(v.nota)}</p>` : ""}
 <p class="mute small">${esc(tr("from." + (v.da || "ai")))}${v.del ? ", " + esc(day(v.del)) : ""}. ${esc(tr("scaleNote"))}${https(v.fonte) ? ` ${esc(tr("source"))}: <a href="${esc(v.fonte)}" target="_blank" rel="noopener">${esc(host(v.fonte))}</a>.` : ""}</p></div>
 </section></header>
@@ -398,7 +407,7 @@ ${A.length >= 2 ? `<div class="duel">${rad}${h2h}</div>` : `<p class="mute">${es
 <section class="blk"><h2>${esc(tr("tableT"))}</h2><p class="mute small">${esc(tr("tableNote"))}</p><div class="scroll"><div class="cmp" style="--n:${ps.length}">
 <div class="rl"></div>${ps.map(p => `<div>${pitch(p, "sm")}<h3><a href="#${esc(p.slug)}">${esc(p.nome)}</a></h3><p class="mute small">${meta(p)}</p></div>`).join("")}
 ${row(tr("now"), ps.map(p => ({ raw: p.ca, html: `<b>${esc(p.ca ?? "–")}</b>` })), ca)}
-${row(tr("pot"), ps.map(p => ({ raw: p.pa, html: `<b>${esc(p.pa ?? "–")}</b>` })), pa)}
+${row(tr("pot"), ps.map(p => ({ raw: p.pa, html: `<b>${esc(p.pa ?? "–")}</b>${p.pa != null ? `<br><span class="mute small">${esc(fascia(p))}</span>` : ""}` })), pa)}
 ${row(tr("rTrend"), ps.map(p => ({ raw: null, html: trendTxt(p.val?.andamento) || "–" })))}
 ${row(tr("rAge"), ps.map(p => ({ raw: p.eta, html: esc(p.eta ?? "–") })), age)}
 ${row(tr("rClub"), ps.map(p => ({ raw: null, html: esc(clubT(p) || "–") })))}
