@@ -15,14 +15,16 @@
 <meta property="og:url" content="https://prospektscouting.eu/">
 <meta property="og:title" content="Prospekt – talenti Under 19 verificati">
 <meta property="og:description" content="Schede di giocatori dai 16 ai 18 anni: ogni dato con la sua fonte, ogni voto spiegato, aggiornate con le partite.">
-<meta property="og:image" content="https://prospektscouting.eu/og.png">
+<meta property="og:image" content="https://prospektscouting.eu/og-2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Il logo di Prospekt, il titolo «Talenti Under 19 verificati, con ogni voto spiegato» e il DNA di gioco di un giocatore.">
+<meta property="og:image:alt" content="Il logo di Prospekt, il titolo «Talenti Under 19 verificati, con ogni voto spiegato» e un giocatore smontato in 16 pezzi colorati.">
 <meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="prospekt.css">
+<link rel="stylesheet" href="scena.css">
+<link rel="stylesheet" href="moto.css">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="0260c0e5-6315-42ed-a726-0151198ee3d2"></script>
 <style>
 .src-in{display:grid;gap:.8rem}
@@ -62,37 +64,25 @@
   <span class="end"><span class="lang" role="group" aria-label="Lingua / Language"><button type="button" data-act="lingua" data-v="it" aria-pressed="true">IT</button><button type="button" data-act="lingua" data-v="en" aria-pressed="false">EN</button></span></span>
 </header>
 
-<section class="hero" id="inizio" aria-labelledby="s-h1">
-  <div class="hero-in">
-    <div>
-      <h1 id="s-h1" data-s="h1">Talenti Under 19 verificati, con ogni voto spiegato.</h1>
-      <p class="lede" id="s-lede">Calciatori dai 16 ai 18 anni da 49 paesi: 126 schede in cui ogni dato ha la sua fonte, ogni voto dice da dove viene, e i voti si muovono con le partite.</p>
-      <p class="acts"><a class="ts-button" href="#accesso" data-s="ctaAccess">Richiedi l'accesso</a><a class="ts-button quiet" href="#giocatori" data-s="ctaSee">Guarda sei schede</a></p>
-      <dl class="facts"><div><dt data-s="fN">giocatori nel catalogo</dt><dd id="s-fn">126</dd></div><div><dt data-s="fC">paesi</dt><dd id="s-fc">49</dd></div><div><dt data-s="fF">fonti consultabili</dt><dd id="s-ff">720</dd></div></dl>
-    </div>
-    <figure class="hero-dna" id="s-dna"></figure>
-  </div>
+<section class="story" id="storia" aria-label="Prospekt">
+  <div class="rail"><div class="stage"><canvas id="scena" role="img"></canvas></div></div>
+  <div class="ch first" id="inizio"><div class="ch-in">
+    <h1 id="s-h1" data-s="h1">Talenti Under 19 verificati, con ogni voto spiegato.</h1>
+    <p class="lede" id="s-lede">Calciatori dai 16 ai 18 anni da 49 paesi: 126 schede in cui ogni dato ha la sua fonte, ogni voto dice da dove viene, e i voti si muovono con le partite.</p>
+    <p class="acts"><a class="ts-button" href="#accesso" data-s="ctaAccess">Richiedi l'accesso</a><a class="ts-button quiet" href="#giocatori" data-s="ctaSee">Guarda sei schede</a></p>
+    <dl class="facts"><div><dt data-s="fN">giocatori nel catalogo</dt><dd id="s-fn">126</dd></div><div><dt data-s="fC">paesi</dt><dd id="s-fc">49</dd></div><div><dt data-s="fF">fonti consultabili</dt><dd id="s-ff">720</dd></div></dl>
+  </div><p class="hint" data-s="hint">Scorri per smontarlo, trascina per girarlo</p></div>
+  <div class="ch"><div class="ch-in"><h2 data-s="h2Open">Un giocatore, smontato in 16 pezzi</h2><p id="s-open"></p><ul class="fam" id="s-fam"></ul></div></div>
+  <div class="ch right"><div class="ch-in"><h2 data-s="h2Ev">Ogni voto dice da dove viene</h2><p id="s-evp"></p><ul class="evl" id="s-evl"></ul></div></div>
+  <div class="ch"><div class="ch-in" id="s-form"></div></div>
+  <div class="ch last"><div class="ch-in"><h2 data-s="h2All">E poi ci sono tutti gli altri</h2><div class="sumn" id="s-sum"></div><p id="s-sumcap"></p></div></div>
 </section>
 
 <main class="ts-flow">
-  <section class="piece-2" id="fonte" aria-labelledby="h-fonte">
-    <h2 class="heading" id="h-fonte" data-s="h2Src">Due fonti, una scheda</h2>
-    <div class="other"><ul class="src-in" id="s-src"></ul></div>
-    <p class="second" data-s="srcCap">Le fonti: la lega francese e la federazione, entrambe ufficiali.</p>
-    <div class="work" id="s-fact"></div>
-    <p class="context" data-s="factCap">La scheda: entra solo ciò che le fonti confermano.</p>
-  </section>
-
   <section class="piece-3" id="prove" aria-labelledby="h-prove">
     <div class="work" id="s-abil"></div>
-    <h2 class="heading" id="h-prove" data-s="h2Ev">Ogni voto dice da dove viene</h2>
+    <h2 class="heading" id="h-prove" data-s="h2Try">Prova tu: apri un voto</h2>
     <div class="action"><p data-s="evAct">Tocca un'abilità per aprire le prove. Senza una prova diretta il voto è una stima, e lo scriviamo. Cambia giocatore:</p><div class="picker" id="s-pick" role="group" aria-label="Giocatore"></div><figure class="pick-dna" id="s-pdna"></figure></div>
-  </section>
-
-  <section class="piece-4" id="rendimento" aria-labelledby="h-rend">
-    <h2 class="heading" id="h-rend" data-s="h2Form">Il voto segue le partite</h2>
-    <div class="work" id="s-form"></div>
-    <p class="context" data-s="formCap">Ogni tre o quattro settimane l'AI rilegge presenze, minuti e notizie, poi sposta livello e potenziale. Il valore di prima resta visibile, con il motivo e la fonte.</p>
   </section>
 
   <section class="piece-5" id="costi" aria-labelledby="h-costi">
@@ -139,10 +129,12 @@
 <script>
 window.PROSPEKT = { modo: "sito", lingue: ["it", "en"], ordine: ["gilberto-mora", "wael-mohya", "honest-ahanor", "lacine-megnan-pave", "lorenzo-mezzotero", "vicente-villegas"] };
 </script>
+<script src="anime-4.5.0.min.js"></script>
 <script src="prospekt.js"></script>
 <script>
 {
 const CAT={"n": 126, "c": 49, "f": 720};
+window.PK_NUMERI = CAT;
 const SITE = {
   it: {
     navPlayers: "Giocatori", navMethod: "Come lavoriamo", navAccess: "Accesso",
@@ -151,6 +143,11 @@ const SITE = {
     lede: "Calciatori dai 16 ai 18 anni da {c} paesi: {n} schede in cui ogni dato ha la sua fonte, ogni voto dice da dove viene, e i voti si muovono con le partite.",
     ctaAccess: "Richiedi l'accesso", ctaSee: "Guarda sei schede",
     h2Src: "Due fonti, una scheda", srcCap: "Le fonti: la lega francese e la federazione, entrambe ufficiali.", factCap: "La scheda: entra solo ciò che le fonti confermano.", official: "fonte ufficiale", confirmed: "confermato",
+    hint: "Scorri per smontarlo, trascina per girarlo", openOne: "Apri la sua scheda",
+    h2Open: "Un giocatore, smontato in 16 pezzi", openP: "{who}. Ogni pezzo è un'abilità: più è alto, più il voto è alto. Il tratteggio è fin dove può arrivare.",
+    born: "classe",
+    h2Try: "Prova tu: apri un voto", evP: "Sono i fatti a muovere i voti. Qui {k} abilità su {t} hanno una prova diretta. Le altre sono stime: restano trasparenti, e nella scheda lo scriviamo.",
+    h2All: "E poi ci sono tutti gli altri", sumCap: "Ogni punto è un giocatore. I {k} più alti hanno la scheda aperta a tutti, qui sotto; gli altri sono nel catalogo.",
     h2Ev: "Ogni voto dice da dove viene", evAct: "Tocca un'abilità per aprire le prove. Senza una prova diretta il voto è una stima, e lo scriviamo. Cambia giocatore:",
     h2Form: "Il voto segue le partite", formCap: "Ogni tre o quattro settimane l'AI rilegge presenze, minuti e notizie, poi sposta livello e potenziale. Il valore di prima resta visibile, con il motivo e la fonte.", was: "prima",
     h2Cost: "Passaporto, contratto e costo", costCap: "Per un club con un budget piccolo contano passaporto e costo. Ogni scheda li dice, con la fonte del contratto; dove la fonte manca, lo scriviamo.",
@@ -169,6 +166,11 @@ const SITE = {
     lede: "Footballers aged 16 to 18 from {c} countries: {n} profiles where every fact has a source, every rating shows where it comes from, and the ratings move with the matches.",
     ctaAccess: "Request access", ctaSee: "See six profiles",
     h2Src: "Two sources, one profile", srcCap: "The sources: the French league and the federation, both official.", factCap: "The profile: only what the sources confirm goes in.", official: "official source", confirmed: "confirmed",
+    hint: "Scroll to take it apart, drag to turn it", openOne: "Open his profile",
+    h2Open: "One player, taken apart into 16 pieces", openP: "{who}. Each piece is an ability: the taller it is, the higher the score. The dashed line is how far it can go.",
+    born: "born in",
+    h2Try: "Try it: open a rating", evP: "Facts move the scores. Here {k} abilities out of {t} have direct evidence. The rest are estimates: they stay see-through, and the profile says so.",
+    h2All: "And then there is everyone else", sumCap: "Each dot is a player. The {k} tallest have profiles open to everyone, below; the rest are in the catalogue.",
     h2Ev: "Every rating shows where it comes from", evAct: "Tap an ability to open its evidence. With no direct evidence the score is an estimate, and we say so. Switch player:",
     h2Form: "The rating follows the matches", formCap: "Every three to four weeks the AI re-reads appearances, minutes and news, then moves the current level and potential. The old value stays visible, with the reason and the source.", was: "was",
     h2Cost: "Passport, contract and cost", costCap: "For a club on a small budget, passport and cost matter. Every profile states them, with the contract's source; where there is no source, we say so.",
@@ -195,14 +197,6 @@ function texts() {
   $("#s-steps").innerHTML = l.steps.map(x => `<li>${PK.esc(x)}</li>`).join("");
   $("#s-fn").textContent = CAT.n; $("#s-fc").textContent = CAT.c; $("#s-ff").textContent = CAT.f;
 }
-function opening() { $("#s-dna").innerHTML = PK.heroDna(PK.bySlug("gilberto-mora") || ord()[0]); }
-function sources() {
-  const l = L(), p = PK.bySlug("lacine-megnan-pave") || ord()[0]; if (!p) return;
-  const off = (p.fonti || []).filter(x => PK.https(x.url));
-  $("#s-src").innerHTML = off.map(x => `<li><b>${PK.esc(x.titolo || PK.host(x.url))}</b><span>${PK.esc(PK.host(x.url))}</span><span class="${["lega", "federazione", "club"].includes(x.tipo) ? "ok" : ""}">${PK.esc(["lega", "federazione", "club"].includes(x.tipo) ? l.official : PK.tr("types." + x.tipo))}</span><a href="${PK.esc(x.url)}" target="_blank" rel="noopener" class="small">${PK.esc(PK.tr("source"))}</a></li>`).join("");
-  const kv = (p.chiave || []).slice(0, 2).map(k => `<div><dt>${PK.esc(k.e)}</dt><dd${String(k.v).length > 6 ? ' class="long"' : ""}>${PK.esc(k.v)}</dd></div>`).join("");
-  $("#s-fact").innerHTML = `<div class="fact lab"><h3>${PK.esc(p.nome)}</h3><p>${PK.esc(p.momento || p.perche || "")}</p>${kv ? `<dl class="kv">${kv}</dl>` : ""}<p class="small mute">${PK.esc(l.confirmed)}: ${off.length} ${PK.esc(PK.tr("sources").toLowerCase())}</p><p><button type="button" class="link" data-act="apri" data-slug="${PK.esc(p.slug)}">${PK.esc(PK.tr("open"))}</button></p></div>`;
-}
 function evidence() {
   const p = PK.bySlug(pick) || ord()[0]; if (!p) return;
   const first = (p.abil || []).find(a => (p.prove || []).some(e => e[2] && e[2][a[5]] != null));
@@ -210,29 +204,37 @@ function evidence() {
   $("#s-pdna").innerHTML = PK.dna(p) + PK.legend(p);
   $("#s-pick").innerHTML = ord().map(q => `<button type="button" data-pick="${PK.esc(q.slug)}" aria-pressed="${q.slug === p.slug}">${PK.esc(q.nome.split(" ").slice(-1)[0])}</button>`).join("");
 }
-function form() {
-  const l = L(), p = PK.players().find(x => x.val && x.val.da === "rendimento" && x.val.ca_prima != null) || null;
-  const sec = $("#rendimento"); sec.hidden = !p; if (!p) return;
-  const v = p.val;
-  $("#s-form").innerHTML = `<div class="form-card lab"><h3>${PK.esc(p.nome)}<span class="mute" style="font-weight:500">, ${PK.esc(p.club)}</span></h3>
-<div class="nums"><div><b>${PK.esc(p.ca)}</b><span>${PK.esc(PK.tr("now"))}${v.ca_prima !== p.ca ? `, <s>${PK.esc(v.ca_prima)}</s> ${PK.esc(l.was)}` : ""}</span></div><div><b>${PK.esc(p.pa)}</b><span>${PK.esc(PK.tr("pot"))}${v.pa_prima !== p.pa ? `, <s>${PK.esc(v.pa_prima)}</s> ${PK.esc(l.was)}` : ""}</span></div></div>
-${PK.scale(p)}<p>${PK.trendTxt(v.andamento)}</p><p>${PK.esc(v.nota || "")}</p>
-<p class="mute small">${PK.esc(PK.tr("from.rendimento"))}, ${PK.esc(PK.day(v.del))}.${PK.https(v.fonte) ? ` ${PK.esc(PK.tr("source"))}: <a href="${PK.esc(v.fonte)}" target="_blank" rel="noopener">${PK.esc(PK.host(v.fonte))}</a>.` : ""}</p></div>`;
+function story() {
+  const l = L(), p = PK.bySlug("lorenzo-mezzotero") || PK.players()[0]; if (!p) return;
+  const G = { TEC: "#5CC8FF", TAT: "#B9A7FF", FIS: "#FFB45C", MEN: "#6EE7A8" }, ab = PK.abilOf(p), v = p.val || {}, byK = Object.fromEntries(ab.map(a => [a[5], a]));
+  $("#s-open").textContent = l.openP.replace("{who}", `${p.nome}, ${l.born} ${p.anno}, ${p.club}`);
+  $("#s-fam").innerHTML = Object.keys(G).map(k => `<li style="--gc:${G[k]}"><b>${PK.esc(PK.tr("groups." + k))}</b><span>${ab.filter(a => a[1] === k).map(a => PK.esc(a[0])).join(", ")}</span></li>`).join("");
+  $("#s-evp").textContent = fill(l.evP, { k: ab.filter(a => a[4] > 0).length, t: ab.length });
+  $("#s-evl").innerHTML = (p.prove || []).map(e => `<li><span>${PK.esc(e[1])}</span><span class="to">${Object.entries(e[2] || {}).filter(([k]) => byK[k]).map(([k, n]) => `<b style="--gc:${G[byK[k][1]]}">${PK.esc(byK[k][0])} ${n > 0 ? "+" + n : n}</b>`).join("")}</span></li>`).join("");
+  $("#s-form").innerHTML = `<h2>${PK.esc(l.h2Form)}</h2><div class="big"><div><b id="s-nca">${PK.esc(p.ca)}</b><span>${PK.esc(PK.tr("now"))}, ${PK.esc(l.was)} ${PK.esc(v.ca_prima)}</span></div><div><b id="s-npa">${PK.esc(p.pa)}</b><span>${PK.esc(PK.tr("pot"))}, ${PK.esc(l.was)} ${PK.esc(v.pa_prima)}</span></div></div><p>${PK.esc(v.nota || "")}</p><p class="small mute">${PK.esc(l.formCap)}${PK.https(v.fonte) ? ` ${PK.esc(PK.tr("source"))}: <a href="${PK.esc(v.fonte)}" target="_blank" rel="noopener">${PK.esc(PK.host(v.fonte))}</a>.` : ""}</p><p><button type="button" class="ts-button quiet" data-act="apri" data-slug="${PK.esc(p.slug)}">${PK.esc(l.openOne)}</button></p>`;
+  $("#s-sum").innerHTML = [[CAT.n, l.fN], [CAT.c, l.fC], [CAT.f, l.fF]].map(([n, t]) => `<div><b>${n}</b><span>${PK.esc(t)}</span></div>`).join("");
+  $("#s-sumcap").textContent = fill(l.sumCap, { k: PK.players().length });
+  if (window.PK_SCENA) { window.PK_SCENA.data(); window.PK_SCENA.measure(); }
 }
 function costs() {
   const l = L();
   const pass = p => p.ita ? l.pIta : p.ue ? l.pUe : l.pExtra;
-  $("#s-cost").innerHTML = `<table class="tbl-cost"><thead><tr><th>${PK.esc(l.thPlayer)}</th><th>${PK.esc(l.thPass)}</th><th>${PK.esc(l.thClub)}</th><th>${PK.esc(l.thCon)}</th><th>${PK.esc(l.thCost)}</th></tr></thead><tbody>${ord().map(p => { const c = p.contratto; return `<tr><td data-l="${PK.esc(l.thPlayer)}"><button type="button" class="link" data-act="apri" data-slug="${PK.esc(p.slug)}">${PK.esc(p.nome)}</button></td><td data-l="${PK.esc(l.thPass)}">${PK.esc(pass(p))}, ${PK.esc(PK.paese(p))}</td><td data-l="${PK.esc(l.thClub)}">${PK.esc(p.club)}</td><td data-l="${PK.esc(l.thCon)}">${c ? PK.conTxt(c) + (PK.https(c.fonte) ? ` <a class="small" href="${PK.esc(c.fonte)}" target="_blank" rel="noopener">${PK.esc(PK.host(c.fonte))}</a>` : "") : `<span class="mute">${PK.esc(PK.tr("toCheck"))}</span>`}</td><td data-l="${PK.esc(l.thCost)}">${c && c.fascia ? PK.esc(PK.cap(PK.tr("costs." + c.fascia))) : `<span class="mute">${PK.esc(PK.tr("toCheck"))}</span>`}</td></tr>`; }).join("")}</tbody></table>`;
+  $("#s-cost").innerHTML = `<table class="tbl-cost"><thead><tr><th>${PK.esc(l.thPlayer)}</th><th>${PK.esc(l.thPass)}</th><th>${PK.esc(l.thClub)}</th><th>${PK.esc(l.thCon)}</th><th>${PK.esc(l.thCost)}</th></tr></thead><tbody>${ord().map(p => { const c = p.contratto; return `<tr><td data-l="${PK.esc(l.thPlayer)}"><button type="button" class="link" data-act="apri" data-slug="${PK.esc(p.slug)}">${PK.esc(p.nome)}</button></td><td data-l="${PK.esc(l.thPass)}">${PK.esc(pass(p))}, ${PK.esc(PK.paese(p))}</td><td data-l="${PK.esc(l.thClub)}">${PK.esc(p.club)}</td><td data-l="${PK.esc(l.thCon)}"><span>${c ? PK.conTxt(c) + (PK.https(c.fonte) ? ` <a class="small" href="${PK.esc(c.fonte)}" target="_blank" rel="noopener">${PK.esc(PK.host(c.fonte))}</a>` : "") : `<span class="mute">${PK.esc(PK.tr("toCheck"))}</span>`}</span></td><td data-l="${PK.esc(l.thCost)}">${c && c.fascia ? PK.esc(PK.cap(PK.tr("costs." + c.fascia))) : `<span class="mute">${PK.esc(PK.tr("toCheck"))}</span>`}</td></tr>`; }).join("")}</tbody></table>`;
 }
 function last() { let s = null; try { s = JSON.parse(localStorage.getItem("pk-ultimo") || "null"); } catch (e) {} const p = (s && PK.bySlug(s)) || ord()[0]; if (p) $("#s-last").innerHTML = PK.card(p, true); }
-function all() { texts(); opening(); sources(); evidence(); form(); costs(); last(); }
+/* cambiando giocatore le barre ripartono */
+const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+function bars(sel) { if (still || !window.anime) return; const q = document.querySelectorAll(sel + " .ln i," + sel + " .bar i.now"); if (!q.length) return; q.forEach(e => { e.style.transformOrigin = "0 50%"; }); anime.animate(q, { scaleX: [0, 1], duration: 900, ease: "outExpo", delay: anime.stagger(18) }); }
+function all() { texts(); story(); evidence(); costs(); last(); }
 window.PK_onData = all; window.PK_onLang = all; window.PK_onOpen = () => setTimeout(last, 0);
 document.addEventListener("click", e => {
-  const b = e.target.closest("[data-pick]"); if (b) { pick = b.dataset.pick; evidence(); return; }
+  const b = e.target.closest("[data-pick]"); if (b) { pick = b.dataset.pick; evidence(); bars("#prove"); return; }
   if (e.target.closest("#s-copy")) { const m = $("#s-copymsg"); navigator.clipboard?.writeText("info@prospektscouting.eu").then(() => { m.textContent = L().mailCopied; }, () => { m.textContent = L().copyFail; }); }
 });
 if (PK.players().length) all();
 }
 </script>
+<script src="scena.js"></script>
+<script src="moto.js"></script>
 </body>
 </html>
